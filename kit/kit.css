@@ -26,6 +26,8 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 #bar { position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center; padding: max(.9rem, env(safe-area-inset-top)) 1.6rem 0; pointer-events: none; }
 #bar > * { pointer-events: auto; }
 #bar .name { font-size: .8rem; color: var(--ink2); margin-right: auto; text-decoration: none; }
+#bar a.name { display: flex; align-items: center; min-height: 44px; margin-left: -.35rem; padding-right: .6rem; } #bar a.name svg { width: 1.2rem; height: 1.2rem; } #bar a.name:hover { color: var(--ink); }
+h1 { text-wrap: balance; } #panel p { text-wrap: pretty; }
 #bar button { width: 2.2rem; height: 2.2rem; min-width: 44px; min-height: 44px; display: grid; place-items: center; color: var(--ink2); border-radius: 50%; }
 #bar button:hover { color: var(--ink); }
 #bar svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
@@ -95,7 +97,7 @@ input[type=range]::-moz-range-thumb { width: 1.7rem; height: 1.7rem; border-radi
 
 /* 浮在画面上的字，由课件给坐标 */
 #tags { position: absolute; top: 0; left: 0; pointer-events: none; }
-#tags span { position: absolute; top: 0; left: 0; white-space: nowrap; font-size: .85rem; line-height: 1.35; text-align: center; transition: opacity .3s; }
+#tags span { position: absolute; top: 0; left: 0; white-space: nowrap; font-size: .85rem; line-height: 1.35; text-align: center; transition: opacity .15s; }
 
 /* 教师备注、黑屏 */
 #note { position: absolute; right: 1.6rem; top: 3.2rem; width: 22rem; max-width: calc(100vw - 3.2rem); max-height: calc(100% - 10rem); overflow: auto; padding: 1.2rem 1.4rem; border-radius: 1rem; background: #fffdf5; color: #23211b; font-size: .8rem; line-height: 1.65; }
@@ -104,7 +106,7 @@ input[type=range]::-moz-range-thumb { width: 1.7rem; height: 1.7rem; border-radi
 [hidden] { display: none !important; }
 
 @media (orientation: portrait), (max-aspect-ratio: 1/1) {
-  html { font-size: clamp(16px, 4.55vw, 38px); }
+  html { font-size: clamp(16px, min(4.55vw, 2.15vh), 38px); }
   #bar .name { font-size: .85rem; } #bar button { width: 44px; height: 44px; } #bar svg { width: 1.3rem; height: 1.3rem; } #note { font-size: .92rem; } #note small { font-size: .8rem; }
   #bar { padding-left: 1rem; padding-right: .5rem; }
   #panel { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-width: none; max-height: 56%; background: var(--sheet); border-radius: 1.4rem 1.4rem 0 0; padding: 1.15rem 1.15rem 4.9rem; justify-content: flex-start; }
@@ -119,6 +121,7 @@ input[type=range]::-moz-range-thumb { width: 1.7rem; height: 1.7rem; border-radi
 }
 @media (orientation: portrait) and (max-height: 700px) {
   #panel { max-height: 62%; padding: .9rem 1rem 4.2rem; } h1 { font-size: 1.32rem; margin-bottom: .3rem; }
+  .tasks li:not(.ok) ~ li:not(.ok), .tasks li.ok:not(:last-child) { display: none; }   /* 矮手机：一次只给一个任务，把地方让给画面 */
   #panel p, .pick, .tasks li { line-height: 1.5; } #panel p { margin-bottom: .45rem; } .pick { padding: .42rem .8rem; margin-bottom: .35rem; min-height: 44px; } .row { margin-bottom: .2rem; }
 }
 /* 手机横过来：高度很小，讲台加宽、行距收紧 */

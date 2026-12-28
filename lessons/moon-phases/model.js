@@ -31,7 +31,7 @@ const Moon = (() => {
   // 今天中午到明天早上 9 点，月亮什么时候升起、落下，天黑时和明早 7 点它在哪儿。默认站在中国东部（北纬 35°、东经 120°）
   const night = (ms, lat = 35, lon = 120, zone = 8) => {
     const noon = (Math.floor((ms / HOUR + zone) / 24) * 24 + 12 - zone) * HOUR, hour = (t) => (t / HOUR + zone) % 24, r = { rise: null, set: null, dark: null }; let was = null;
-    for (let i = 0; i <= 252; i++) { const t = noon + i * HOUR / 12, k = seen(t, lat, lon), up = k.moon.alt > -0.83; if (was === false && up && r.rise === null) r.rise = hour(t); if (was === true && !up && r.set === null) r.set = hour(t); was = up; if (!r.dark && k.sun.alt < -6) r.dark = { hour: hour(t), E: elong(t), ...k.moon }; if (i === 228) r.seven = k.moon; }
+    for (let i = 0; i <= 252; i++) { const t = noon + i * HOUR / 12, k = seen(t, lat, lon), up = k.moon.alt > -0.83; if (was === false && up && r.rise === null) r.rise = hour(t); if (was === true && !up && r.set === null) r.set = hour(t); was = up; if (!r.dark && k.sun.alt < -6) r.dark = { hour: hour(t), E: elong(t), ...k.moon }; if (i === 228) r.seven = { ...k.moon, sun: k.sun.alt }; }
     return r;
   };
 

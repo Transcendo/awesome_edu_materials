@@ -41,10 +41,10 @@ main { position: relative; z-index: 1; width: min(1240px, 100%); margin: 0 auto;
 .rooms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.4rem 2.4rem; }
 
 .room { display: block; text-decoration: none; }
-.win { position: relative; aspect-ratio: 16 / 10.6; border: 9px solid #9a93ad; border-top-color: #726c90; border-left-color: #857ea0; border-bottom-color: #b8abb9; background: #1a1838; box-shadow: 0 0 0 5px #2b2a52, 0 16px 26px -10px rgba(14, 12, 38, .7); overflow: hidden; }
+.win { position: relative; height: 0; padding-top: 64%; border: 9px solid #9a93ad; border-top-color: #726c90; border-left-color: #857ea0; border-bottom-color: #b8abb9; background: #1a1838; box-shadow: 0 0 0 5px #2b2a52, 0 16px 26px -10px rgba(14, 12, 38, .7); overflow: hidden; }
 .win img { position: absolute; left: 0; top: 13%; width: 100%; height: 87%; object-fit: cover; transition: transform .9s cubic-bezier(.2, .7, .2, 1), filter .5s; }
 .win::before { content: ''; position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: 13%; border-bottom: 7px solid #857ea0; background: linear-gradient(90deg, transparent calc(50% - 3px), #857ea0 calc(50% - 3px), #857ea0 calc(50% + 3px), transparent calc(50% + 3px)), linear-gradient(#f0c98f, #ffe2b0); }
-.win::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(115deg, rgba(255, 255, 255, .13) 0, rgba(255, 255, 255, .03) 24%, transparent 24.2%, transparent 31%, rgba(255, 255, 255, .06) 31.2%, transparent 45%); }
+.win::after { content: ''; position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 1; pointer-events: none; background: linear-gradient(115deg, rgba(255, 255, 255, .13) 0, rgba(255, 255, 255, .03) 24%, transparent 24.2%, transparent 31%, rgba(255, 255, 255, .06) 31.2%, transparent 45%); }
 .sill { position: relative; height: 13px; margin: 0 -14px; background: linear-gradient(#e6c9a6, #a4809a 40%, #57507a); box-shadow: 0 9px 14px -3px rgba(16, 14, 40, .55); }
 .sill svg { position: absolute; bottom: 12px; height: 4.6rem; width: auto; }
 .room strong { display: block; margin-top: 1rem; font-weight: 400; font-size: 1.45rem; line-height: 1.35; }
@@ -74,7 +74,7 @@ footer { margin-top: 1.8rem; color: #cdb9b6; font-size: .95rem; }
 @media (max-width: 760px) {
   header { min-height: 0; width: calc(100% - 2.4rem); padding-bottom: 1.2rem; } h1 { margin-top: 5.6rem; } #moon { right: .4rem; top: 4.2rem; width: 6.6rem; }
   .rooms { grid-template-columns: 1fr; gap: 2.2rem; } .room strong { font-size: 1.5rem; } .papers { grid-template-columns: 1fr; }
-  .shut .win { aspect-ratio: 16 / 5; } .shut .win::before { height: 20%; } .sill svg { height: 4rem; }
+  .shut .win { padding-top: 30%; } .shut .win::before { height: 20%; } .sill svg { height: 4rem; }
   thead { display: none; } tr { display: block; padding: .8rem 0; border-bottom: 1px solid #d9cbb3; } td { display: block; border: 0; padding: .1rem 0; white-space: normal !important; } td:first-child { font-size: 1.2rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .win img { transition: none; } a.room:hover img { transform: none; } }
@@ -104,7 +104,7 @@ footer { margin-top: 1.8rem; color: #cdb9b6; font-size: .95rem; }
 <div class="room shut"><div class="win"><i>备课中</i></div><div class="sill"></div><strong>铁船为什么不沉</strong><small>物理</small></div>
     </div></section>
     <section class="floor"><div class="slab"><h2>小学</h2><span>一楼</span></div><div class="rooms">
-<a class="room" href="lessons/moon-phases/index.html"><div class="win"><img src="lessons/moon-phases/cover.jpg" width="1280" height="760" alt="月亮为什么会变脸的课堂画面"></div><div class="sill"><svg viewBox="0 0 60 80" style="left:6%" aria-hidden="true"><g fill="#191733"><path d="M18 58h24l-3 22H21z"/><path d="M30 58C28 40 20 34 8 32C10 46 20 50 30 58ZM30 58C30 38 34 26 48 20C52 36 42 46 30 58ZM30 58C24 40 26 24 30 12C40 26 36 44 30 58Z"/></g></svg></div><strong>月亮为什么会变脸</strong><p>同一个月亮，怎么天天不一样？是谁把它“咬”掉了一块？</p><small>科学，五、六年级，18 分钟</small></a>
+<a class="room" href="lessons/moon-phases/index.html#home"><div class="win"><img src="lessons/moon-phases/cover.jpg" width="1280" height="760" alt="月亮为什么会变脸的课堂画面"></div><div class="sill"><svg viewBox="0 0 60 80" style="left:6%" aria-hidden="true"><g fill="#191733"><path d="M18 58h24l-3 22H21z"/><path d="M30 58C28 40 20 34 8 32C10 46 20 50 30 58ZM30 58C30 38 34 26 48 20C52 36 42 46 30 58ZM30 58C24 40 26 24 30 12C40 26 36 44 30 58Z"/></g></svg></div><strong>月亮为什么会变脸</strong><p>同一个月亮，怎么天天不一样？是谁把它“咬”掉了一块？</p><small>科学，五、六年级，18 分钟</small></a>
 <div class="room shut"><div class="win"><i>备课中</i></div><div class="sill"></div><strong>圆，拆开来看</strong><small>数学</small></div>
 <div class="room shut"><div class="win"><i>备课中</i></div><div class="sill"></div><strong>枫桥那一夜</strong><small>语文</small></div>
     </div></section>
@@ -143,7 +143,7 @@ footer { margin-top: 1.8rem; color: #cdb9b6; font-size: .95rem; }
     <table>
       <thead><tr><th>课</th><th>给谁</th><th>对应课标</th><th>离线文件</th></tr></thead>
       <tbody>
-<tr><td><a href="lessons/moon-phases/index.html">月亮为什么会变脸</a></td><td>小学科学，五、六年级</td><td>义务教育科学课程标准（2022年版）5～6 年级：知道新月、上弦月、满月、下弦月四种月相，说明月相的变化情况</td><td><a href="lessons/moon-phases/index.html" download="月亮为什么会变脸.html">下载，0.3 MB</a></td></tr>
+<tr><td><a href="lessons/moon-phases/index.html#home">月亮为什么会变脸</a></td><td>小学科学，五、六年级</td><td>义务教育科学课程标准（2022年版）5～6 年级：知道新月、上弦月、满月、下弦月四种月相，说明月相的变化情况</td><td><a href="lessons/moon-phases/index.html" download="月亮为什么会变脸.html">下载，0.3 MB</a></td></tr>
       </tbody>
     </table>
     <p class="fine">不是官方教材，也没有经过教育部门审定。对应课标由我们自己对照，仅供备课参考。</p>
@@ -184,7 +184,7 @@ const Moon = (() => {
   // 今天中午到明天早上 9 点，月亮什么时候升起、落下，天黑时和明早 7 点它在哪儿。默认站在中国东部（北纬 35°、东经 120°）
   const night = (ms, lat = 35, lon = 120, zone = 8) => {
     const noon = (Math.floor((ms / HOUR + zone) / 24) * 24 + 12 - zone) * HOUR, hour = (t) => (t / HOUR + zone) % 24, r = { rise: null, set: null, dark: null }; let was = null;
-    for (let i = 0; i <= 252; i++) { const t = noon + i * HOUR / 12, k = seen(t, lat, lon), up = k.moon.alt > -0.83; if (was === false && up && r.rise === null) r.rise = hour(t); if (was === true && !up && r.set === null) r.set = hour(t); was = up; if (!r.dark && k.sun.alt < -6) r.dark = { hour: hour(t), E: elong(t), ...k.moon }; if (i === 228) r.seven = k.moon; }
+    for (let i = 0; i <= 252; i++) { const t = noon + i * HOUR / 12, k = seen(t, lat, lon), up = k.moon.alt > -0.83; if (was === false && up && r.rise === null) r.rise = hour(t); if (was === true && !up && r.set === null) r.set = hour(t); was = up; if (!r.dark && k.sun.alt < -6) r.dark = { hour: hour(t), E: elong(t), ...k.moon }; if (i === 228) r.seven = { ...k.moon, sun: k.sun.alt }; }
     return r;
   };
 
