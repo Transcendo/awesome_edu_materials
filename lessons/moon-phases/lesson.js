@@ -182,7 +182,7 @@ gl_FragColor=vec4(c,1.)*a*uA;}`;
     },
     draw: (W, S, G, t) => { const V = W.view; place(W, S); if (V.real < 0.999) { if (V.win < 0.999 || V.full < 0.995) drawSpace(W, S, G, t); drawWindow(W, S, G, t); } if (V.real > 0.003) drawReal(W, S); if (V.room > 0.003) room(S.ctx, S, W, V.room); },
     scenes: [
-      { h: '同一个月亮，怎么天天不一样？', p: '拖动日历，看看一个月里的月亮。', min: 1, say: '先别讲。请一个孩子上来慢慢拖一遍，全班用手比出月亮的形状。问：从初一到三十，月亮是先变胖还是先变瘦？亮的一边换过边吗？初一那天它在哪儿？（有的农历月只有二十九天，没有三十。）',
+      { h: '同一个月亮，<span style="white-space:nowrap">怎么天天不一样？</span>', p: '拖动日历，看看一个月里的月亮。', min: 1, say: '先别讲。请一个孩子上来慢慢拖一遍，全班用手比出月亮的形状。问：从初一到三十，月亮是先变胖还是先变瘦？亮的一边换过边吗？初一那天它在哪儿？（有的农历月只有二十九天，没有三十。）',
         enter: (W) => { fresh(W); look(W, night); turnTo(W, Moon.ofDay(5)); W.days = {}; },
         ui: (ui, W) => { ui.slider({ label: '农历', min: 1, max: 30, step: 1, value: 5, fmt: (d) => (d <= 10 ? '初' + '一二三四五六七八九十'[d - 1] : d === 20 ? '二十' : d === 30 ? '三十' : (d < 20 ? '十' : '廿') + '一二三四五六七八九'[(d % 10) - 1]), on: (d) => { W.days[d] = 1; turnTo(W, Moon.ofDay(d) + 0.01, 0.35); if (Object.keys(W.days).length > 5) K.done(); } }); ui.p('为了好比较，我们把每天的月亮都放在天上同一个位置。', 'sub'); } },
       { h: '是谁把月亮“咬”掉了一块？', p: '先猜一个。猜错没关系，待会儿自己来查。', min: 1, say: '让每个孩子都先选，举手统计四个选项各有多少人，写在黑板角上。大人里也有很多人选第一个。现在不公布答案。',
