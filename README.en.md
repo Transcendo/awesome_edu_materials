@@ -30,7 +30,7 @@ Nothing on screen is a canned animation. Moonrise times, a tiny machine's guesse
 
 ## What we leave out on purpose
 
-No accounts, ads, rankings, countdown pressure, network calls, data collection or chatbots.
+No accounts, ads, scores, rankings, network calls, data collection or chatbots.
 
 ## Where it falls short
 

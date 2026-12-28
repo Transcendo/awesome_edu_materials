@@ -19,7 +19,7 @@ export async function build(id) {
   if (meta.id !== id) throw new Error(`${dir}lesson.json 里的 id 应该是 ${id}`);
   const js = `window.LESSON = ${JSON.stringify({ id: meta.id, title: meta.title, about: meta.about })};\n` + files.map((f) => `/* ==== ${f} ==== */\n${read(f).trim()}`).join('\n\n'), css = min(read('kit/kit.css') + (has(dir + 'lesson.css') ? read(dir + 'lesson.css') : ''));
   if (/<\/script/i.test(js)) throw new Error('源码里不能直接出现 </script');
-  const f = await font(js + css + JSON.stringify(meta)), fill = { title: meta.title, question: meta.question, themeColor: meta.themeColor || '#0c1226', font: f.css, css, js };
+  const f = await font(js + css + JSON.stringify(meta)), fill = { id: meta.id, title: meta.title, question: meta.question, themeColor: meta.themeColor || '#0c1226', font: f.css, css, js };
   const html = read('kit/shell.html').replace(/\{\{(\w+)\}\}/g, (_, k) => fill[k]); writeFileSync(path.join(root, dir, 'index.html'), html);
   return `${id}  ${(Buffer.byteLength(html) / 1024).toFixed(0)} KB（字体 ${f.n} 字，${(f.css.length / 1024).toFixed(0)} KB）`;
 }
