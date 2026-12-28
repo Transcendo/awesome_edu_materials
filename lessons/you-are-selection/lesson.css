@@ -1,0 +1,19 @@
+/* 煤烟、赭石、地衣、骨白，只有一种暖色 */
+:root { --bg: #14100d; --ink: #f4ecdd; --ink2: #c4b8a4; --line: rgba(244, 236, 221, .26); --accent: #eba24c; --on-accent: #1f150a; --sheet: #1c1612; --ok: #bccb9b; }
+#bar svg, #bar .name { filter: drop-shadow(0 0 3px rgba(12, 8, 5, .85)); }
+/* 字压在树皮上就垫一圈暗，压在卡纸上就垫一圈纸色，免得和纹理、连线搅在一起 */
+#tags.bark span { text-shadow: 0 0 3px rgba(12, 8, 5, .95), 0 0 7px rgba(12, 8, 5, .9), 0 0 14px rgba(12, 8, 5, .8); }
+#tags.card span { text-shadow: 0 0 2px #a99c82, 0 0 4px #a99c82, 0 0 7px #a99c82; }
+/* 术语不拆行；第 4 页那行字先占好两行，讲台不跳，画面里的蛾才不会从手指下跑掉 */
+#panel b.w { white-space: nowrap; }
+#panel p.two { min-height: 3.2em; }
+/* 一串数字不从中间断开 */
+#panel .c { display: inline-block; }
+@media (orientation: landscape) and (min-height: 561px) { .tasks li { padding: .16rem 0; } .tasks { margin-bottom: .55rem; } }
+/* 讲台上的字从上往下落位。底座是从下往上升，升的那一下会把内容撑高，被当成“下面还有”，最后一个选项就一直是半透明的 */
+@keyframes rise { from { opacity: 0; transform: translateY(-.45rem); } }
+/* 键盘用的准星：鼠标和手指碰不到它 */
+#handles button.eye { pointer-events: none; }
+@media (orientation: portrait) and (max-height: 660px) { .pick { margin-bottom: .16rem; } }
+@media (orientation: portrait) and (min-height: 661px) { .pick { margin-bottom: .2rem; } .row { margin-top: .5rem; margin-bottom: .4rem; } }
+@media (orientation: portrait) { #panel p.sub + p { margin-top: -.2rem; } .tasks li:not(.ok) ~ li:not(.ok), .tasks li.ok:not(:last-child) { display: none; } }
