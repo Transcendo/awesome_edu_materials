@@ -1,6 +1,6 @@
 # Huangran Classroom (恍然课堂)
 
-Hands-on lessons for primary, middle and high school. Each lesson is a single web page: open it and teach, even with no internet. Original, free, and yours to change.
+Nine hands-on lessons for primary, middle and high school, three for each. Each lesson is a single web page: open it and teach, even with no internet. Original, free, and yours to change.
 
 [中文](README.md)
 
