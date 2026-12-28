@@ -258,7 +258,7 @@ window.LESSON = {"id":"you-are-selection","title":"你就是那只鸟","about":{
   /* ---------- 讲台上的控件 ---------- */
   const ui = { el: null };
   // 讲台放不下时能滚动，底部渐隐提示下面还有；新出现的解释自动滚到看得见的地方
-  const more = () => { const e = ui.root; if (e) e.classList.toggle('more', e.scrollHeight - e.clientHeight - e.scrollTop > 6); }, reveal = (e) => requestAnimationFrame(() => { const r = ui.root; if (!r || !r.contains(e)) return; const d = e.getBoundingClientRect().bottom - r.getBoundingClientRect().bottom; if (d > 0) r.scrollTop += d + 4; more(); }); ui.reveal = reveal;
+  const more = () => { const e = ui.root; if (e) e.classList.toggle('more', Math.max(0, ...[...e.children].filter((c) => c.offsetHeight).map((c) => c.getBoundingClientRect().bottom)) - e.getBoundingClientRect().bottom > 6); }, reveal = (e) => requestAnimationFrame(() => { const r = ui.root; if (!r || !r.contains(e)) return; const d = e.getBoundingClientRect().bottom - r.getBoundingClientRect().bottom; if (d > 0) r.scrollTop += d + 4; more(); }); ui.reveal = reveal;
   const put = (e) => { ui.el.append(e); return e; };
   ui.p = (html, cls = '') => put(K.h('p' + (cls ? '.' + cls : ''), { html }));
   ui.eq = (html) => put(K.h('div.eq', { html }));
