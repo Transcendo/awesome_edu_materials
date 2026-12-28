@@ -1,0 +1,9 @@
+/* 墨绿的墙，象牙白和黑的瓷片，一点朱红 */
+:root { --bg: #1b3d31; --ink: #f6efdd; --ink2: #b9ccbb; --line: rgba(246, 239, 221, .28); --accent: #ff8a66; --on-accent: #2a120b; --sheet: #1d4336; --ok: #f0dfb4; }
+@media (min-aspect-ratio: 1001/1000) and (min-height: 481px) { #panel { width: 19rem; } }
+/* 手机上：答完题以后解释和按钮都要露出来，讲台允许再高一点 */
+@media (orientation: portrait), (max-aspect-ratio: 1/1) { #panel { max-height: 64%; } }
+@media (orientation: portrait) and (max-height: 700px) { #panel { max-height: 72%; } }
+/* 手机横着放：题目那一页太满，“第几题”先不写，好让解释露出来 */
+@media (orientation: landscape) and (max-height: 480px) { #panel .in > div > p.sub:first-child { display: none; } }
+#panel .go[disabled] { opacity: .35; cursor: default; }
