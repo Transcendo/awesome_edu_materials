@@ -1,0 +1,3 @@
+/* 清晨的港口：深青的水，暖白的字，一点晨光 */
+:root { --bg: #0a2329; --ink: #f6f0e2; --ink2: #b4cccb; --line: rgba(246, 240, 226, .28); --accent: #f6bd86; --on-accent: #2a1709; --sheet: #0d2f35; --ok: #bfe6ea; }
+#tags span { white-space: pre; text-shadow: 0 0 .35em rgba(3, 22, 26, .75); }

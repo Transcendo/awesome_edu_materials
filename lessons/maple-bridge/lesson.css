@@ -1,0 +1,11 @@
+/* 墨色的夜。唯一的暖色是渔火；第 5 页天亮时，字换成墨色 */
+:root { --bg: #0a0f14; --ink: #efebdc; --ink2: #a9b3b4; --line: rgba(226, 226, 208, .24); --accent: #f0a162; --on-accent: #1d130b; --sheet: #0e151b; --ok: #b9c9b4; }
+#panel p, h1, #bar .name, .tasks li { transition: color .35s; }
+#panel { transition: background .35s; }
+body.day { --ink: #18211f; --ink2: #46524f; --line: rgba(24, 33, 31, .34); --accent: #9c3f12; --on-accent: #fbf3e2; --sheet: #cfcfbf; --ok: #55705a; }
+#panel p:empty { display: none; }
+#handles button.plain.hint::after { display: none; }
+@media (orientation: portrait) { #panel p.two { min-height: 3.3em; } }
+#panel p { transition: color .35s, opacity .5s; }
+#panel p.gone { opacity: 0; }
+#panel .title { font-size: 1.3em; color: var(--ink); }

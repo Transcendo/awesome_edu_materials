@@ -310,7 +310,7 @@ window.LESSON = {"id":"teach-a-machine","title":"教一台机器认字","about":
   /* ---------- 主循环 ---------- */
   const update = (dt) => { clock += dt; runTweens(dt); runWaits(dt); if (L.update) L.update(W, dt, clock); live.forEach((f) => f(dt)); };
   const paint = () => { if (G) G.begin(); ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0); ctx.clearRect(0, 0, S.w, S.h); L.draw(W, S, G, clock); placeHandles(); sweepTags(); };
-  let last = 0, slow = 0; const frame = (now) => { if (testing) return; requestAnimationFrame(frame); try { tick(now); } catch (e) { if (!K.failed) console.error(e); K.failed = true; } };
+  let last = 0, slow = 0; const frame = (now) => { if (testing) return; requestAnimationFrame(frame); try { if (S.w !== Math.max(1, window.innerWidth) || S.h !== Math.max(1, window.innerHeight)) fit(); tick(now); } catch (e) { if (!K.failed) console.error(e); K.failed = true; } };
   const tick = (now) => { const raw = (now - last) / 1000; last = now; if (raw > 0 && raw < 0.5) { update(Math.min(raw, 0.05)); paint(); slow = K.lerp(slow, raw, 0.05); if (slow > 0.03 && S.q > 0.5 && clock > 3) { S.q *= 0.8; slow = 0; fit(); } } };   // 机器慢就自动降低清晰度
 
   K.lesson = (def) => {
