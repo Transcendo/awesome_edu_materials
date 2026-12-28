@@ -1,0 +1,11 @@
+/* 木桌和纸的颜色 */
+:root { --bg: #1d120b; --ink: #fdf1dc; --ink2: #d3bd9f; --line: rgba(255, 235, 205, .34); --accent: #ffcf6e; --on-accent: #2a1608; --sheet: #2b1b12; --ok: #b4dc98; }
+#bar button { background: rgba(34, 19, 10, .42); margin-left: .3rem; color: var(--ink); }
+#bar .name { color: var(--ink); text-shadow: 0 0 .3em rgba(30, 14, 4, .95), 0 0 .7em rgba(30, 14, 4, .85); }
+#nav .go:not(.main) { background: rgba(34, 19, 10, .5); }
+#tags span { text-shadow: 0 .05em .3em rgba(30, 14, 4, .75); }
+#tags span.dark { text-shadow: none; }
+input[type=range]:disabled { opacity: .45; }
+/* 数格子那一页字多，收紧一点 */
+#panel p.num { margin-bottom: .15rem; line-height: 1.35; }
+#panel p.num .big { font-size: 1.75em; }
