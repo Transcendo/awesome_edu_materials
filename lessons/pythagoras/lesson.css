@@ -1,0 +1,3 @@
+:root { --bg: #14171b; --ink: #f6efe0; --ink2: #c2bbab; --line: rgba(246, 239, 224, .26); --accent: #f2b65a; --on-accent: #231a0c; --sheet: #22262b; --ok: #a9d3a0; }
+/* 饼和红纸的提示画在画面里，沿着它们自己的边 */
+#handles .plain.hint::after { display: none; }
