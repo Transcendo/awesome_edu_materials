@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="renderer" content="webkit">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{name}}：小学、初中、高中的免费互动课</title>
+<meta name="claude:search" content="{{search}}">
+<meta name="description" content="{{desc}}">
+<meta property="og:title" content="{{name}}：小学、初中、高中的免费互动课">
+<meta property="og:description" content="{{desc}}">
+<meta property="og:image" content="https://transcendo.github.io/awesome_edu_materials/docs/images/school.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#151c42">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23232a57'/%3E%3Crect x='6' y='7' width='20' height='16' fill='%23ffd99a'/%3E%3Cpath d='M16 7v16M6 12h20' stroke='%23232a57' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+{{font}}
+{{css}}
+</style>
+</head>
+<body>
+<div id="school">
+  <header>
+    <nav><a href="#board">给老师和爸妈</a><a class="repo" href="https://github.com/Transcendo/awesome_edu_materials">GitHub</a></nav>
+    <h1>{{name}}</h1>
+    <p>小学、初中、高中的互动课。<br>免费，点开就能上，断网也能用。</p>
+    <figure id="moon"><canvas width="320" height="320" aria-hidden="true"></canvas><figcaption></figcaption></figure>
+  </header>
+{{roof}}
+  <main>
+{{floors}}
+  </main>
+  <div class="ground">
+{{trees}}
+{{yard}}
+  </div>
+</div>
+<section id="board">
+  <div class="papers">
+    <article>
+      <h2>老师这样用</h2>
+      <p>投到大屏上，像幻灯片一样翻页。翻页笔、键盘、触屏都行。</p>
+      <p>每一页右上角都有备注：该问什么、等什么、学生容易卡在哪儿。</p>
+      <p>教室没有网？把下面的文件存进 U 盘，双击就开。</p>
+    </article>
+    <article>
+      <h2>爸爸妈妈放心</h2>
+      <p>不用注册，没有广告，没有排行榜，也不催孩子天天来。</p>
+      <p>课件不联网，不收集任何信息。孩子写的、画的，关掉页面就没了。</p>
+      <p>一节课十几二十分钟，最后总有一件离开屏幕去做的事。</p>
+    </article>
+    <article>
+      <h2>哪里不对，请告诉我们</h2>
+      <p>课是人和 AI 一起做的。公式和数据有程序核对，每节课都请另外的 AI 审过，再改过。</p>
+      <p>可它还没有进过真正的教室。发现讲错了、孩子没听懂，请<a href="https://github.com/Transcendo/awesome_edu_materials/issues">写在这里</a>。</p>
+    </article>
+  </div>
+  <div class="table">
+    <h2>课表</h2>
+    <table>
+      <thead><tr><th>课</th><th>给谁</th><th>对应课标</th><th>离线文件</th></tr></thead>
+      <tbody>
+{{rows}}
+      </tbody>
+    </table>
+    <p class="fine">不是官方教材，也没有经过教育部门审定。对应课标由我们自己对照，仅供备课参考。</p>
+  </div>
+  <footer>代码用 MIT 许可，课件内容用 CC BY 4.0，可以改、可以商用，注明出处就行。字体是霞鹜文楷，用 OFL 许可。</footer>
+</section>
+<script>
+{{js}}
+</script>
+</body>
+</html>

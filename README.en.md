@@ -1,0 +1,51 @@
+# Huangran Classroom (恍然课堂)
+
+Hands-on lessons for primary, middle and high school. Each lesson is a single web page: open it and teach, even with no internet. Original, free, and yours to change.
+
+[中文](README.md)
+
+[![A school building at dusk; every lit window is a lesson](docs/images/school.jpg)](https://transcendo.github.io/awesome_edu_materials/)
+
+**[Walk in and pick a lesson →](https://transcendo.github.io/awesome_edu_materials/)** (lessons are in Chinese)
+
+<!-- lessons-en -->
+<table>
+<tr><td width="33%" valign="top"><a href="https://transcendo.github.io/awesome_edu_materials/lessons/moon-phases/"><img src="lessons/moon-phases/cover.jpg" alt="月亮为什么会变脸"></a><br><b><a href="https://transcendo.github.io/awesome_edu_materials/lessons/moon-phases/">Why the Moon changes its face</a></b><br>Same Moon, so why does it look different every night? Who took a bite out of it?<br><sub>Primary science, 18 min</sub></td></tr>
+</table>
+<!-- /lessons-en -->
+
+## What a lesson feels like
+
+![Dragging the Moon around the Earth while the small window shows what people on the ground see](docs/images/play.gif)
+
+A child sees something odd and makes a guess. Then they try it with their own hands, and the picture shows whether the guess holds. Only after that does the lesson name the idea. It ends with a question in a new setting and something to do away from the screen.
+
+Nothing on screen is a canned animation. Moonrise times, a tiny machine's guesses, which moths survive: all of it is computed live from a small model that has its own tests.
+
+## For teachers
+
+- Works on a classroom screen, a laptop or a phone. Page with a clicker, the arrow keys or touch.
+- No internet in the room? Save a lesson's `index.html` to a USB stick and double-click it. Every file is under 1 MB.
+- Every page has teacher notes: what to ask, what to wait for, where students get stuck.
+
+## What we leave out on purpose
+
+No accounts, ads, rankings, countdown pressure, network calls, data collection or chatbots.
+
+## Where it falls short
+
+The lessons are made by people and AI together. Formulas and data are checked by tests, and each lesson was reviewed and revised by separate AI reviewers. **No real class has used them yet**, and no subject teacher has gone through them line by line. Curriculum references are our own reading, not an official endorsement. If something is wrong or confusing, please [open an issue](https://github.com/Transcendo/awesome_edu_materials/issues).
+
+## Build
+
+```bash
+npm install
+```
+
+```bash
+npm run build
+```
+
+## License
+
+Code is [MIT](LICENSE). Lesson content is [CC BY 4.0](licenses/CC-BY-4.0.txt). The embedded font is a renamed subset of LXGW WenKai GB under [SIL OFL 1.1](licenses/OFL-1.1-LXGW-WenKai-GB.txt). See [NOTICE](NOTICE.md).

@@ -1,0 +1,66 @@
+{
+  "name": "恍然课堂",
+  "floors": [
+    {
+      "stage": "高中",
+      "floor": "三楼",
+      "rooms": [
+        "you-are-selection",
+        "throw-to-orbit",
+        "restless-balance"
+      ]
+    },
+    {
+      "stage": "初中",
+      "floor": "二楼",
+      "rooms": [
+        "teach-a-machine",
+        "pythagoras",
+        "why-ships-float"
+      ]
+    },
+    {
+      "stage": "小学",
+      "floor": "一楼",
+      "rooms": [
+        "moon-phases",
+        "circle-area",
+        "maple-bridge"
+      ]
+    }
+  ],
+  "soon": {
+    "you-are-selection": {
+      "title": "你就是那只鸟",
+      "subject": "生物"
+    },
+    "teach-a-machine": {
+      "title": "教一台机器认字",
+      "subject": "信息科技"
+    },
+    "throw-to-orbit": {
+      "title": "把苹果扔成月亮",
+      "subject": "物理"
+    },
+    "restless-balance": {
+      "title": "停不下来的平衡",
+      "subject": "化学"
+    },
+    "pythagoras": {
+      "title": "三块正方形的秘密",
+      "subject": "数学"
+    },
+    "why-ships-float": {
+      "title": "铁船为什么不沉",
+      "subject": "物理"
+    },
+    "circle-area": {
+      "title": "圆，拆开来看",
+      "subject": "数学"
+    },
+    "maple-bridge": {
+      "title": "枫桥那一夜",
+      "subject": "语文"
+    }
+  }
+}

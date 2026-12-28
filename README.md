@@ -1,0 +1,68 @@
+# 恍然课堂
+
+给小学、初中、高中的互动课。每节课是一个网页文件，点开就能上，断网也能用。原创，免费，可以随便改。
+
+[English](README.en.md)
+
+[![一栋黄昏里的教学楼，每扇亮着的窗户是一节课](docs/images/school.jpg)](https://transcendo.github.io/awesome_edu_materials/)
+
+**[走进教学楼，挑一节课 →](https://transcendo.github.io/awesome_edu_materials/)**
+
+<!-- lessons -->
+<table>
+<tr><td width="33%" valign="top"><a href="https://transcendo.github.io/awesome_edu_materials/lessons/moon-phases/"><img src="lessons/moon-phases/cover.jpg" alt="月亮为什么会变脸"></a><br><b><a href="https://transcendo.github.io/awesome_edu_materials/lessons/moon-phases/">月亮为什么会变脸</a></b><br>同一个月亮，怎么天天不一样？是谁把它“咬”掉了一块？<br><sub>小学科学，五、六年级，18 分钟</sub></td></tr>
+</table>
+<!-- /lessons -->
+
+## 一节课是什么样的
+
+![拖着月亮绕地球走，小窗里的月亮跟着变胖变瘦](docs/images/play.gif)
+
+这是《月亮为什么会变脸》。孩子先看见一件怪事，猜一个答案；然后自己动手，拖着月亮绕地球走一圈，看地上的人会看到什么。猜得对不对，画面会告诉他。最后关掉图，用自己的话讲给别人听。
+
+每节课都这样走：**看见怪事，先猜，动手弄出证据，再把话说准，换个场景想一想，最后离开屏幕去做一件事。**
+
+画面不是播放好的动画。月亮什么时候升起、机器把字认成几，都是按真实规律当场算出来的，所以孩子怎么弄，它就怎么变。
+
+## 老师怎么用
+
+- **在线上课**：点开上面的链接，按右上角全屏。翻页笔、键盘左右键、触屏都能翻页。
+- **教室没有网**：打开那节课的 `index.html`，另存到 U 盘，双击就开。每个文件不到 1 MB，字体也在里面。
+- **备注**：每页右上角有一个小本子，写着这一页该问什么、等什么、学生容易卡在哪儿。
+- **随时能跳**：页面不上锁，任务没做完也能翻。按 `B` 黑屏，让大家抬头听你说。
+
+需要 Chrome 86、Edge 86 或 Safari 14.1 以上。老电脑显卡不行也能上，会自动换成简版画面。
+
+## 给孩子用，这些事我们不做
+
+不注册，不放广告，不排名，不计时催促，不联网，不收集信息，课里也没有聊天机器人。学校审查时可以直接看这份[给学校的说明](docs/给学校的说明.md)。
+
+## 它还不够好的地方
+
+- 课是人和 AI 一起做的。公式和数据有程序核对，每节课都请另外的 AI 当学科老师、当学生、当美术审过，再改过。但**还没有真正的班级上过**，也没有学科老师逐字审过。
+- 课标对应关系是我们自己对照的，不是官方教材，也没有经过教育部门审定。
+- 每节课里为了看清而做的简化，都写在课件的备注里。
+
+发现讲错了、孩子没听懂、教室电脑打不开，请[告诉我们](https://github.com/Transcendo/awesome_edu_materials/issues)。这对下一个孩子很有用。
+
+## 一起做课
+
+```bash
+npm install
+```
+
+```bash
+npm run build
+```
+
+一节课就是 `lessons/` 下的一个文件夹：`lesson.json` 写信息，`model.js` 写规律，`lesson.js` 写画面和每一页，`test.mjs` 拿公认的数值核对规律。构建后合成一个 `index.html`。
+
+动手前请先读[课件标准](docs/课件标准.md)，再看[怎么参与](CONTRIBUTING.md)。不会写代码也能帮忙：说说你最想让哪个知识点变得能动手玩。
+
+## 许可
+
+- 代码：[MIT](LICENSE)
+- 课件内容（文字、画面、教学设计）：[CC BY 4.0](licenses/CC-BY-4.0.txt)。可以改编，可以商用，请注明“恍然课堂”和本仓库地址。
+- 字体：霞鹜文楷 GB 的子集，改名为 KeKai，[SIL OFL 1.1](licenses/OFL-1.1-LXGW-WenKai-GB.txt)。
+
+其他来源见 [NOTICE](NOTICE.md)。
