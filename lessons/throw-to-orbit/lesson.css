@@ -1,0 +1,13 @@
+/* 这节课的颜色：夜里的雪山、清晨的光、一只红苹果 */
+:root { --bg: #05070d; --ink: #f3ead8; --ink2: #b4bccb; --accent: #f0b660; --on-accent: #21170a; --sheet: #0c121e; --ok: #a9cf9a; --line: rgba(243, 234, 216, .24); }
+#panel h1, #panel p, #panel .tasks li, #panel .sl { text-shadow: 0 0 .5em rgba(4, 6, 12, .85); }
+#panel .sl { margin: .1rem 0 .3rem; }
+#panel .row { margin-bottom: .1rem; }
+#panel .tasks { margin: .1rem 0 .3rem; }
+#tags span { text-shadow: 0 0 .35em rgba(4, 6, 12, .95), 0 0 .12em rgba(4, 6, 12, .9); }
+#panel .pick { background: rgba(6, 9, 16, .42); }
+#panel .pick.on { background: var(--accent); }
+#panel .pick.yes { background: var(--ok); }
+@media (orientation: landscape) { #panel input[type=range] { height: 1.7rem; } }
+#nav .go:not(.main) { background: rgba(6, 9, 16, .5); }
+@media (orientation: portrait), (max-aspect-ratio: 1/1), (max-height: 500px) { #panel .sl { margin: 0; } #panel .row { margin-bottom: 0; } #panel .tasks { margin: 0 0 .1rem; } #panel .tasks li { padding: .14rem 0; line-height: 1.4; } #panel p { margin-bottom: .35rem; } }
