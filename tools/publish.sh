@@ -5,7 +5,7 @@ cd "$(git rev-parse --show-toplevel)"
 export GIT_INDEX_FILE="$(git rev-parse --git-dir)/index.pages"
 rm -f "$GIT_INDEX_FILE"
 git read-tree --empty
-git ls-tree -r HEAD | grep -E '	(index\.html|docs/images/.*|licenses/.*|lessons/[^/]+/(index\.html|cover\.jpg))$' | git update-index --index-info
+git ls-tree -r HEAD | grep -E '	(index\.html|docs/images/.*|licenses/.*|lessons/[^/]+/(index\.html|cover\.jpg|sheet\.pdf))$' | git update-index --index-info
 printf '' | git hash-object -w --stdin | { read h; git update-index --add --cacheinfo "100644,$h,.nojekyll"; }
 tree=$(git write-tree)
 commit=$(git commit-tree "$tree" -m "网站：$(git log -1 --format=%h) $(git log -1 --format=%s)")

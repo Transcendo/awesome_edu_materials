@@ -17,6 +17,7 @@
   if (window.claude) {
     for (const a of document.querySelectorAll('a[download]')) { a.removeAttribute('download'); a.textContent = '打开'; }
     document.getElementById('usb').innerHTML = '教室没有网？去 <a href="https://github.com/Transcendo/awesome_edu_materials">GitHub</a> 把课的文件存进 U 盘，双击就开。';
+    for (const a of document.querySelectorAll('a.pdf')) { a.href = 'https://transcendo.github.io/awesome_edu_materials/' + a.getAttribute('href'); a.target = '_blank'; a.rel = 'noopener'; }
     const ids = new Map([...document.querySelectorAll('a[href^="lessons/"]')].map((a) => [a.getAttribute('href').split('/')[1], a])); let box = null;
     const show = () => { const id = location.hash.slice(1), a = ids.get(id); if (box) { box.remove(); box = null; document.documentElement.style.overflow = ''; } if (!a) return;
       box = document.createElement('iframe'); box.src = `lessons/${id}/index.html#room`; box.title = a.textContent.trim(); box.allow = 'fullscreen; autoplay'; box.setAttribute('allowfullscreen', ''); box.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;border:0;z-index:99;background:#05070f'; box.onload = () => { try { box.contentWindow.focus(); } catch (e) { /* 点一下就好 */ } }; document.documentElement.style.overflow = 'hidden'; document.body.append(box); };

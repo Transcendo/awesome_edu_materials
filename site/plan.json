@@ -7,7 +7,8 @@
       "rooms": [
         "you-are-selection",
         "throw-to-orbit",
-        "restless-balance"
+        "restless-balance",
+        "zoom-until-straight"
       ]
     },
     {
@@ -16,7 +17,8 @@
       "rooms": [
         "teach-a-machine",
         "pythagoras",
-        "why-ships-float"
+        "why-ships-float",
+        "mountain-on-paper"
       ]
     },
     {
@@ -25,7 +27,8 @@
       "rooms": [
         "moon-phases",
         "circle-area",
-        "maple-bridge"
+        "maple-bridge",
+        "equal-shares"
       ]
     }
   ],
@@ -61,6 +64,18 @@
     "maple-bridge": {
       "title": "枫桥那一夜",
       "subject": "语文"
+    },
+    "zoom-until-straight": {
+      "title": "把弯的放大到变直",
+      "subject": "数学"
+    },
+    "mountain-on-paper": {
+      "title": "把一座山压成一张纸",
+      "subject": "地理"
+    },
+    "equal-shares": {
+      "title": "分得越多，拿得越少",
+      "subject": "数学"
     }
   }
 }
