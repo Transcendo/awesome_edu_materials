@@ -1,0 +1,8 @@
+:root { --bg: #e9dfca; --ink: #2b2a26; --ink2: #5e584c; --line: rgba(60, 45, 25, .3); --accent: #a83a18; --on-accent: #fff7e8; --sheet: #f7f0e1; --ok: #8cbd80; }
+.pick { background: rgba(255, 251, 240, .55); }
+.pick.on { background: var(--accent); }
+.go { background: rgba(255, 251, 240, .5); }
+.go.main { background: var(--accent); }
+#bar button { color: var(--ink); }
+/* 手指按哪里，山就从哪里长：按和拖都交给画布，这个按钮只留给键盘 */
+#handles button[aria-label="捏山的位置"] { pointer-events: none; }

@@ -1,0 +1,16 @@
+:root { --bg: #0b1530; --ink: #f6f1e4; --ink2: #b9c6dc; --line: rgba(226, 234, 248, .24); --accent: #f3c65a; --on-accent: #22190a; --sheet: #101c3c; --ok: #a5d9a0; }
+.f { display: inline-block; vertical-align: middle; text-align: center; line-height: 1.12; margin: 0 .12em; font-size: .94em; }
+.f > span { display: block; padding: 0 .22em; } .f > span + span { border-top: .075em solid currentColor; }
+.sub .f { font-size: 1em; } h1 .f { font-size: .8em; }
+.nb { white-space: nowrap; }
+#tags span { text-shadow: 0 .04rem .12rem rgba(6, 12, 32, .95), 0 0 .5rem rgba(6, 12, 32, .8); font-size: .95rem; }
+@media (orientation: portrait) { #tags span { font-size: .92rem; } }
+@media (orientation: portrait) { .row .go { padding: 0 .95rem; } }
+/* 长条的东西，整条都能按住：把手的圆圈只画在中间，能按的地方往两边放宽 */
+#handles button::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; right: 0; }
+#handles button[aria-label="拖动上面那条糕"]::before { left: -240%; right: -240%; }
+#handles button[aria-label^="往下拉"]::before { left: -165%; right: -165%; }
+#handles button[aria-label="拖动 3 份里的一份"]::before { left: -50%; right: -50%; }
+#handles button[aria-label="拖动 4 份里的一份"]::before { left: -25%; right: -25%; }
+/* 没做完时的“继续”垫一层深蓝，免得和布上的白花搅在一起 */
+#nav .go.next:not(.main) { background: rgba(11, 21, 48, .78); }
