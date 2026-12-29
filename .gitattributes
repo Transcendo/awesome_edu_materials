@@ -1,0 +1,4 @@
+# 构建出来的文件：不算进语言统计，看改动时默认折叠
+index.html linguist-generated=true
+lessons/*/index.html linguist-generated=true
+README*.md linguist-documentation=true
