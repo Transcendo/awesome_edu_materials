@@ -1,12 +1,14 @@
-name: 检查
+name: 检查和上线
 on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   check:
+    name: 检查
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,3 +21,39 @@ jobs:
         run: npm test
       - name: 构建课件和首页
         run: npm run build
+      - name: 提交的文件就是构建出来的文件
+        run: git diff --stat --exit-code || { echo "::error::源文件改了，但没有重新构建。请在本机运行 npm run build，再提交一次。"; exit 1; }
+  # 合并到 main 并且检查通过，网站自动更新。平时提的 PR 只检查，不上线
+  deploy:
+    name: 上线
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: website
+      url: https://transcendo.github.io/awesome_edu_materials/
+    steps:
+      - uses: actions/checkout@v4
+      - name: 更新网站
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          sh tools/publish.sh
+      - name: 等网站换成这一版
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          want=$(git rev-parse HEAD); site=https://transcendo.github.io/awesome_edu_materials
+          for i in $(seq 1 40); do
+            [ "$(curl -fsS "$site/version.txt?$i" 2>/dev/null)" = "$want" ] && { echo "已上线：$want"; exit 0; }
+            # 用流水线推上去的提交有时不会自己触发网站更新，等一会儿没动静就主动要求一次
+            [ "$i" = 6 ] && gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+            sleep 10
+          done
+          echo "::error::推上去了，但网站还没换成这一版"; exit 1
