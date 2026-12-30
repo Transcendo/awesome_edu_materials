@@ -8,7 +8,12 @@
         "you-are-selection",
         "throw-to-orbit",
         "restless-balance",
-        "zoom-until-straight"
+        "zoom-until-straight",
+        "wind-turns-back",
+        "red-light-apples",
+        "banquet-seats",
+        "climb-high",
+        "red-cliff"
       ]
     },
     {
@@ -18,7 +23,9 @@
         "teach-a-machine",
         "pythagoras",
         "why-ships-float",
-        "mountain-on-paper"
+        "mountain-on-paper",
+        "lost-my-key",
+        "movable-type"
       ]
     },
     {
@@ -28,7 +35,9 @@
         "moon-phases",
         "circle-area",
         "maple-bridge",
-        "equal-shares"
+        "equal-shares",
+        "light-the-bulb",
+        "high-and-low"
       ]
     }
   ],
@@ -76,6 +85,42 @@
     "equal-shares": {
       "title": "分得越多，拿得越少",
       "subject": "数学"
+    },
+    "wind-turns-back": {
+      "title": "海边的风，晚上往回吹",
+      "subject": "地理"
+    },
+    "red-light-apples": {
+      "title": "机器说坏了，多半没坏",
+      "subject": "数学"
+    },
+    "lost-my-key": {
+      "title": "钥匙现在在哪儿",
+      "subject": "英语"
+    },
+    "movable-type": {
+      "title": "板子还在，活字拆了",
+      "subject": "历史"
+    },
+    "light-the-bulb": {
+      "title": "灯泡为什么不亮",
+      "subject": "科学"
+    },
+    "high-and-low": {
+      "title": "一根弦，好多个声音",
+      "subject": "科学"
+    },
+    "banquet-seats": {
+      "title": "剑没出鞘，座位先说话",
+      "subject": "语文"
+    },
+    "climb-high": {
+      "title": "《登高》",
+      "subject": "语文"
+    },
+    "red-cliff": {
+      "title": "《赤壁赋》",
+      "subject": "语文"
     }
   }
 }

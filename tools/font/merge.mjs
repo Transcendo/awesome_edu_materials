@@ -10,11 +10,13 @@ const require = createRequire(import.meta.url), fontverter = require('fontverter
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const src = path.resolve(process.argv[2] || path.join(root, 'node_modules/lxgw-wenkai-gb-web/lxgwwenkaigb-medium'));
 
-// 要收的字：GB2312 全部汉字 + 课件会用到的符号
+// 要收的字：GB2312 全部汉字 + 课件会用到的符号，再加几个人名用字
 const want = new Set(), gbk = new TextDecoder('gbk');
 for (let a = 0xb0; a <= 0xf7; a++) for (let b = 0xa1; b <= 0xfe; b++) { const c = gbk.decode(Uint8Array.of(a, b)); if (c.length === 1 && c !== '\ufffd') want.add(c.codePointAt(0)); }
 for (let c = 0x20; c < 0x7f; c++) want.add(c);
-for (const c of ' ·×÷±−≈≠≤≥∞√∑∫∂∆∠⊥∥△▲▽▼◀▶○●◎□■◇◆★☆✓✗→←↑↓↔⇌⇒⇄°′″%‰℃Ω¹²³⁴⁵⁶⁷⁸⁹⁰⁺⁻ⁿ₀₁₂₃₄₅₆₇₈₉₊₋½⅓⅔¼¾αβγδεζηθλμνπρστφχψωΔΘΛΣΦΨΩāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüńňǹḿɡɑ①②③④⑤⑥⑦⑧⑨⑩，。、；：？！…—–‘’“”（）《》〈〉「」『』【】〔〕～￥〇々') want.add(c.codePointAt(0));
+for (const c of ' ·×÷±−≈≠≤≥∞√∑∫∂∆∠⊥∥△▲▽▼◀▶○●◎□■◇◆★☆✓✗→←↑↓↔⇌⇒⇄°′″%‰℃Ω¹²³⁴⁵⁶⁷⁸⁹⁰⁺⁻ⁿ₀₁₂₃₄₅₆₇₈₉₊₋½⅓⅔¼¾αβγδεζηθλμνπρστφχψωΔΘΛΣΦΨΩāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüńňǹḿɡɑ①②③④⑤⑥⑦⑧⑨⑩，。、；：？！…—–‘’“”（）《》〈〉「」『』【】〔〕～￥〇々昇' +
+  // 高中语文课文里 GB2312 没有的字：鸿门宴、离骚、庖丁解牛、逍遥游、蜀道难、石钟山记、赤壁赋、渔父等
+  '玦瞋蚡鲰鞿纕茝诼偭溘侘傺圜芰騞砉軱磔踦綮郤蜩鴳湌飡巉豗砯猱訇剡囷崤镞僇窾罅噌吰镗鞳歠餔醨哳匏髀跽慄濩渌陂缦搢揾歘樯隳瓮牖') want.add(c.codePointAt(0));
 
 const parse = (buf) => { const n = buf.readUInt16BE(4), t = {}; for (let i = 0; i < n; i++) { const o = 12 + i * 16; t[buf.toString('latin1', o, o + 4)] = buf.subarray(buf.readUInt32BE(o + 8), buf.readUInt32BE(o + 8) + buf.readUInt32BE(o + 12)); } return t; };
 const cmapOf = (c) => { const n = c.readUInt16BE(2), m = new Map(); for (let i = 0; i < n; i++) { const o = c.readUInt32BE(4 + i * 8 + 4), f = c.readUInt16BE(o); if (f === 12) { const g = c.readUInt32BE(o + 12); for (let k = 0; k < g; k++) { const p = o + 16 + k * 12, s = c.readUInt32BE(p), e = c.readUInt32BE(p + 4), id = c.readUInt32BE(p + 8); for (let u = s; u <= e; u++) m.set(u, id + u - s); } } else if (f === 4) { const sc = c.readUInt16BE(o + 6) / 2; for (let k = 0; k < sc; k++) { const e = c.readUInt16BE(o + 14 + k * 2), s = c.readUInt16BE(o + 16 + sc * 2 + k * 2), d = c.readUInt16BE(o + 16 + sc * 4 + k * 2), rp = o + 16 + sc * 6 + k * 2, r = c.readUInt16BE(rp); for (let u = s; u <= e && u < 0xffff; u++) { let g = r ? c.readUInt16BE(rp + r + (u - s) * 2) : u; if (g || !r) g = (g + d) & 0xffff; if (g) m.set(u, g); } } } } return m; };

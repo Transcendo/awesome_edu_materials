@@ -6,9 +6,11 @@ cd "$(git rev-parse --show-toplevel)"
 export GIT_INDEX_FILE="$(git rev-parse --git-dir)/index.pages"
 rm -f "$GIT_INDEX_FILE"
 git read-tree --empty
-git ls-tree -r HEAD | grep -E '	(index\.html|docs/images/.*|licenses/.*|lessons/[^/]+/(index\.html|cover\.jpg|sheet\.pdf))$' | git update-index --index-info
+git ls-tree -r HEAD | grep -E '	((index|teachers|kids|parents|more)\.html|docs/images/.*|licenses/.*|lessons/[^/]+/(index\.html|cover\.jpg|sheet\.pdf|card\.pdf))$' | git update-index --index-info
 printf '' | git hash-object -w --stdin | { read h; git update-index --add --cacheinfo "100644,$h,.nojekyll"; }
 git rev-parse HEAD | git hash-object -w --stdin | { read h; git update-index --add --cacheinfo "100644,$h,version.txt"; }   # 网站现在是哪一版
+# 全部课件和纸质材料打成一个包，解压到 U 盘就能用
+sh tools/pack.sh >/dev/null && git hash-object -w .shots/huangran-ketang.zip | { read h; git update-index --add --cacheinfo "100644,$h,huangran-ketang.zip"; }
 tree=$(git write-tree)
 commit=$(git commit-tree "$tree" -m "网站：$(git log -1 --format=%h) $(git log -1 --format=%s)")
 git push -f origin "$commit:refs/heads/gh-pages"

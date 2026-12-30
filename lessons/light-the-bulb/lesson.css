@@ -1,0 +1,6 @@
+:root { --bg: #070b14; --ink: #f3ecdd; --ink2: #aab8cc; --line: rgba(206, 220, 240, .26); --accent: #f0b35c; --on-accent: #23160a; --sheet: #0d1422; --ok: #a9cf9a; }
+#tags span { text-shadow: 0 .04rem .12rem rgba(3, 6, 14, .95), 0 0 .5rem rgba(3, 6, 14, .85); font-size: .92rem; }
+.nb { white-space: nowrap; }
+.warn { color: #f2a07c; }
+#nav .go.next:not(.main) { background: rgba(7, 11, 20, .72); }
+#handles button.item::after { top: 24%; right: 24%; bottom: 24%; left: 24%; }

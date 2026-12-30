@@ -1,0 +1,7 @@
+/* 傍晚的木作坊：老木头、黑漆、窗格里漏进来的光 */
+:root { --bg: #150d08; --ink: #f8efdf; --ink2: #cdb9a0; --line: rgba(248, 226, 196, .28); --accent: #f0bd74; --on-accent: #25160a; --sheet: #23160e; --ok: #b9d59a; }
+.nb { white-space: nowrap; }
+#tags span { text-shadow: 0 .05rem .16rem rgba(18, 9, 4, .95), 0 0 .5rem rgba(18, 9, 4, .8); }
+@media (orientation: portrait) { #tags span { font-size: .92rem; } .row .go { padding: 0 1rem; } }
+/* 右上角的按钮有时压着亮窗，垫一点暗影 */
+#bar button { color: var(--ink); } #bar svg { filter: drop-shadow(0 0 .18rem rgba(20, 10, 4, .95)) drop-shadow(0 0 .3rem rgba(20, 10, 4, .8)); }

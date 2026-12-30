@@ -1,0 +1,20 @@
+:root { --bg: #080605; --ink: #f6ecd9; --ink2: #c3b397; --line: rgba(240, 217, 168, .28); --accent: #eab45f; --on-accent: #211405; --sheet: #15100b; --ok: #b9cf9a; }
+/* 原文：大字，分成几截；说中了的亮，放错了的暗一点、带虚线 */
+.yuan { font-size: 1.5rem; line-height: 1.62; margin: 0 0 .15rem; color: var(--ink); }
+.yuan span { transition: color .3s; border-bottom: .09rem solid transparent; }
+.yuan .on { color: var(--accent); } .yuan .off { color: var(--ink2); border-bottom: .09rem dashed var(--ink2); }
+.yuan i { font-style: normal; display: inline-block; min-width: 1.3em; text-align: center; border-bottom: .09rem solid var(--ink2); } .yuan .got i { display: none; } .yuan .got::after { content: '西'; }
+#panel p.src { font-size: .86rem; line-height: 1.5; color: var(--ink2); margin: 0 0 .7rem; }
+.q1 { display: block; font-size: 1.22rem; line-height: 1.5; color: var(--accent); margin-bottom: .3rem; }
+#panel p.claim { font-size: 1.36rem; line-height: 1.45; }
+.chips { display: flex; flex-wrap: wrap; margin: 0 -.5rem .4rem 0; }
+.chip { font-size: 1.12rem; min-height: 46px; padding: 0 .95rem; margin: 0 .5rem .5rem 0; border-radius: .5rem; border: .08rem solid var(--line); background: rgba(20, 14, 9, .6); transition: background .2s, color .2s; }
+.chip:hover { border-color: var(--ink2); } .chip.yes { background: var(--ok); color: #1b2210; border-color: transparent; } .chip.no { color: var(--ink2); opacity: .62; }
+#tags span { text-shadow: 0 .05rem .15rem rgba(5, 3, 2, .95), 0 0 .4rem rgba(5, 3, 2, .8); font-size: 1rem; }
+#nav .go.next:not(.main) { background: rgba(8, 6, 5, .72); }
+#panel p:empty { display: none; }
+@media (orientation: portrait) { .yuan { font-size: 1.26rem; line-height: 1.55; } .row .go { padding: 0 1.1rem; } #panel p.claim { font-size: 1.2rem; margin-bottom: .45rem; } .q1 { font-size: 1.1rem; } #panel p.src { margin-bottom: .45rem; } }
+@media (orientation: portrait) and (max-height: 700px) { .yuan { font-size: 1.14rem; line-height: 1.45; } #panel p.src { font-size: .84rem; margin-bottom: .3rem; } .q1 { line-height: 1.4; } .chip { min-height: 44px; margin-bottom: .35rem; padding: 0 .75rem; font-size: 1.05rem; } }
+@media (orientation: landscape) and (max-height: 480px) { .yuan { font-size: 1.14rem; line-height: 1.42; } #panel p.src { font-size: .9rem; line-height: 1.35; margin-bottom: .25rem; } .q1 { font-size: 1.05rem; line-height: 1.35; margin-bottom: .1rem; } #panel p.claim { font-size: 1.1rem; margin-bottom: .3rem; } .chip { min-height: 44px; margin: 0 .35rem .3rem 0; padding: 0 .7rem; font-size: 1rem; } .row .go { min-height: 44px; height: 44px; padding: 0 1rem; } #tags span { font-size: .92rem; } }
+.chips.done .no { display: none; }
+#panel .four { flex-wrap: nowrap; } #panel .four .go { padding: 0; flex: 0 1 4.6rem; min-width: 0; white-space: nowrap; }

@@ -4,14 +4,18 @@
 
 - **上课试一次。** 告诉我们哪一页学生没听懂、哪句话说得不对、教室电脑有没有卡。请不要写学生姓名，也不要上传学生的照片。
 - **指出错误。** 说清是哪节课、哪一页，最好带上依据。
+- **试一张家长卡。** 照着和孩子聊一次、做一次，告诉我们哪句话问不下去，哪个小实验没做成。
+- **推荐一个好资源。** 要讲得准，能免费用上主要功能，不拿孩子做生意，而且你自己真的用过。
 - **许愿一节课。** 说说哪个知识点学生最容易想错，他们通常怎么想。
 
 都写在 [Issues](https://github.com/Transcendo/awesome_edu_materials/issues) 里就行。
 
 ## 做一节新课
 
+第一次做，或者打算让 AI 帮忙，先看[用 AI 做一节课](docs/用AI做一节课.md)。
+
 1. 先把 `lessons/moon-phases/` 从头玩一遍，再读[课件标准](docs/课件标准.md)。
-2. 新建 `lessons/<英文名>/`，照着样板写 `lesson.json`、`model.js`、`lesson.js`、`test.mjs`。
+2. 新建 `lessons/<英文名>/`，照着样板写 `lesson.json`、`model.js`、`lesson.js`、`test.mjs`，再写 `sheet.mjs`（学习单和教案）和 `family.json`（家长卡和孩子的挑战，写法见 `tools/pages.mjs` 开头）。把英文名加进 `site/plan.json`。
 3. 构建和检查：
 
 ```bash
@@ -24,6 +28,14 @@ npm test
 
 ```bash
 npm run check
+```
+
+```bash
+node tools/sheet.mjs <英文名> && node tools/card.mjs <英文名>
+```
+
+```bash
+npm run pages
 ```
 
 `check` 会用本机的 Chrome 打开课件，在六种屏幕上逐页检查：字有没有溢出、按钮点不点得到、任务能不能完成、有没有报错、有没有联网。

@@ -1,0 +1,54 @@
+/* 老师、孩子、爸妈三个入口：和首页同一片黄昏，纸贴在木墙上 */
+:root { --ink: #33272b; --dim: #6d5c5b; --link: #8c3b22; --paper: #f7eedb; --line: #d9cbb3; --kai: 'KeKai', 'LXGW WenKai GB', 'Kaiti SC', 'STKaiti', 'KaiTi', serif; color-scheme: light; }
+* { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #43262f; color: var(--ink); font: 18px/1.7 var(--kai); }
+a { color: var(--link); text-underline-offset: .2em; } img, svg { display: block; } b, h1, h2, h3 { font-weight: 400; } h1, h2, h3, p, ol { margin: 0; padding: 0; } i { font-style: normal; }
+:focus-visible { outline: 3px solid #c8673f; outline-offset: 3px; }
+
+header { background: linear-gradient(#1d2454 0, #4a4688 30%, #7d5d95 60%, #c07b7d 88%, #d98a72); color: #fbf3e4; }
+nav, .top, main, footer { width: min(1080px, 100% - 2.4rem); margin: 0 auto; }
+nav { display: flex; flex-wrap: wrap; gap: 0 1.7rem; padding-top: .7rem; }
+nav a { color: #dcd8ea; text-decoration: none; padding: .55rem 0; min-height: 44px; } nav a:hover { color: #fff; } nav .home { margin-right: auto; } nav .home::before { content: '←'; margin-right: .4em; font-family: sans-serif; }
+nav [aria-current] { color: #ffe0a3; box-shadow: inset 0 -2px #ffe0a3; }
+.top { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; padding-top: 2.2rem; } .top > div { padding-bottom: 3rem; flex: 1 1 26rem; }
+h1 { font-size: clamp(2.3rem, 5.4vw, 3.7rem); line-height: 1.2; } h1 span { display: inline-block; } .top p { margin-top: .9rem; font-size: 1.18rem; max-width: 27em; }
+.scene { flex: 0 1 27rem; width: 27rem; height: auto; }
+
+main { padding: 2rem 0 1rem; display: grid; gap: 1.6rem; }
+.paper, .odd { background: var(--paper); padding: 1.8rem 2rem; box-shadow: 0 10px 22px -8px rgba(20, 8, 14, .6); }
+h2 { font-size: 1.6rem; line-height: 1.35; margin-bottom: .7rem; } h3 { font-size: 1.3rem; line-height: 1.4; }
+.fine, .meta, .std, .count { color: var(--dim); font-size: .95rem; } .count:empty { display: none; } .fine { margin-top: 1.4rem; }
+.three { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.8rem; } .three b { display: block; font-size: 1.25rem; color: var(--link); margin-bottom: .2rem; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 2.6rem; } .two h2 { font-size: 1.35rem; margin-bottom: .3rem; } .two p + p { margin-top: .5rem; }
+
+.pick { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .8rem; }
+button { font: inherit; color: inherit; cursor: pointer; min-height: 44px; padding: .3rem 1.1rem; border: 1.5px solid #b9a58a; border-radius: 4px; background: none; } button:hover { border-color: var(--link); } button[aria-pressed=true] { background: #4a3558; border-color: #4a3558; color: #fbf3e4; }
+.big { background: var(--link); border-color: var(--link); color: #fff6e8; margin-top: 1rem; font-size: 1.1rem; } .big:hover { background: #74301b; }
+[hidden] { display: none !important; }
+
+.lesson { display: grid; grid-template-columns: 15rem 1fr; gap: 1.5rem; padding: 1.5rem 0; border-top: 1px solid var(--line); } .pic img, summary img { width: 100%; height: auto; }
+.lesson h3 a { color: inherit; text-decoration: none; } .lesson h3 a:hover { color: var(--link); } .std { margin-top: .25rem; font-size: .88rem; }
+.get { display: flex; flex-wrap: wrap; gap: .1rem 1.6rem; margin-top: .4rem; } .get a { padding: .4rem 0; }
+
+.odd { display: grid; grid-template-columns: 5fr 7fr; gap: 2rem; padding: 0; } .odd > div { padding: 1.7rem 2rem 1.7rem 0; }
+.odd .pic { position: relative; display: block; overflow: hidden; background: #1a1838; } .odd .pic img { width: 100%; height: 100%; min-height: 15rem; object-fit: cover; transition: transform .8s cubic-bezier(.2, .7, .2, 1); } .odd .pic:hover img { transform: scale(1.04); }
+.odd .pic span { position: absolute; left: 0; bottom: 0; padding: .55rem 1.3rem; background: var(--link); color: #fff6e8; font-size: 1.15rem; }
+.odd h2 { margin: 0; } .odd h2 a { color: inherit; text-decoration: none; } .odd h2 a:hover { color: var(--link); }
+.dare { padding-left: 1.5rem; margin-top: .8rem; } .dare li + li { margin-top: .5rem; } .dare > li > p a { white-space: nowrap; display: inline-block; padding: .45rem 0; }
+summary { cursor: pointer; min-height: 44px; } .dare summary { color: var(--dim); font-size: .95rem; min-height: 0; padding: .35rem 0; width: max-content; } .dare details p { padding: .3rem .9rem; border-left: 3px solid #c99a4f; }
+
+.card { border-top: 1px solid var(--line); scroll-margin-top: 1rem; } .card summary { display: grid; grid-template-columns: 9rem 1fr auto; align-items: center; gap: 1.2rem; padding: .9rem 0; list-style: none; } .card summary::-webkit-details-marker { display: none; }
+.card summary::after { content: '展开'; color: var(--link); } .card[open] summary::after { content: '收起'; } .card b { display: block; font-size: 1.3rem; line-height: 1.4; } .card small { font-size: .95rem; color: var(--dim); }
+.card h3 { margin: 1.3rem 0 .3rem; color: var(--link); } .card > *:not(summary) { max-width: 40em; } .gist { font-size: 1.15rem; } .card[open] { padding-bottom: 1.5rem; }
+.card i { color: var(--dim); margin-right: .7em; } .talk, .steps { padding-left: 1.5rem; } .talk li + li { margin-top: .9rem; } .q { font-size: 1.12rem; } .care { padding: .4rem .9rem; margin-top: .4rem; border-left: 3px solid #b8402f; }
+.res { padding: 1rem 0; border-top: 1px solid var(--line); }
+footer { color: #cdb9b6; font-size: .95rem; padding: .8rem 0 2.5rem; } footer a { color: inherit; margin-left: .6em; }
+
+@media (max-width: 820px) {
+  .top { display: block; padding-top: 1.3rem; } .top > div { padding-bottom: 1rem; } .scene { width: min(21rem, 100%); margin: 0 auto; } .three, .two { grid-template-columns: 1fr; gap: 1.2rem; }
+  .paper { padding: 1.4rem 1.2rem; } .lesson { grid-template-columns: 1fr; gap: .8rem; } .odd { grid-template-columns: 1fr; gap: 0; } .odd > div { padding: 1.2rem; } .odd .pic img { min-height: 0; height: auto; }
+  .card summary { grid-template-columns: 6rem 1fr auto; gap: .8rem; } .card b { font-size: 1.15rem; } nav { gap: 0 1.1rem; font-size: 1rem; } .pick button { padding: .3rem .8rem; }
+}
+@media (prefers-reduced-motion: reduce) { .odd .pic img { transition: none; } }
+@media print { header nav, .pick, .get, footer, .scene { display: none; } body, .paper { background: #fff; box-shadow: none; } header { background: none; color: #000; } }

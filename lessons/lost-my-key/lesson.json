@@ -1,0 +1,40 @@
+{
+  "id": "lost-my-key",
+  "title": "钥匙现在在哪儿",
+  "question": "I lost my key. 和 I have lost my key. 都是丢了钥匙，差在哪儿？",
+  "stage": "初中",
+  "grade": "八年级",
+  "subject": "英语",
+  "minutes": 22,
+  "order": 15,
+  "themeColor": "#0a141b",
+  "curriculum": "义务教育英语课程标准（2022年版）初中阶段：在语境中理解语法的形式和意思，用合适的时态说清事情（我们自己的理解）",
+  "about": {
+    "fit": "适合八年级学过一般过去时、刚接触现在完成时的时候。只讲一个关系：只说过去那件事，用一般过去时；说过去的事给现在留下了什么，用现在完成时。不讲“从过去一直到现在”的用法（for、since），也不讲“有没有过这种经历”。和课标的对应是我们自己的理解，不是课标原文。",
+    "simplified": [
+      "课里按常见的英式规则判断。美式口语里，刚发生、现在还有影响的事，也常用过去时说，比如人还在门外，也说 I lost my key。学生以后听到，不算错。",
+      "过去时没有被划掉，不等于“钥匙已经找到了”。它只是没说现在怎样；听的人常常要靠上下文去猜，或者再问一句。",
+      "“找到了就不能说 have lost”指的是说现在这一次。说自己丢过几次钥匙（I’ve lost my key three times.）是另一种用法，这节课没有讲。",
+      "has gone to 和 has been to 按课堂上常用的分法来讲：人还没回到家，都算 gone；到家了，才算 been。真实口语里，人已经离开北京、还在回来的路上，也可能有人说 has been。人还在那里的时候，也可能用它说来过几次，这里没有展开。",
+      "today、this week 这类还没过完的时间可以和现在完成时一起用，课里只练了 yesterday、last week 这类已经过完的时间。",
+      "为了看清楚，钥匙画大了；钥匙在地上躺了一天一夜没被人捡走，是故事需要。丢了一星期那一页，门口的画面没有跟着换日子。",
+      "没有做朗读，也没有写音标，因为没有人能替我们核对发音。请老师自己读，或者用词典里的真人录音。"
+    ],
+    "sources": [
+      "丢钥匙的对比、过去时没有说明现在、新近的事两种时态常常都能用：Raymond Murphy《English Grammar in Use》第 13 单元（剑桥大学出版社公开的样章）。课里的例句和图是自己写、自己做的。",
+      "现在完成时说过去的事对现在的结果，不和 yesterday、last week 这类过完的时间连用；been to 是去过又回来，gone to 是还没回来：英国文化教育协会 LearnEnglish 网站 Present perfect 语法页。",
+      "美式英语更常用过去时说有现在结果的事：剑桥词典博客 Kate Woodford《Present perfect or past simple?》（2014 年）。",
+      "中文母语的学习者长期分不稳这两种时态：Kwan 与 Wong（2016），Pertanika Journal of Social Sciences & Humanities，研究对象是 30 名马来西亚华裔学习者。开头四个选项是我们根据教学中常见的说法写的，不是这项研究的数据。",
+      "画面是本课自己用 Blender 搭建和渲染的，脚本在 art/ 文件夹里。门和街道是想象的，不是某个真实地点。"
+    ]
+  },
+  "cover": {
+    "page": 1,
+    "js": "0",
+    "run": 3
+  },
+  "en": {
+    "title": "Where is the key now?",
+    "question": "“I lost my key” and “I have lost my key”: what is the difference?"
+  }
+}

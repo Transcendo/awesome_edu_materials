@@ -1,0 +1,26 @@
+:root { --bg: #0a141b; --ink: #f5efe2; --ink2: #b4c3c9; --line: rgba(222, 234, 236, .26); --accent: #f2b45c; --on-accent: #22160a; --sheet: #10202a; --ok: #a9d6a4; }
+/* 一句英文一行：说得通是亮的，说不通就划掉 */
+.say { position: relative; padding: .15rem 0 .2rem .85rem; border-left: .18rem solid var(--ok); margin: 0 0 .5rem; transition: border-color .3s; }
+.say q { quotes: none; display: block; font-size: 1.32rem; line-height: 1.35; transition: color .3s; }
+.say q i { font-style: normal; color: var(--accent); transition: color .3s; }
+.say small { display: block; font-size: .86rem; line-height: 1.45; color: var(--ink2); }
+.say.off { border-color: var(--line); } .say.off q, .say.off q i { color: var(--ink2); text-decoration: line-through; text-decoration-thickness: .05em; }
+.say.off small { color: var(--accent); }
+#panel .en { quotes: none; font-size: 1.22rem; line-height: 1.35; } #panel p small { font-size: .9rem; line-height: 1.35; color: var(--ink2); } .two { display: block; line-height: 1.3; }
+.say small:empty { display: none; }
+#panel p .en, #panel p small { display: inline-block; }
+#panel .key { font-size: 1.3rem; color: var(--accent); }
+/* 点之前先把地方留好，画面不会跳 */
+.hold { min-height: 9.2rem; } @media (orientation: portrait) { .hold { min-height: 8.4rem; } } @media (orientation: landscape) and (max-height: 480px) { .hold { min-height: 0; } .pick { min-height: 44px; margin-bottom: .1rem; } #panel .en { font-size: 1.1rem; line-height: 1.25; } }
+/* 一次只给一个任务，做完再出下一个 */
+.tasks li:not(.ok) ~ li:not(.ok), .tasks li.ok:not(:last-child) { display: none; }
+.tasks { margin-bottom: .3rem; } .sl { margin: .1rem 0 .15rem; } #panel h1 { margin-bottom: .55rem; } .row { margin-bottom: .2rem; }
+#tags span { text-shadow: 0 .05rem .15rem rgba(5, 12, 18, .95), 0 0 .5rem rgba(5, 12, 18, .75); font-size: 1rem; }
+#nav .go.next:not(.main) { background: rgba(10, 20, 27, .72); }
+@media (orientation: portrait) { .say { padding: .3rem 0 .3rem .75rem; margin-bottom: .4rem; } .say q { font-size: 1.22rem; } .row .go { padding: 0 1rem; } }
+@media (orientation: portrait) and (max-height: 700px) { .say { padding: .15rem 0 .15rem .7rem; margin-bottom: .3rem; } .say q { font-size: 1.14rem; } .sl { margin: 0 0 .3rem; } }
+@media (orientation: landscape) and (max-height: 480px) { .say { padding: .1rem 0 .1rem .7rem; margin-bottom: .25rem; } .say q { font-size: 1.15rem; } .row .go { min-height: 44px; height: 44px; padding: 0 .8rem; } }
+@media (orientation: portrait), (max-height: 480px) { #panel h1 { margin-bottom: .3rem; } .say { margin-bottom: .25rem; padding-top: .1rem; padding-bottom: .1rem; } .tasks { margin: 0 0 .1rem; } .pick { margin-bottom: .32rem; } .sl { margin: 0; } }
+@media (orientation: landscape) and (max-height: 480px) { .say { padding-top: 0; padding-bottom: 0; } #panel p { margin-bottom: .25rem; } }
+@media (max-height: 700px) { #panel .en { font-size: 1.1rem; line-height: 1.25; } }
+@media (max-height: 480px) { .pick { margin-bottom: .1rem; } }
