@@ -1,7 +1,8 @@
 // 把每节课按学段放进 .shots/pack，文件用中文课名。由 tools/pack.sh 调用
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
-import { root } from './build.mjs';
+import { fileURLToPath } from 'node:url';
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'); // 上线那一步没有装依赖，这里不引用 build.mjs
 const out = path.join(root, '.shots/pack'), plan = JSON.parse(readFileSync(path.join(root, 'site/plan.json'), 'utf8')); rmSync(out, { recursive: true, force: true });
 let n = 0; const list = [];
 [...plan.floors].reverse().forEach((f, i) => { const dir = path.join(out, `${i + 1} ${f.stage}`); mkdirSync(dir, { recursive: true });
