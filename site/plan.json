@@ -12,6 +12,10 @@
         "wind-turns-back",
         "red-light-apples",
         "banquet-seats",
+        "nineteen-years",
+        "six-hundred-li",
+        "nine-states",
+        "three-arrows",
         "climb-high",
         "red-cliff"
       ]
@@ -120,6 +124,22 @@
     },
     "red-cliff": {
       "title": "《赤壁赋》",
+      "subject": "语文"
+    },
+    "nineteen-years": {
+      "title": "一百多人去，九个人跟他回",
+      "subject": "语文"
+    },
+    "six-hundred-li": {
+      "title": "六百里，变成六里",
+      "subject": "语文"
+    },
+    "nine-states": {
+      "title": "九国打不下，几百人推倒了",
+      "subject": "语文"
+    },
+    "three-arrows": {
+      "title": "三支箭赢来的，几十个伶人丢了",
       "subject": "语文"
     }
   }

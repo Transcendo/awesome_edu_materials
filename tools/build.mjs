@@ -15,9 +15,9 @@ export const font = async (text) => { sfnt = sfnt || (await fontverter.convert(r
 const min = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '\n').trim();
 
 export async function build(id) {
-  const dir = `lessons/${id}/`, meta = JSON.parse(read(dir + 'lesson.json')), files = ['kit/kit.js', ...(meta.use || []).map((p) => `kit/parts/${p}.js`), ...['model.js', 'lesson.js'].filter((f) => has(dir + f)).map((f) => dir + f)];
+  const dir = `lessons/${id}/`, meta = JSON.parse(read(dir + 'lesson.json')), files = ['kit/kit.js', ...(meta.use || []).map((p) => `kit/parts/${p}.js`), ...['model.js', 'art.js', 'lesson.js'].filter((f) => has(dir + f)).map((f) => dir + f)];
   if (meta.id !== id) throw new Error(`${dir}lesson.json 里的 id 应该是 ${id}`);
-  const js = `window.LESSON = ${JSON.stringify({ id: meta.id, title: meta.title, about: meta.about })};\n` + files.map((f) => `/* ==== ${f} ==== */\n${read(f).trim()}`).join('\n\n'), css = min(read('kit/kit.css') + (has(dir + 'lesson.css') ? read(dir + 'lesson.css') : ''));
+  const js = `window.LESSON = ${JSON.stringify({ id: meta.id, title: meta.title, about: meta.about })};\n` + files.map((f) => `/* ==== ${f} ==== */\n${read(f).trim()}`).join('\n\n'), css = min(read('kit/kit.css') + (meta.use || []).filter((p) => has(`kit/parts/${p}.css`)).map((p) => read(`kit/parts/${p}.css`)).join('') + (has(dir + 'lesson.css') ? read(dir + 'lesson.css') : ''));
   if (/<\/script/i.test(js)) throw new Error('源码里不能直接出现 </script');
   const f = await font(js + css + JSON.stringify(meta)), fill = { id: meta.id, title: meta.title, question: meta.question, themeColor: meta.themeColor || '#0c1226', font: f.css, css, js };
   const html = read('kit/shell.html').replace(/\{\{(\w+)\}\}/g, (_, k) => fill[k]); writeFileSync(path.join(root, dir, 'index.html'), html);

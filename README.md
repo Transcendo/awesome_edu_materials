@@ -15,7 +15,7 @@
 
 给小学、初中、高中的互动课，原创，免费，可以随便改。每节课是一个网页文件，点开就能上，存进 U 盘，没有网的教室也能上。
 
-画面不是播放好的动画。月亮几点升起、船吃水多深、机器把字认成几，都按真实规律当场算出来。孩子怎么弄，它就怎么变。
+数学和科学课的画面不是播放好的动画。月亮几点升起、船吃水多深、机器把字认成几，都按真实规律当场算出来。孩子怎么弄，它就怎么变。
 
 <table>
 <tr>
@@ -32,7 +32,7 @@
 </tr>
 </table>
 
-## 十九节课
+## 二十三节课
 
 点封面就能上。“学习单”里也有教案，直接打印。
 
@@ -50,7 +50,9 @@
 <tr><td width="50%" valign="top"><a href="https://transcendo.github.io/awesome_edu_materials/lessons/you-are-selection/"><img src="lessons/you-are-selection/cover.jpg" width="180" align="left" alt="你就是那只鸟"></a><b><a href="https://transcendo.github.io/awesome_edu_materials/lessons/you-are-selection/">你就是那只鸟</a></b><br>蛾越来越难找了。是它们把自己变黑了吗？<br><sub>生物，必修2，30 分钟 · <a href="https://transcendo.github.io/awesome_edu_materials/lessons/you-are-selection/sheet.pdf">学&#8288;习&#8288;单</a></sub></td><td width="50%" valign="top"><a href="https://transcendo.github.io/awesome_edu_materials/lessons/throw-to-orbit/"><img src="lessons/throw-to-orbit/cover.jpg" width="180" align="left" alt="把苹果扔成月亮"></a><b><a href="https://transcendo.github.io/awesome_edu_materials/lessons/throw-to-orbit/">把苹果扔成月亮</a></b><br>空间站离地面只有 400 千米，那里的苹果为什么不往下掉？<br><sub>物理，高一，22 分钟 · <a href="https://transcendo.github.io/awesome_edu_materials/lessons/throw-to-orbit/sheet.pdf">学&#8288;习&#8288;单</a></sub></td></tr>
 <tr><td width="50%" valign="top"><a href="https://transcendo.github.io/awesome_edu_materials/lessons/restless-balance/"><img src="lessons/restless-balance/cover.jpg" width="180" align="left" alt="停不下来的平衡"></a><b><a href="https://transcendo.github.io/awesome_edu_materials/lessons/restless-balance/">停不下来的平衡</a></b><br>瓶子里的颜色不再变了。反应停了吗？<br><sub>化学，高二，24 分钟 · <a href="https://transcendo.github.io/awesome_edu_materials/lessons/restless-balance/sheet.pdf">学&#8288;习&#8288;单</a></sub></td><td width="50%" valign="top"><a href="https://transcendo.github.io/awesome_edu_materials/lessons/zoom-until-straight/"><img src="lessons/zoom-until-straight/cover.jpg" width="180" align="left" alt="把弯的放大到变直"></a><b><a href="https://transcendo.github.io/awesome_edu_materials/lessons/zoom-until-straight/">把弯的放大到变直</a></b><br>雪坡是弯的，雪板是直的。站在这一点上，坡到底有多陡？<br><sub>数学，高二，22 分钟 · <a href="https://transcendo.github.io/awesome_edu_materials/lessons/zoom-until-straight/sheet.pdf">学&#8288;习&#8288;单</a></sub></td></tr>
 <tr><td width="50%" valign="top"><a href="https://transcendo.github.io/awesome_edu_materials/lessons/wind-turns-back/"><img src="lessons/wind-turns-back/cover.jpg" width="180" align="left" alt="海边的风，晚上往回吹"></a><b><a href="https://transcendo.github.io/awesome_edu_materials/lessons/wind-turns-back/">海边的风，晚上往回吹</a></b><br>白天风从海上来，到了晚上，它为什么掉头了？<br><sub>地理，高一，25 分钟 · <a href="https://transcendo.github.io/awesome_edu_materials/lessons/wind-turns-back/sheet.pdf">学&#8288;习&#8288;单</a></sub></td><td width="50%" valign="top"><a href="https://transcendo.github.io/awesome_edu_materials/lessons/red-light-apples/"><img src="lessons/red-light-apples/cover.jpg" width="180" align="left" alt="机器说坏了，多半没坏"></a><b><a href="https://transcendo.github.io/awesome_edu_materials/lessons/red-light-apples/">机器说坏了，多半没坏</a></b><br>分拣机每 10 个坏苹果能抓出 9 个。它亮红灯的那个苹果，真的坏了吗？<br><sub>数学，高二，24 分钟 · <a href="https://transcendo.github.io/awesome_edu_materials/lessons/red-light-apples/sheet.pdf">学&#8288;习&#8288;单</a></sub></td></tr>
-<tr><td width="50%" valign="top"><a href="https://transcendo.github.io/awesome_edu_materials/lessons/banquet-seats/"><img src="lessons/banquet-seats/cover.jpg" width="180" align="left" alt="剑没出鞘，座位先说话"></a><b><a href="https://transcendo.github.io/awesome_edu_materials/lessons/banquet-seats/">剑没出鞘，座位先说话</a></b><br>鸿门宴上，司马迁为什么要写谁朝哪边坐？<br><sub>语文，高一，27 分钟 · <a href="https://transcendo.github.io/awesome_edu_materials/lessons/banquet-seats/sheet.pdf">学&#8288;习&#8288;单</a></sub></td></tr>
+<tr><td width="50%" valign="top"><a href="https://transcendo.github.io/awesome_edu_materials/lessons/banquet-seats/"><img src="lessons/banquet-seats/cover.jpg" width="180" align="left" alt="剑没出鞘，座位先说话"></a><b><a href="https://transcendo.github.io/awesome_edu_materials/lessons/banquet-seats/">剑没出鞘，座位先说话</a></b><br>鸿门宴上，司马迁为什么要写谁朝哪边坐？<br><sub>语文，高一，27 分钟 · <a href="https://transcendo.github.io/awesome_edu_materials/lessons/banquet-seats/sheet.pdf">学&#8288;习&#8288;单</a></sub></td><td width="50%" valign="top"><a href="https://transcendo.github.io/awesome_edu_materials/lessons/nineteen-years/"><img src="lessons/nineteen-years/cover.jpg" width="180" align="left" alt="一百多人去，九个人跟他回"></a><b><a href="https://transcendo.github.io/awesome_edu_materials/lessons/nineteen-years/">一百多人去，九个人跟他回</a></b><br>读《苏武传》，一个字读错，事情会走样到哪里？<br><sub>语文，高二，80 分钟 · <a href="https://transcendo.github.io/awesome_edu_materials/lessons/nineteen-years/sheet.pdf">学&#8288;习&#8288;单</a></sub></td></tr>
+<tr><td width="50%" valign="top"><a href="https://transcendo.github.io/awesome_edu_materials/lessons/six-hundred-li/"><img src="lessons/six-hundred-li/cover.jpg" width="180" align="left" alt="六百里，变成六里"></a><b><a href="https://transcendo.github.io/awesome_edu_materials/lessons/six-hundred-li/">六百里，变成六里</a></b><br>读《屈原列传》：楚怀王为什么一再受骗？<br><sub>语文，高二，83 分钟 · <a href="https://transcendo.github.io/awesome_edu_materials/lessons/six-hundred-li/sheet.pdf">学&#8288;习&#8288;单</a></sub></td><td width="50%" valign="top"><a href="https://transcendo.github.io/awesome_edu_materials/lessons/nine-states/"><img src="lessons/nine-states/cover.jpg" width="180" align="left" alt="九国打不下，几百人推倒了"></a><b><a href="https://transcendo.github.io/awesome_edu_materials/lessons/nine-states/">九国打不下，几百人推倒了</a></b><br>读《过秦论》：秦那么强，怎么一推就倒？<br><sub>语文，高二，87 分钟 · <a href="https://transcendo.github.io/awesome_edu_materials/lessons/nine-states/sheet.pdf">学&#8288;习&#8288;单</a></sub></td></tr>
+<tr><td width="50%" valign="top"><a href="https://transcendo.github.io/awesome_edu_materials/lessons/three-arrows/"><img src="lessons/three-arrows/cover.jpg" width="180" align="left" alt="三支箭赢来的，几十个伶人丢了"></a><b><a href="https://transcendo.github.io/awesome_edu_materials/lessons/three-arrows/">三支箭赢来的，几十个伶人丢了</a></b><br>读《五代史伶官传序》：天下真的是伶人弄丢的吗？<br><sub>语文，高二，75 分钟 · <a href="https://transcendo.github.io/awesome_edu_materials/lessons/three-arrows/sheet.pdf">学&#8288;习&#8288;单</a></sub></td></tr>
 </table>
 <!-- /lessons -->
 
@@ -90,7 +92,7 @@
 
 ## 给孩子用，这些事我们不做
 
-不注册，不放广告，不打分，不排名，不联网，不收集信息，课里也没有聊天机器人。学校审查可以直接看[给学校的说明](docs/给学校的说明.md)。
+不注册，不放广告，不打分，不排名，不联网，不收集信息，课里也没有聊天机器人。只有四节高中文言文课可以用嘴答题：点了“说”，浏览器才打开麦克风，多数浏览器会把那段声音传给自己的厂商去认字；不想用，打字也一样。学校审查可以直接看[给学校的说明](docs/给学校的说明.md)。
 
 ## 它还不够好的地方
 
@@ -128,7 +130,7 @@ npm install && npm run build && npm test
 
 ## 别处的好东西
 
-这里只有十九节课，世界上的好东西多得多。我们把别处讲得准、能免费用的教学资源[一个个打开核实过](docs/好资源.md)，写清了给谁用、要不要注册、能不能离线。欢迎推荐。
+这里只有二十三节课，世界上的好东西多得多。我们把别处讲得准、能免费用的教学资源[一个个打开核实过](docs/好资源.md)，写清了给谁用、要不要注册、能不能离线。欢迎推荐。
 
 ## 许可
 

@@ -47,7 +47,7 @@ const teachers = () => {
 <section class="paper"><h2>找一节课</h2>${pick('学段', stages.map((s) => s.stage))}${pick('学科', [...new Set(all.map((id) => metas[id].subject))])}<p class="count" role="status"></p>
 ${rows}
 <p class="fine">这些不是官方教材，也没有经过教育部门审定。对应课标由我们自己对照，教案由 AI 起草，还没有学科老师逐字审过。用之前请自己过一遍。</p></section>
-<section class="paper two"><div><h2>教室没有网</h2><p>把<a href="huangran-ketang.zip">全部课件和纸质材料打包下载</a>，解压到 U 盘。课件双击就开，学习单和家长卡直接打印。</p><p>需要 Chrome 86、Edge 86 或 Safari 14.1 以上。</p></div><div><h2>学校要审查</h2><p>不注册，不联网，没有广告，不收集信息，课件里也没有聊天机器人。逐项说明见<a href="${GH}/blob/main/docs/给学校的说明.md">给学校的说明</a>。</p></div><div><h2>想改，想自己做</h2><p>可以随便改，也可以商用，注明出处就行。不会写代码，也能让 AI 帮你做一节，见<a href="${GH}/blob/main/docs/用AI做一节课.md">用 AI 做一节课</a>。</p></div><div><h2>上完以后</h2><p>哪一页学生愣住了，哪句话讲得不对，请<a href="${GH}/issues">告诉我们</a>。不要写学生姓名，也不要传学生的照片。</p></div></section>` };
+<section class="paper two"><div><h2>教室没有网</h2><p>把<a href="huangran-ketang.zip">全部课件和纸质材料打包下载</a>，解压到 U 盘。课件双击就开，学习单和家长卡直接打印。</p><p>需要 Chrome 86、Edge 86 或 Safari 14.1 以上。</p></div><div><h2>学校要审查</h2><p>不注册，不联网，没有广告，不收集信息，课件里也没有聊天机器人。四节高中文言文课点了“说”才用麦克风。逐项说明见<a href="${GH}/blob/main/docs/给学校的说明.md">给学校的说明</a>。</p></div><div><h2>想改，想自己做</h2><p>可以随便改，也可以商用，注明出处就行。不会写代码，也能让 AI 帮你做一节，见<a href="${GH}/blob/main/docs/用AI做一节课.md">用 AI 做一节课</a>。</p></div><div><h2>上完以后</h2><p>哪一页学生愣住了，哪句话讲得不对，请<a href="${GH}/issues">告诉我们</a>。不要写学生姓名，也不要传学生的照片。</p></div></section>` };
 };
 
 /* ---------- 孩子 ---------- */
@@ -66,7 +66,7 @@ ${all.map((id) => { const m = metas[id], f = family(id), g = f.together; return 
 <h3>一起动手：${esc(g.title)}</h3><p class="meta">准备${esc(g.need)}。大约 ${g.minutes} 分钟。</p><ol class="steps">${g.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol><p><i>会看到</i>${esc(g.see)}</p><p><i>为什么</i>${esc(g.why)}</p>${g.care ? `<p class="care"><i>当心</i>${esc(g.care)}</p>` : ''}
 <h3>有件事先别做</h3><p>${esc(f.avoid)}</p>
 <p class="get"><a href="lessons/${id}/index.html#home">和孩子一起上这节课</a><a href="lessons/${id}/card.pdf">打印成一页</a></p></details>`; }).join('\n')}</section>
-<section class="paper two"><div><h2>给孩子用，放心吗</h2><p>不注册，没有广告，不打分，不排名，也不催孩子天天来。课件不联网，不收集任何信息。</p></div><div><h2>要看多久屏幕</h2><p>一节课动手二三十分钟，每页都能停。最后总有一件离开屏幕去做的事，请陪他做完那一件。</p></div><div><h2>适合几岁</h2><p>课名下面写着年级，只是参考。小学的课，爸妈陪着，早一两年也能玩；看不懂就先放下，不用硬上。</p></div><div><h2>说在前头</h2><p>内容由人和 AI 一起做，还没有学科老师逐字审过。您或孩子发现哪里不对，请<a href="${GH}/issues">告诉我们</a>。</p></div></section>` });
+<section class="paper two"><div><h2>给孩子用，放心吗</h2><p>不注册，没有广告，不打分，不排名，也不催孩子天天来。课件不联网，不收集任何信息。</p><p>四节高中文言文课可以用嘴答题。点了“说”，浏览器才会打开麦克风，多数浏览器会把那段声音传给自己的厂商去认字。不想用，打字也一样。</p></div><div><h2>要看多久屏幕</h2><p>一节课动手二三十分钟，高中文言文长一些，可以分几天。每页都能停。最后总有一件离开屏幕去做的事，请陪他做完那一件。</p></div><div><h2>适合几岁</h2><p>课名下面写着年级，只是参考。小学的课，爸妈陪着，早一两年也能玩；看不懂就先放下，不用硬上。</p></div><div><h2>说在前头</h2><p>内容由人和 AI 一起做，还没有学科老师逐字审过。您或孩子发现哪里不对，请<a href="${GH}/issues">告诉我们</a>。</p></div></section>` });
 
 /* ---------- 别处的好东西 ---------- */
 const RES = has('site/resources.json') ? JSON.parse(read('site/resources.json')) : null;

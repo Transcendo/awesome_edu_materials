@@ -46,6 +46,7 @@
 //   h.arrow(x1, y1, x2, y2, { w, grey })        h.dot(x, y, r)       h.rect(x, y, w, h, { … })
 //   h.hatch(d, [x, y, w, h], { gap: 0.8 })      用斜线把 d 围起来的地方涂暗，后面是它的外框。复印不会糊成一片，别用大块灰色
 //   h.grid(x, y, 列, 行, 格子边长, { grey })      h.arc(x, y, r, 起始角, 结束角)  返回路径，角度按数学习惯：0 向右，逆时针为正
+//   h.table([列宽, …], [行高, …], [[字, …], …], { pt: 10.5 })   画一张表，返回 svg；格子里不写字就留空给学生填，字太长用 \n 分行
 //   h.model(名字)、h.meta（lesson.json）
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
@@ -74,6 +75,7 @@ function helpers(id, meta) {
     arc: (x, y, r, a, b) => `M${n(x + r * Math.cos(a * D))} ${n(y - r * Math.sin(a * D))}A${n(r)} ${n(r)} 0 ${Math.abs(b - a) > 180 ? 1 : 0} ${b > a ? 0 : 1} ${n(x + r * Math.cos(b * D))} ${n(y - r * Math.sin(b * D))}`,
     grid: (x, y, c, r, s, o) => h.path([...Array(c + 1).keys()].map((i) => `M${n(x + i * s)} ${n(y)}v${n(r * s)}`).join('') + [...Array(r + 1).keys()].map((i) => `M${n(x)} ${n(y + i * s)}h${n(c * s)}`).join(''), { w: 0.16, grey: true, ...o }),
     hatch: (d, [x, y, w, ht], o = {}) => { const c = `${id}-${++clip}`, g = (o.gap || 0.8) * Math.SQRT2; let p = ''; for (let i = g / 2; i < w + ht; i += g) p += `M${n(x + i)} ${n(y)}L${n(x + i - ht)} ${n(y + ht)}`; return `<clipPath id="${c}"><path d="${d}"/></clipPath><g clip-path="url(#${c})"><path d="${p}" ${pen({ w: o.w || 0.32 })}/></g>`; },
+    table: (ws, hs, cells, o = {}) => { const X = ws.reduce((a, w) => [...a, a[a.length - 1] + w], [0.3]), Y = hs.reduce((a, w) => [...a, a[a.length - 1] + w], [0.3]), W = X[ws.length], H = Y[hs.length], pt = o.pt || 10.5; let t = X.map((x) => h.line(x, 0.3, x, H, { w: 0.25 })).join('') + Y.map((y) => h.line(0.3, y, W, y, { w: 0.25 })).join(''); cells.forEach((r, i) => r.forEach((c, j) => { const L = c ? String(c).split('\n') : []; L.forEach((l, k) => { t += h.text(X[j] + ws[j] / 2, Y[i] + hs[i] / 2 + (k - (L.length - 1) / 2) * pt * 0.48, l, { pt }); }); })); return h.svg(W + 0.3, H + 0.3, t, o.k); },
   };
   return h;
 }
@@ -118,7 +120,7 @@ function student(s, meta) {
   need(think && think.length === 2, 'think 要正好两题'); const most = Math.max(...think.map((q) => q.lines || 0));
   const step = `<div>${para(see.ask)}<ol class="steps">${(see.steps || []).map((x) => `<li>${rich(x)}</li>`).join('')}</ol>${see.tip ? `<p class="tip">${rich(see.tip)}</p>` : ''}</div>`;
   return `<div class="page"><div class="body s${meta.stage === '小学' ? ' kid' : ''}">
-<header><div class="top"><h1>${esc(meta.title)}</h1><span>班级<i class="blank" style="width:20mm"></i>　姓名<i class="blank" style="width:26mm"></i></span></div><p class="ask">${esc(meta.question)}</p></header>
+<header><div class="top"><h1>${esc(meta.title)}</h1><span>班级<i class="blank" style="width:${[...meta.title].length > 12 ? 15 : 20}mm"></i>　姓名<i class="blank" style="width:${[...meta.title].length > 12 ? 22 : 26}mm"></i></span></div><p class="ask">${esc(meta.question)}</p></header>
 ${sec(1, '我猜', g.note ?? '上课前先选，猜错没关系', g.lines, para(g.ask) + (g.options ? `<div class="opts" style="grid-template-columns:repeat(${g.cols || 2},1fr)">${g.options.map((o) => `<div>${rich(o)}</div>`).join('')}</div>` : '') + fig(g.figure) + lines(g.lines))}
 ${sec(2, '我看见', see.note ?? '边玩边画', see.lines, (see.beside ? `<div class="side">${step}${see.beside}</div>` : step) + fig(see.figure) + lines(see.lines))}
 ${sec(3, '我会说', say.note ?? '用自己的话', say.lines, para(say.ask) + (say.start ? `<p class="start">${rich(say.start)}</p>` : '') + lines(say.lines))}

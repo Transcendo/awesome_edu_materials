@@ -1,0 +1,17 @@
+// 文言文课专用：把每一页的每一处都走一遍（先自己说、看选项、答完三种样子），查字幕压没压到按钮和讲台、讲台要不要滚、有没有报错。
+// 用法：node tools/wenwalk.mjs <课件id> [desk,phone,…] [要存图的地方，比如 5.3o,5.3p,5.3s]   s 先自己说，p 看选项，o 答完
+import path from 'node:path';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { launch } from './cdp.mjs';
+import { root } from './build.mjs';
+import { VIEWS } from './shot.mjs';
+const [id, views = 'desk,phone,land,short', keep = ''] = process.argv.slice(2), want = new Set(keep.split(',').filter(Boolean)), b = await launch(); mkdirSync(path.join(root, '.shots'), { recursive: true });
+const PROBE = `(() => { const R = (q) => { const e = document.querySelector(q); if (!e || e.hidden || !e.offsetHeight || +getComputedStyle(e).opacity < 0.05) return null; const r = e.getBoundingClientRect(); return r; }, hit = (a, b) => a && b && Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1, cap = document.querySelector('#cap'), rg = document.createRange(); rg.selectNodeContents(cap); const c = R('#cap') && cap.textContent ? rg.getBoundingClientRect() : null, out = [], e = K.ui.root; if (hit(c, R('#next'))) out.push('字幕压到按钮'); if (hit(c, R('#panel'))) out.push('字幕压到讲台'); if (c && c.top < innerHeight * 0.2) out.push('字幕太高'); const over = Math.max(0, ...[...e.children].filter((x) => x.offsetHeight).map((x) => x.getBoundingClientRect().bottom)) - e.getBoundingClientRect().bottom; if (over > 6 && e.scrollTop < 2) out.push('讲台要滚 ' + Math.round(over)); return out; })()`;
+const run = async (v) => { const p = await b.page(VIEWS[v]), bad = [], seen = {}; await p.goto('file://' + path.join(root, 'lessons', id, 'index.html')); await p.eval('new Promise(r=>{const f=()=>window.K&&K.ready?r():setTimeout(f,30);f()})'); await p.eval('K.test.on()'); const n = await p.eval('K.test.n');
+  const look = async (tag) => { const o = await p.eval(PROBE); o.forEach((x) => { const k = x.replace(/ \d+/, ''), m = +(/ (\d+)/.exec(x) || [0, 0])[1]; (seen[k] = seen[k] || []).push(m ? `${tag}(${m})` : tag); }); if (want.has(tag)) { const f = `.shots/${id}-${v}-${tag}.jpg`; writeFileSync(path.join(root, f), await p.shot()); } };
+  for (let i = 0; i < n; i++) { await p.eval(`K.mem('way','say');K.test.go(${i});K.test.run(2)`); const beats = await p.eval(`(() => { const s = K.LS; return s && s.wen ? s.wen.b.length : 0; })()`); if (!beats) { await look(`${i + 1}`); continue; }
+    for (let j = 0; j < beats; j++) { const T = `${i + 1}.${j + 1}`; await p.eval('K.test.run(1.2)'); await look(T + 's'); const has = await p.eval(`(() => { const x = [...document.querySelectorAll('#panel .ways .go')].find((e) => e.textContent === '看选项'); if (x) x.click(); return !!x; })()`); if (has) { await p.eval('K.test.run(.3)'); await look(T + 'p'); await p.eval(`K.mem('way','say')`); }
+      if (!(await p.eval(`K.LS.wen.b[${j}].over`))) { await p.eval(`K.LS.turn(1, K.W)`); await p.eval(`(() => { const e = document.querySelector('#panel .egg button'); if (e) e.click(); K.test.run(1.6); })()`); await look(T + 'o'); } if (j < beats - 1) await p.eval(`K.LS.turn(1, K.W)`); }
+    const end = await p.eval('K.test.done'); if (!end) bad.push(`第 ${i + 1} 页走完了却没算完成`); }
+  if (p.errors.length) bad.push('报错：' + [...new Set(p.errors)].join(' | ')); for (const k in seen) bad.push(`${k}：${seen[k].length} 处 ${seen[k].slice(0, 14).join(' ')}`); return `${v}  ${bad.length ? bad.join('\n      ') : '都好'}`; };
+console.log((await Promise.all(views.split(',').map(run))).join('\n')); await b.close(); process.exit(0);
