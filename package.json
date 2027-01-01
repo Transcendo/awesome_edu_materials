@@ -6,7 +6,7 @@
   "license": "MIT",
   "engines": { "node": ">=22" },
   "scripts": {
-    "build": "node tools/build.mjs && node tools/site.mjs && node tools/pages.mjs",
+    "build": "node tools/build.mjs && node tools/site.mjs && node tools/pages.mjs && node tools/en.mjs",
     "test": "node tools/test.mjs",
     "check": "node tools/check.mjs",
     "cover": "node tools/cover.mjs",

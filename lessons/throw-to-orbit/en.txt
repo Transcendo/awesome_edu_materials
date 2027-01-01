@@ -1,0 +1,337 @@
+# 英文对照表，用法见 tools/en.mjs。改了中文要来这里改英文，然后 node tools/en.mjs throw-to-orbit
+< ${Math.round(s / 60)} 分钟
+> ${Math.round(s / 60)} min
+< ${Math.floor(Math.round(s / 60) / 60)} 小时 ${Math.round(s / 60) % 60} 分
+> ${Math.floor(Math.round(s / 60) / 60)} h ${Math.round(s / 60) % 60} min
+< ${Math.round(s / 3600)} 小时
+> ${Math.round(s / 3600)} h
+< ${num(s / 86400)} 天
+> ${num(s / 86400)} days
+< 每秒 ${num(speedOf(W, S))} ${W.stage ? '千米' : '米'}
+> ${num(speedOf(W, S))} ${W.stage ? 'km/s' : 'm/s'}
+< 4.9 米
+> 4.9 m
+< 刚好落地
+> Touches down
+< 离地 ${num(g1.gap)} 米
+> ${num(g1.gap)} m up
+< 一秒飞 ${num(W.d)} 千米
+> ${num(W.d)} km in 1 s
+< 弯度夸张，数字是真的
+> Curve exaggerated, numbers real
+< 地要是平的
+> If the ground were flat
+< 飞得太远，拉不回来了
+> Too far away to be pulled back
+< 速度
+> Velocity
+< 引力
+> Gravity
+< 月亮
+> Moon
+< 地球
+> Earth
+< 一起往下掉，一起往前飞
+> Falling together, moving forward together
+< 低一点
+> Lower
+< 高一点
+> Higher
+< ${num(hit.x)} 米远
+> ${num(hit.x)} m away
+< 每秒 ${num(v)} 米：落在 ${num(hit.x)} 米外
+> ${num(v)} m/s: landed ${num(hit.x)} m away
+< 每秒 ${num(v)} 千米：落在约 ${km(far)} 千米外
+> ${num(v)} km/s: landed about ${(+km(far)).toLocaleString('en-US')} km away
+< 约 ${km(far)} 千米远
+> ~${(+km(far)).toLocaleString('en-US')} km
+< 离地球太远，重力没了
+> It is so far from Earth that gravity is gone
+< 太空没有空气，也就没有重力
+> There is no air in space, so there is no gravity
+< 它其实一直在往下掉
+> It is actually falling the whole time
+< 有发动机一直托着它
+> An engine keeps holding it up
+< 苹果怎么${nb('不往下掉？')}
+> Why doesn’t the apple ${nb('drop to the floor?')}
+< 先别讲道理。请一个学生上来，把苹果抓住再松手，或者轻轻推一把。问全班：它为什么不落到地板上？提醒大家往窗外看，地球就在下面，才 400 千米。画面里苹果会照着你给它的速度一直飘，碰到边上才弹回来。
+> Don’t explain anything yet. Ask one student to grab the apple and let go, or give it a gentle push. Ask the class: why doesn’t it drop to the floor? Point them to the window: the Earth is right below, only 400 km away. The apple keeps drifting at whatever speed you gave it and only bounces back when it hits an edge.
+< 这里是空间站，离地面 400 千米，还没有
+> This is the space station, 400 km up. That is less than the distance from Los Angeles to 
+< 从北京到青岛远。
+> San Francisco.
+< 抓住苹果，再松开手。
+> Grab the apple, then let go.
+< 松开苹果，看它往哪儿去
+> Let go of the apple and see where it goes
+< 它没有落到地板上
+> It did not drop to the floor
+< 你觉得${nb('是为什么？')}
+> Why do you ${nb('think that is?')}
+< 先选一个。错了没关系，待会儿自己来查。
+> Pick one. It is fine to be wrong. You will check it yourself soon.
+< 人人都要选，举手统计，写在黑板角上。前两个选项选的人通常很多，都是正常的想法。不公布答案，也不用追问对错。
+> Everyone has to choose. Count hands and write the numbers in a corner of the board. Many people pick the first two, and both are perfectly natural ideas. Don’t give the answer, and don’t press anyone about right or wrong.
+< 先回地上，扔苹果
+> Back on Earth, throwing apples
+< 假想有一座高到离谱的雪山，空气也关掉。这是牛顿想过的办法。每次松手前先问：会落在哪儿？三次扔完，请学生说说自己看到了什么。要的是两句话：越快越远；远到后来，地面不是平的了。山和人都画大了：山按 255 千米高画，真从地面扔近得多，只看越快越远。
+> Imagine a ridiculously tall snowy mountain, and switch off the air. This is how Newton thought about it. Before each throw, ask: where will it land? After three throws, have students say what they saw. You want two things: the faster, the farther; and once it goes far enough, the ground is no longer flat. The mountain and the person are drawn oversized. The mountain is drawn as 255 km tall, so a throw from real ground would land much closer. Only look at the pattern: faster means farther.
+< 站到一座假想的高山上，没有空气。拉住苹果往后拽，松手，它就平着飞出去。
+> You are on an imaginary mountain with no air. Pull the apple back and let go. It flies off level.
+< 换一把厉害的弹弓，再快上千倍。这比子弹快好几倍了。
+> Here is a much stronger slingshot, thousands of times faster. That is several times faster than a bullet.
+< 再快一点。这一次，留意地面的样子。
+> A bit faster still. This time, keep an eye on the ground.
+< 轻轻扔一个
+> Throw one gently
+< 每秒好几千米，再扔一个
+> Throw one at several km per second
+< 还要更快
+> Even faster
+< 越快，落得越远。远到后来，<b>地面自己也往下弯了</b>。
+> The faster it goes, the farther away it lands. When it goes far enough, <b>the ground itself curves down too</b>.
+< 只看第一秒
+> Only the first second
+< 全课最要紧的一页，慢慢来。先确认两件事：不管横着飞多快，1 秒都是往下掉 4.9 米；如果地是平的，苹果 1 秒后正好落地。再让学生拖，找“离地还是 4.9 米”的位置。找到以后追问：下一秒会怎样？再下一秒呢？请学生自己说出“永远落不到地上”。图里竖直方向比水平方向放大了几百到一千倍，弯得很夸张，但每个数都是真的。
+> This is the page that matters most, so take your time. First agree on two things: however fast it goes sideways, it falls 4.9 m in 1 second; and if the ground were flat, it would land exactly after 1 second. Then have students drag to find the spot where it is still 4.9 m above the ground. Once they find it, ask: what happens in the next second? And the one after that? Let students be the ones to say “it never reaches the ground”. The picture is stretched several hundred to a thousand times more vertically than horizontally, so the curve looks extreme, but every number is real.
+< 从 4.9 米高处平着扔。不管多快，1 秒都往下掉 4.9 米。地要是平的，它正好落地。
+> Throw it level from 4.9 m up. However fast it goes, it falls 4.9 m in 1 second. If the ground were flat, that is exactly when it would land.
+< 可是地面是弯的。左右拖动苹果，改变它这一秒飞多远。
+> But the ground is curved. Drag the apple left or right to change how far it flies in this one second.
+< 让苹果 1 秒后，离地还是 4.9 米
+> Keep it 4.9 m above the ground after 1 second
+< 每秒 7.9 千米
+> 7.9 km per second
+< 它掉了 4.9 米，地面也低下去 4.9 米。<b>
+> It fell 4.9 m, and the ground dropped away by 4.9 m too. <b>
+< 下一秒还是这样，
+> The next second is the same. 
+< 再下一秒也是。
+> And the one after that.
+< 那就扔出${nb('每秒 7.9 千米')}
+> So throw it at ${nb('7.9 km/s')}
+< 先让学生预测苹果会去哪儿，再按“扔”。快转回来时镜头会推近山顶，全班安静等它从背后飞回来。之后让学生自由试。绕地面转圈时，重力全用来拐弯：mg = mv²/R，所以 v = √(gR) ≈ 7.9 千米每秒。它是从地面出发不落回来的最小速度，也是走正圆的卫星里最快的。8 到 11.1 是拉长的圈，11.2 以上一去不回。山按 255 千米高画，真从地面扔近得多，只看越快越远。飞得越远，动画放得越快，时间以讲台上的为准。
+> Have students predict where the apple will go, then press “Throw”. When it is almost back, the camera moves in on the summit. Let the whole class wait quietly for it to come round from behind. After that, let students try freely. When it circles close to the ground, all of gravity goes into bending its path: mg = mv²/R, so v = √(gR) ≈ 7.9 km/s. That is the slowest launch from the ground that never comes down, and also the fastest speed of any satellite on a circular orbit. From 8 to 11.1 the loop is stretched. At 11.2 and above it leaves for good. The mountain is drawn as 255 km tall, so a throw from real ground would land much closer. Only look at the pattern: faster means farther. The farther it flies, the faster the animation runs, so go by the times in the text.
+< 还是那座山顶，没有空气。猜它会去哪儿？
+> Same summit, still no air. Where will it go?
+< 落在约 ${km(s.end * O.R)} 千米外。再快一点试试。
+> It landed about ${(+km(s.end * O.R)).toLocaleString('en-US')} km away. Try a bit faster.
+< 还在往下掉……
+> Still falling…
+< 引力一直在拉它，却再也拉不回来了。
+> Gravity never stops pulling on it, but can no longer bring it back.
+< 它越飞越远……
+> Farther and farther away…
+< <b>${T}后，它从你背后飞回来了。</b>
+> <b>After ${T}, it came back from behind you.</b>
+< 它在掉，地面也在弯……
+> It is falling, and the ground is curving away…
+< ${T}后又回来了。最远时离地 ${km(s.q.other - O.R)} 千米。
+> Back again after ${T}. At its farthest it was ${(+km(s.q.other - O.R)).toLocaleString('en-US')} km up.
+< 过了最远点，它越飞越近，也越飞越快……
+> Past the farthest point, it gets closer and closer, faster and faster…
+< 飞出画面了。它还会回来，要等 ${T}。
+> It left the picture. It will be back, but that takes ${T}.
+< 它越飞越远，也越飞越慢……
+> It gets farther and farther away, slower and slower…
+< 出手速度
+> Launch speed
+< 每秒 ${num(v)} 千米
+> ${num(v)} km/s
+< 扔出去
+> Throw
+< 让它绕一圈，回到你身边
+> Send it all the way around, back to you
+< 7.9：绕地球一圈（第一宇宙速度）
+> 7.9: once around (orbital speed)
+< 再快一点，圈会变成什么样？
+> A bit faster. What happens to the circle?
+< 再快：圈拉长了，还会回来
+> Faster: a longer loop, but it comes back
+< 快到再也不回来
+> So fast that it never comes back
+< 11.2：一去不回（第二宇宙速度）
+> 11.2: gone for good (escape velocity)
+< 要是把引力${nb('关掉呢？')}
+> What if you switched ${nb('gravity off?')}
+< 开关只有一个。先问：关掉引力，苹果会继续绕圈、掉下来，还是飞走？多数学生会说“飘走”，请他用手指出方向，再关。它沿着当时的方向走直线。图上只画了两支箭头：速度和引力。没有“离心力”，也没有向前的推力：向前走不需要谁来推。一关引力，镜头会退远，放慢，好让大家看清。再打开时，开得早，苹果被拉回来；开得晚，它已经太远，拉不回来了，画面会重新放一个。
+> There is only one switch. First ask: with gravity off, will the apple keep circling, fall down or fly away? Most students will say “float away”. Ask them to point which way it will go, then switch it off. It goes in a straight line, in the direction it was moving at that moment. Only two arrows are drawn: velocity and gravity. There is no “centrifugal force” and no forward push, because nothing has to push it to keep it moving. When gravity goes off, the camera pulls back and time slows down so that everyone can see. If you switch gravity back on early, the apple is pulled back. If you wait too long, it is too far away to come back, and the picture starts again with a new one.
+< 有人说，太空里没有引力。那就真的把它关掉，看看苹果往哪儿飞。
+> Some people say there is no gravity in space. So let’s really switch it off and see.
+< 关掉引力
+> Switch gravity off
+< 打开引力
+> Switch gravity on
+< 关掉以后，看它往哪儿飞
+> With gravity off, see where it goes
+< 没有引力，它沿直线飞走
+> Without gravity, it goes straight
+< 再把引力打开
+> Switch gravity back on
+< 引力回来，路又弯了
+> Gravity is back, and the path bends
+< 不是没有引力。<b>正是引力拉着它不停地拐弯</b>，才没有飞走。
+> Gravity was there all along. <b>It keeps bending the apple’s path</b>, so the apple never flies away.
+< 一直扔到月亮那么高
+> All the way up to the Moon
+< 拖动前先问：离得越远，引力变大还是变小？要绕成圆圈，得跑得更快还是更慢？答案是更慢：400 千米高每秒 7.7 千米，同步卫星 3.1，月亮只要 1.0。滑到同步卫星那一档时停一下。最后滑到月亮。牛顿当年也是这样比的，只是月亮他取的是一分钟。按一秒算：苹果一秒掉 4.9 米，月亮离地心大约远 60 倍，一秒就该只掉它的 1/3600，约 1.4 毫米。再用月亮一圈 27.3 天算出它真正掉了多少，两个数几乎一样。地球的大小是按那个距离上真正看到的样子画的。
+> Before dragging, ask: farther out, is gravity stronger or weaker? To stay on a circle, does the apple have to go faster or slower? Slower: 7.7 km/s at 400 km, 3.1 for a geostationary satellite and only 1.0 for the Moon. Pause at the geostationary height. Then go all the way to the Moon. This is essentially the comparison Newton made, except that he used one minute for the Moon. An apple falls 4.9 m in one second. The Moon is about 60 times as far from the Earth’s center, so in one second it should fall only 1/3600 of that, about 1.4 mm. Then use the Moon’s 27.3-day lap to work out how far it really falls. The two numbers are almost the same. The Earth is drawn at the size it would really appear from that distance.
+<  米
+>  m
+<  厘米
+>  cm
+<  毫米
+>  mm
+< 地面的 ${Math.round(g * 100)}%
+> ${Math.round(g * 100)}% of ground level
+< 地面的 1/${Math.round(1 / g) > 1000 ? Math.round(1 / g / 10) * 10 : Math.round(1 / g)}
+> 1/${Math.round(1 / g) > 1000 ? (Math.round(1 / g / 10) * 10).toLocaleString('en-US') : Math.round(1 / g)} of ground level
+< 离地面
+> Height
+< ${h < 1000 ? 400 + Math.round((h - 401) / 50) * 50 : Math.round(h / 100) * 100} 千米
+> ${(h < 1000 ? 400 + Math.round((h - 401) / 50) * 50 : Math.round(h / 100) * 100).toLocaleString('en-US')} km
+< ${num(h / 10000)} 万千米
+> ${(Math.round(h / 1000) * 1000).toLocaleString('en-US')} km
+< 引力：<b>${i.g}</b>，第一秒掉 <b>${i.f}</b><br>绕圈要跑：<b>每秒 ${O.vc(i.r).toFixed(1)} 千米</b><br>绕一圈：<b>${O.period(i.r) > 9e5 ? `约 ${Math.round(O.period(i.r) / 86400)} 天` : span(O.period(i.r))}</b>
+> Gravity: <b>${i.g}</b><br>Falls in the first second: <b>${i.f}</b><br>Speed to stay in orbit: <b>${O.vc(i.r).toFixed(1)} km/s</b><br>One lap: <b>${O.period(i.r) > 9e5 ? `about ${Math.round(O.period(i.r) / 86400)} days` : span(O.period(i.r))}</b>
+< 找到正好一天绕一圈的高度
+> Find the height where one lap takes one day
+< 3.6 万千米：同步卫星
+> 36,000 km: geostationary satellites
+< 一直推到月亮那里
+> Push it all the way to the Moon
+< 苹果成了月亮
+> The apple has become a moon
+< 牛顿用月亮一分钟掉的距离核对过，对得上。<b>拉住苹果和拉住月亮的，是同一个引力。</b>
+> Newton checked this with how far the Moon falls in one minute, and it matched. <b>The gravity that pulls the apple and the gravity that pulls the Moon are one and the same.</b>
+< 再回到舱里
+> Back inside the cabin
+< 先做对照：绳子拉紧，松开苹果，它落到地板上。再把绳子慢慢放到底，看指针怎么走，这时再松一次苹果。秤量的是人压它的力。人和秤一起往下掉，谁也不压着谁，读数就是零。这叫完全失重，但重力一点也没少。拉回绳子时电梯要刹车，读数会先超过体重。提醒：这是假想的实验，真的电梯有好几道保险，谁也不能去试。
+> Do the comparison first: with the cable tight, let go of the apple, and it drops to the floor. Then slowly let the cable go slack and watch the needle. Now let go of the apple again. A scale measures how hard the person presses on it. When the person and the scale fall together, neither presses on the other, so it reads zero. This is called weightlessness, yet gravity has not weakened at all. When you tighten the cable again the elevator has to brake, so the reading first goes above normal. Remind students that this is an imaginary experiment. Real elevators have several safety systems, and nobody should ever try this.
+< 把舱换成一部假想的电梯。人站在秤上，墙上的指针是秤的读数。
+> Swap the cabin for an imaginary elevator. You stand on a scale. The needle on the wall shows its reading.
+< 绳子托住
+> Cable holds
+< 重量的 ${Math.round(v * 100)}%
+> ${Math.round(v * 100)}% of the weight
+< 松开苹果
+> Let go of the apple
+< 拿回苹果
+> Take the apple back
+< 绳子拉紧，松开苹果
+> With the cable tight, let go of the apple
+< 拉紧时，苹果落到地板上
+> Cable tight: the apple drops to the floor
+< 把绳子放到底，再松开苹果
+> Let the cable go fully slack, then let go of the apple
+< 放开时，秤是 0，苹果停在手边
+> Cable slack: the scale reads 0 and the apple stays by your hand
+< 人、秤、苹果一起掉，谁也不压着谁，这叫<b>完全失重</b>。空间站也这样往下掉。<b>重力没有消失，在那儿还有地面的 89%。</b>
+> You, the scale and the apple fall together, so nothing presses on anything. This is <b>weightlessness</b>. The space station falls the same way, <b>with gravity still at 89% of its strength on the ground.</b>
+< 横着扔出去，每秒 7.7 千米
+> Now throw it sideways at 7.7 km/s
+< 合上图，想一想
+> Close the picture and think
+< 这一页不能再动手试，要靠脑子里的画面。每题先让学生和同桌说理由，再选。答完以后，画面会给出结果。第二题容易混：把卫星送得更高要花更多力气，可是到了高处，它绕圈反而更慢。
+> There is nothing to try out on this page. Students have to use the pictures in their heads. For each question, have them give a neighbor their reasons before choosing. After each answer, the picture shows the result. Question 2 is easy to mix up: it takes more energy to send a satellite higher, yet once it is up there it circles more slowly.
+< 宇航员在舱外修东西，手一松，扳手离开了手。它会怎样？
+> An astronaut working outside lets go of a wrench. What does the wrench do?
+< 直直掉向地面
+> It drops straight down to Earth
+< 要是它会直直掉下去，宇航员也会。再想想，松手前它跑得有多快？
+> Then the astronaut would drop too. Think again: how fast was the wrench moving before?
+< 留在手边，一起绕圈
+> It stays close by, and they orbit together
+< 它和宇航员一样高、一样快，一起往下掉，所以就停在手边。
+> It is as high and as fast as the astronaut. They fall together, so it stays right there.
+< 慢慢停住，落在后面
+> It slows to a stop and falls behind
+< 那么高的地方几乎没有空气，没有谁让它慢下来。再想想它松手前的速度。
+> There is almost no air up there to slow it down. Think again: how fast was it moving before?
+< 空间站换到低一点的圆轨道上。和原来比，它跑得怎样？
+> The station moves to a slightly lower circular orbit. How does its speed compare with before?
+< 更慢
+> Slower
+< 低处引力更强，跑得更慢就会被拉下去。再想想，山顶和月亮那里，哪儿的苹果跑得快？
+> Lower down, gravity is stronger and would pull it in. Think again: which was faster, the apple near the ground or the one as far as the Moon?
+< 一样快
+> The same
+< 高度变了，引力就变了，刚好能绕圈的速度也得变。再想想该变大还是变小。
+> Gravity changes with height, so the speed has to change too. Think again: does it go up or down?
+< 更快
+> Faster
+< 越低，引力越强，要跑得更快才能刚好绕圈。低轨道上的那个，总是先跑到前面。
+> Lower down, gravity is stronger, so you must go faster to stay in orbit. The lower one always gets ahead.
+< 要是月亮突然停住，不再往前走，接下来会怎样？
+> Suppose the Moon suddenly stopped and no longer moved forward. What would happen next?
+< 停在原地不动
+> It would stay where it is
+< 引力还在拉它。这次没有的是往前的速度，不是引力。再想一想。
+> Gravity is still pulling. What is gone is the forward speed. Think again.
+< 直直掉向地球
+> It would fall straight to Earth
+< 月亮本来就一直在往下掉。只是它往前跑得够快，才每次都错过地球。
+> The Moon is falling all the time anyway. It just moves forward fast enough to miss the Earth every time.
+< 飞离地球
+> It would fly away from Earth
+< 关掉引力，它才会飞走。这次引力还在，没有的是往前的速度。再想一想。
+> It would only fly away if gravity were switched off. This time gravity is still there. What is gone is the forward speed. Think again.
+< 讲给一个人听
+> Tell it to someone
+< 请两三个学生，各用自己的话讲一遍：月亮为什么掉不下来？听的人只许问“为什么”。要听到两件事：它一直在往下掉；地面也一直在往下弯。再回头看黑板角上的统计。瓶子实验在室外做，底下放盆，站在平地上松手，不要爬高。瓶子落下时，水和瓶子一起掉，水不再压着小孔，就不流了。用手机慢动作拍下来最清楚。
+> Ask two or three students to explain in their own words: why doesn’t the Moon fall down? The listeners may only ask “why?” You want to hear two things: it is always falling, and the ground is always curving away. Then go back to the votes in the corner of the board. Do the bottle experiment outdoors with a bowl underneath. Stand on level ground to let go, and don’t climb on anything. As the bottle falls, the water falls with it and no longer presses on the hole, so it stops flowing. Film it in slow motion on a phone to see it best.
+< 月亮一直在往下掉。只是它往前跑得够快，地面又一直往下弯，所以${nb('<b>永远落不到地上</b>。')}
+> The Moon is always falling. But it moves forward fast enough, and the ground keeps curving away, so it <b>never lands</b>.
+< 空间站是这样，舱里的苹果也是这样。
+> The same goes for the space station, and for the apple inside it.
+< 你一开始就选对了。现在，你能说出为什么了。
+> You had it right from the start. Now you can say why.
+< 一开始你选的是“${GUESS[g]}”。现在你会怎么说？
+> Your first guess was “${GUESS[g]}”. What would you say now?
+< 做个小实验
+> Try a small experiment
+< 塑料瓶侧面扎一个小孔，装上水，不盖盖子，水会从孔里流出来。
+> Make a small hole in the side of a plastic bottle, fill it with water and leave the cap off. Water runs out of the hole.
+< 到室外，地上放个盆。站在平地上把瓶子举高，松手，让它落进盆里。
+> Go outside and put a bowl on the ground. Stand on level ground, hold the bottle up high, let go and let it drop into the bowl.
+< 盯住小孔：瓶子往下掉的时候，水还流吗？
+> Watch the hole. While the bottle is falling, does water still run out?
+< 苹果，方向键可以推它
+> Apple, the arrow keys push it
+< 弹弓上的苹果：左右方向键拉开，回车松手
+> Apple in the slingshot: left and right arrow keys pull it back, Enter lets go
+< 一秒后的苹果，左右方向键改变它飞多远
+> The apple one second later, left and right arrow keys change how far it flies
+< 适合高一学完平抛运动和匀速圆周运动之后，作为“万有引力与宇宙航行”的引入课或总结课。对应《普通高中物理课程标准（2017年版2025年修订）》必修 2 中关于万有引力定律和环绕速度的要求，这是我们自己的理解。课里没有推导公式，也没有讲第三宇宙速度。
+> For high school physics (ages 15 to 17), after projectile motion and uniform circular motion, either to open or to round off the unit on gravitation and spaceflight. It was written for the Chinese Physics Compulsory 2 course, and the link to that curriculum is our own reading. The lesson does not derive the formulas.
+< 山是假想的。真实的最高峰只有约 8.8 千米，画出来看不见。山、人和苹果都放大了很多，整节课都没有算空气阻力。
+> The mountain is imaginary. The highest real peak is only about 8.8 km tall, too small to see at this scale. The mountain, the person and the apples are all drawn much larger than life, and the whole lesson ignores air resistance.
+< 7.9 和 11.2 是按出手点离地心 6371 千米算的，等于从地面出发。为了让慢一点的苹果有地方落，画面把地面放低了 4%，相当于站在 255 千米高的山顶。所以落到多远只能看个大概，真从地面扔出去会近得多。
+> 7.9 and 11.2 assume the launch point is 6,371 km from the Earth’s center, which means starting at ground level. To give slower apples somewhere to land, the picture lowers the ground by 4%, as if you stood on a summit 255 km tall. So the landing distances are only rough. Thrown from real ground, the apple would land much closer.
+< 落回地面的那些路，离地高度画夸张了。绕圈的路，形状是按平方反比的引力算的，但是从画高了的山顶起算，所以每秒 7.9 千米那一圈看起来离地很远；真的这一圈几乎贴着地面。
+> For the paths that come back down, the height above the ground is exaggerated. The shapes of the orbits are computed with inverse-square gravity, but they start from a summit that is drawn too tall. That is why the 7.9 km/s loop looks high above the ground. In reality it would almost skim the surface.
+< “只看第一秒”那一页，竖直方向比水平方向放大了几百到一千倍（和屏幕形状有关），地面才弯得看得见。标出来的数都是真的。
+> On the page “Only the first second”, the vertical direction is stretched several hundred to a thousand times more than the horizontal (it depends on the shape of your screen), so that you can see the ground curve. The numbers shown are all real.
+< 动画加快了几百到上千倍，飞得越远放得越快；画面里的快慢不能直接比较，时间以文字为准。
+> The animation runs several hundred to over a thousand times faster than real time, and faster still the farther the apple goes. You can’t compare speeds by eye. Go by the times in the text.
+< 月亮的轨道画成正圆，离地心取 60 倍地球半径，只算地球的引力。真实距离大约在 36 万到 41 万千米之间变化，绕一圈约 27.3 天。
+> The Moon’s orbit is drawn as a perfect circle, 60 Earth radii from the Earth’s center, with only the Earth’s gravity. The real distance varies between about 360,000 and 410,000 km, and one lap takes about 27.3 days.
+< “一直扔到月亮那么高”那一页，地球的大小按那个距离上真正看到的样子画；苹果和月亮的大小是示意。
+> On the page “All the way up to the Moon”, the Earth is drawn at the size it would really appear from that distance. The sizes of the apple and the Moon are only illustrations.
+< 电梯是假想的，井也假想得没有底。真实的电梯有多重保险，绳子不会这样松开。
+> The elevator is imaginary, and so is its bottomless shaft. Real elevators have several safety systems, and their cables do not let go like this.
+< 空间站的高度和速度会随时间变化，这里取 400 千米、每秒 7.7 千米。那里还有一点点稀薄的空气，所以空间站要不时抬高轨道。
+> The height and speed of a space station change over time. Here we use 400 km and 7.7 km/s. There is still a trace of air up there, so the station has to raise its orbit now and then.
+< 想一想第 2 题的画面里，低处和高处的快慢差得比真实的大，方便看出谁先跑到前面。
+> In the picture for question 2, the difference in speed between the lower and the higher orbit is larger than in reality, so you can see which one gets ahead.
+< 地球、月亮的质量、半径和距离：NASA 地球资料表与月球资料表（Earth / Moon Fact Sheet）。
+> Masses, radii and distance of the Earth and Moon: NASA Earth Fact Sheet and Moon Fact Sheet.
+< 高山上越扔越快的想法：牛顿《论宇宙体系》。苹果与月亮的比较：牛顿《自然哲学的数学原理》第三编命题 4。
+> Throwing faster and faster from a mountain: Newton, A Treatise of the System of the World. Comparing the apple and the Moon: Newton, Principia, Book III, Proposition 4.
+< 空间站高度约 400 千米、一圈约 92 分钟：中国载人航天公开资料。
+> Space station at about 400 km, one lap in about 92 minutes: public information from China’s crewed space program.
+< 轨道由程序按平方反比的引力算出，并用能量守恒和另一套逐步计算的方法核对过。
+> The orbits are computed with inverse-square gravity, then checked against conservation of energy and a second, step-by-step method.
+< 陆地轮廓：Natural Earth，公有领域，不含国界。
+> Coastlines: Natural Earth, public domain, without national borders.

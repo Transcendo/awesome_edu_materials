@@ -24,8 +24,8 @@
       "除了鸟吃，没有画出别的死因。蛾能留下多少后代，也不只看有没有被吃。"
     ],
     "sources": [
-      "剑桥 2001 年 12%、2007 年 1% 的深色比例，放飞 4864 只蛾的六年实验（浅色 4522 只被吃 963 只，深色 342 只被吃 100 只）和野生蛾停在哪儿：Cook 等，2012，Biology Letters，doi.org/10.1098/rsbl.2011.1136。百分数由原表的只数算出。",
-      "1848 年曼彻斯特首次记录、1895 年约 98%：维基百科英文版 Peppered moth evolution 词条。",
+      "剑桥 2001 年 12%、2007 年 1% 的深色比例，放飞 4864 只蛾的六年实验（日出 4 小时后，浅色 4522 只里有 963 只、深色 342 只里有 100 只不见了，推定被吃；其中约 26% 看到是被鸟吃的）和野生蛾停在哪儿：Cook 等，2012，Biology Letters，doi.org/10.1098/rsbl.2011.1136。百分数由原表的只数算出。",
+      "1848 年曼彻斯特首次抓到活的深色蛾（更早有一件 1811 年以前的标本）、1895 年约 98%：维基百科英文版 Peppered moth evolution 词条。",
       "深色来自一次碰巧的突变，估计发生在 1819 年前后，比第一次被记录早：van’t Hof 等，2016，Nature，doi.org/10.1038/nature17951。",
       "桦尺蛾的幼虫会随树枝变色（教师备注里提到）：Eacock 等，2019，Communications Biology，doi.org/10.1038/s42003-019-0502-7。",
       "“为了……所以变成……”这类想法为什么常见：Evolution: Education and Outreach 综述，2020，doi.org/10.1186/s12052-019-0116-z。",
@@ -37,6 +37,7 @@
   },
   "en": {
     "title": "You are the bird",
-    "question": "The moths keep getting harder to find. Did they turn themselves dark?"
+    "question": "The moths keep getting harder to find. Did they turn themselves dark?",
+    "order": 1
   }
 }

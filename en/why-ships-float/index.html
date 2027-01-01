@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="renderer" content="webkit">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Why steel ships float</title>
+<meta name="description" content="Drop a nail in the sea and it sinks. A steel ship weighing tens of thousands of tonnes floats. How?">
+<meta property="og:title" content="Why steel ships float">
+<meta property="og:description" content="Drop a nail in the sea and it sinks. A steel ship weighing tens of thousands of tonnes floats. How?">
+<meta property="og:image" content="https://transcendo.github.io/awesome_edu_materials/lessons/why-ships-float/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b2a30">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23232a57'/%3E%3Crect x='6' y='7' width='20' height='16' fill='%23ffd99a'/%3E%3Cpath d='M16 7v16M6 12h20' stroke='%23232a57' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+
+:root {
+--bg: #0c1226; --ink: #f4f1e6; --ink2: #b9c0d4; --line: rgba(255, 255, 255, .2);
+--accent: #ffd66b; --on-accent: #1b1a14; --sheet: #121a33; --ok: #8fe0a4;
+--kai: 'KeKai', 'LXGW WenKai GB', 'Kaiti SC', 'STKaiti', 'KaiTi', serif;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { font-size: 16px; font-size: clamp(16px, min(1.85vw, 3.3vh), 80px); background: var(--bg); }
+html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
+body { position: fixed; top: 0; right: 0; bottom: 0; left: 0; color: var(--ink); background: var(--bg); font: 1rem/1.7 var(--kai); -webkit-text-size-adjust: 100%; -webkit-user-select: none; user-select: none; }
+button, input { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+:focus { outline: none; }
+.kb :focus { outline: .16rem solid var(--accent); outline-offset: .2rem; }
+#stage, #stage canvas, #handles { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+#stage canvas { display: block; touch-action: none; }
+#handles { pointer-events: none; overflow: hidden; }
+#handles button { position: absolute; top: 0; left: 0; border-radius: 50%; pointer-events: auto; touch-action: none; cursor: grab; }
+#handles button:active { cursor: grabbing; }
+#handles button::after { content: ''; position: absolute; top: 0; right: 0; bottom: 0; left: 0; border-radius: 50%; border: .14rem solid var(--accent); opacity: 0; }
+#handles button.hint::after { animation: hint 1.8s ease-out infinite; }
+@keyframes hint { 0% { transform: scale(.8); opacity: 0; } 30% { opacity: .95; } 100% { transform: scale(1.35); opacity: 0; } }
+#bar { position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center; padding: max(.9rem, env(safe-area-inset-top)) 1.6rem 0; pointer-events: none; }
+#bar > * { pointer-events: auto; }
+#bar .name { font-size: .8rem; color: var(--ink2); margin-right: auto; text-decoration: none; }
+#bar a.name { display: flex; align-items: center; min-height: 44px; margin-left: -.35rem; padding-right: .6rem; } #bar a.name svg { width: 1.2rem; height: 1.2rem; } #bar a.name:hover { color: var(--ink); }
+h1 { text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; } #panel p { text-wrap: pretty; }
+#bar button { width: 2.2rem; height: 2.2rem; min-width: 44px; min-height: 44px; display: grid; place-items: center; color: var(--ink2); border-radius: 50%; }
+#bar button:hover { color: var(--ink); }
+#bar svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+#panel { position: absolute; left: 1.6rem; top: 3.4rem; bottom: 4.6rem; width: 21rem; max-width: 40vw; display: flex; flex-direction: column; justify-content: center; }
+#panel .in { max-height: 100%; overflow-y: auto; scrollbar-width: none; padding: .3rem .4rem .3rem 0; }
+#panel .in::-webkit-scrollbar { display: none; }
+#panel .in.more { -webkit-mask-image: linear-gradient(#000 calc(100% - 3rem), transparent); mask-image: linear-gradient(#000 calc(100% - 3rem), transparent); }
+h1 { font-size: 1.95rem; line-height: 1.28; font-weight: 400; margin: 0 0 .8rem; letter-spacing: .01em; }
+#panel p { margin: 0 0 .7rem; font-size: 1.04rem; line-height: 1.6; }
+#panel p.sub { color: var(--ink2); font-size: .84rem; line-height: 1.55; }
+#panel b, #panel strong { font-weight: 400; color: var(--accent); }
+.rise > * { animation: rise .55s cubic-bezier(.2, .7, .2, 1) backwards; }
+.rise > :nth-child(2) { animation-delay: .07s; } .rise > :nth-child(3) { animation-delay: .14s; } .rise > :nth-child(4) { animation-delay: .21s; } .rise > :nth-child(n+5) { animation-delay: .28s; }
+@keyframes rise { from { opacity: 0; transform: translateY(-.45rem); } }
+.side-right #panel { left: auto; right: 1.6rem; }
+.side-bottom #panel { right: 1.6rem; top: auto; width: auto; max-width: none; height: 10.6rem; justify-content: flex-start; }
+.side-bottom #panel .in > h1, .side-bottom #panel .in > h1 + p { float: left; clear: left; width: 45%; } .side-bottom #panel .in > * { margin-left: 50%; } .side-bottom #panel .in > h1, .side-bottom #panel .in > h1 + p { margin-left: 0; }
+.side-bottom #panel .in > .lf { float: left; clear: left; width: 45%; margin-left: 0; }
+#nav { position: absolute; left: 1.6rem; right: 1.6rem; bottom: max(1.2rem, env(safe-area-inset-bottom)); display: flex; align-items: center; pointer-events: none; }
+#nav > * { pointer-events: auto; }
+#nav .dots { display: flex; margin-left: .7rem; }
+#nav .dots button { width: 1.15rem; height: 2.4rem; min-height: 44px; display: grid; place-items: center; }
+#nav .dots i { width: .4rem; height: .4rem; border-radius: 50%; background: var(--ink2); opacity: .45; transition: transform .25s, opacity .25s; }
+#nav .dots .on i { opacity: 1; background: var(--accent); transform: scale(1.6); }
+#nav .dots .seen i { opacity: .9; }
+.go { height: 2.4rem; min-height: 46px; padding: 0 1.35rem; border-radius: 1.5rem; border: .1rem solid var(--line); display: inline-flex; align-items: center; justify-content: center; transition: background .25s, color .25s, border-color .25s, transform .15s; white-space: nowrap; }
+.stop { text-decoration: none; color: inherit; max-width: 100%; white-space: normal; height: auto; line-height: 1.3; padding-top: .3rem; padding-bottom: .3rem; }
+.go:hover { border-color: var(--ink2); }
+.go:active { transform: scale(.96); }
+.go.main { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+#nav .prev { padding: 0; width: 2.4rem; min-width: 46px; }
+#nav .prev[disabled] { opacity: .25; }
+.row { display: flex; flex-wrap: wrap; margin: .2rem -.5rem .7rem 0; }
+.row > * { margin: 0 .5rem .5rem 0; }
+.go.on { background: var(--ink); color: var(--bg); border-color: transparent; }
+.pick { position: relative; display: block; width: 100%; text-align: left; padding: .5rem .85rem; margin: 0 0 .45rem; min-height: 46px; border-radius: .7rem; border: .08rem solid var(--line); line-height: 1.4; font-size: 1rem; transition: background .2s, border-color .2s, color .2s; }
+.pick:hover { border-color: var(--ink2); }
+.pick.on { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+.sl { display: block; margin: .3rem 0 .9rem; }
+.sl span { display: flex; justify-content: space-between; align-items: baseline; }
+.sl output { font-size: 1.25rem; color: var(--accent); white-space: nowrap; margin-left: 1rem; }
+input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 2.75rem; min-height: 44px; margin: 0; background: transparent; cursor: pointer; touch-action: none; }
+input[type=range]::-webkit-slider-runnable-track { height: .34rem; border-radius: 1rem; background: linear-gradient(var(--accent), var(--accent)) 0 0 / var(--v, 0%) 100% no-repeat, var(--line); }
+input[type=range]::-moz-range-track { height: .34rem; border-radius: 1rem; background: linear-gradient(var(--accent), var(--accent)) 0 0 / var(--v, 0%) 100% no-repeat, var(--line); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--accent); margin-top: -.68rem; border: 0; }
+input[type=range]::-moz-range-thumb { width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--accent); border: 0; }
+.tasks { list-style: none; margin: .2rem 0 .8rem; padding: 0; }
+.tasks li { display: flex; padding: .3rem 0; font-size: 1rem; line-height: 1.5; }
+.tasks li::before { content: ''; flex: none; width: 1.25rem; height: 1.25rem; margin: .16rem .7rem 0 0; border-radius: 50%; border: .12rem solid var(--ink2); transition: background .3s, border-color .3s; }
+.tasks li.ok { color: var(--ink); }
+.tasks li.ok::before { border-color: var(--ok); background: var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.4 3.4L15 7' fill='none' stroke='%23122' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat; }
+.eq { font-size: 1.5rem; line-height: 1.6; margin: .2rem 0 .8rem; }
+.eq .fr { display: inline-block; vertical-align: middle; text-align: center; line-height: 1.25; margin: 0 .25em; }
+.eq .fr > span { display: block; padding: 0 .3em; }
+.eq .fr > span + span { border-top: .08em solid currentColor; }
+.eq i { font-style: normal; color: var(--accent); }
+.big { font-size: 2.6rem; line-height: 1.2; color: var(--accent); }
+.pick.yes { background: var(--ok); color: #14231a; border-color: transparent; }
+.pick.no { border-color: var(--ink2); color: var(--ink2); text-decoration: line-through; text-decoration-thickness: .06em; }
+.why { border-left: .16rem solid var(--ink2); padding-left: .7rem; } .why.yes { border-color: var(--ok); }
+#boot { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 2rem; opacity: 0; animation: late .4s 3s forwards; } #boot b { font-weight: 400; font-size: 1.6rem; } #boot p { color: var(--ink2); max-width: 24rem; }
+@keyframes late { to { opacity: 1; } }
+#tags { position: absolute; top: 0; left: 0; pointer-events: none; }
+#tags span { position: absolute; top: 0; left: 0; white-space: nowrap; font-size: .85rem; line-height: 1.35; text-align: center; transition: opacity .15s; }
+#note { position: absolute; right: 1.6rem; top: 3.2rem; width: 22rem; max-width: calc(100vw - 3.2rem); max-height: calc(100% - 10rem); overflow: auto; padding: 1.2rem 1.4rem; border-radius: 1rem; background: #fffdf5; color: #23211b; font-size: .8rem; line-height: 1.65; }
+#note h2 { margin: 0 0 .4rem; font-size: 1rem; font-weight: 400; } #note p { margin: 0 0 .6rem; } #note small { display: block; color: #6d675a; font-size: .7rem; margin-bottom: .5rem; } #note details { border-top: 1px solid #ddd6c3; padding-top: .5rem; } #note summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; } #note li { margin-bottom: .3rem; } #note ul { padding-left: 1.2em; margin: 0 0 .6rem; } #note button { min-height: 44px; text-decoration: underline; }
+#black { position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: #000; }
+[hidden] { display: none !important; }
+@media (orientation: portrait), (max-aspect-ratio: 1/1) {
+html { font-size: clamp(16px, min(4.55vw, 2.15vh), 38px); }
+#bar .name { font-size: .85rem; } #bar button { width: 44px; height: 44px; } #bar svg { width: 1.3rem; height: 1.3rem; } #note { font-size: .92rem; } #note small { font-size: .8rem; }
+#bar { padding-left: 1rem; padding-right: .5rem; }
+#panel { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-width: none; max-height: 56%; background: var(--sheet); border-radius: 1.4rem 1.4rem 0 0; padding: 1.15rem 1.15rem 4.9rem; justify-content: flex-start; }
+h1 { font-size: 1.5rem; margin-bottom: .45rem; }
+#panel p { font-size: 1rem; line-height: 1.62; margin-bottom: .6rem; } #panel p.sub { font-size: .9rem; }
+.pick { font-size: 1rem; padding: .55rem .9rem; margin-bottom: .45rem; } .tasks li { font-size: 1rem; padding: .28rem 0; }
+#nav { left: 1.15rem; right: 1.15rem; bottom: max(.9rem, env(safe-area-inset-bottom)); }
+#nav .dots { flex: 0 1 auto; min-width: 0; margin-left: .4rem; } #nav .dots button { width: .92rem; flex: 0 1 auto; min-width: 0; } #nav .go.next { padding: 0 .9rem; }
+#nav .dots i { width: .36rem; height: .36rem; }
+.eq { font-size: 1.3rem; } .big { font-size: 2rem; }
+#note { left: 1rem; right: 1rem; width: auto; max-width: none; }
+}
+@media (orientation: portrait) and (max-height: 700px) {
+#panel { max-height: 62%; padding: .9rem 1rem 4.2rem; } h1 { font-size: 1.32rem; margin-bottom: .3rem; }
+.tasks li:not(.ok) ~ li:not(.ok), .tasks li.ok:not(:last-child) { display: none; }
+#panel p, .pick, .tasks li { line-height: 1.5; } #panel p { margin-bottom: .45rem; } .pick { padding: .42rem .8rem; margin-bottom: .35rem; min-height: 44px; } .row { margin-bottom: .2rem; }
+}
+@media (orientation: landscape) and (max-height: 480px) {
+html { font-size: 15.5px; }
+#bar { padding-top: max(.2rem, env(safe-area-inset-top)); } #bar .name { font-size: .92rem; } #panel { left: max(1.2rem, env(safe-area-inset-left)); top: 2.5rem; bottom: 3.7rem; width: 45vw; max-width: 45vw; }
+h1 { font-size: 1.36rem; margin-bottom: .35rem; } #panel p { font-size: 1rem; line-height: 1.42; margin-bottom: .4rem; } #panel p.sub { font-size: .92rem; line-height: 1.42; }
+.pick { padding: .3rem .8rem; margin-bottom: .3rem; min-height: 44px; line-height: 1.3; } .tasks { margin: .1rem 0 .3rem; } .tasks li { padding: .12rem 0; line-height: 1.4; } .row { margin-bottom: 0; } .sl { margin: 0 0 .2rem; } .eq { margin: 0 0 .3rem; font-size: 1.3rem; } .big { font-size: 1.8rem; }
+#nav { bottom: max(.5rem, env(safe-area-inset-bottom)); left: max(1.2rem, env(safe-area-inset-left)); } #tags span { font-size: .92rem; }
+}
+@media (prefers-reduced-motion: reduce) { .rise > *, #handles button.hint::after { animation: none; } #handles button.hint::after { opacity: .9; } }
+.still *, .still *::after { animation: none !important; transition: none !important; }
+:root { --kai: Charter, "Bitstream Charter", Cambria, Georgia, "Noto Serif", serif; }
+h1 { font-size: 1.72rem; line-height: 1.16; letter-spacing: 0; margin-bottom: .6rem; }
+#panel, #note { overflow-wrap: break-word; }
+#panel p { font-size: .98rem; line-height: 1.45; margin-bottom: .55rem; }
+#panel p.sub { font-size: .84rem; line-height: 1.42; }
+.pick { font-size: .94rem; line-height: 1.28; padding: .42rem .8rem; margin-bottom: .36rem; }
+.tasks li { font-size: .95rem; line-height: 1.36; padding: .24rem 0; }
+@media (orientation: portrait) { h1 { font-size: 1.4rem; margin-bottom: .35rem; } #panel p { font-size: .96rem; line-height: 1.42; margin-bottom: .45rem; } #panel p.sub { font-size: .87rem; } .pick { font-size: .95rem; padding: .42rem .8rem; margin-bottom: .32rem; } .tasks li { font-size: .96rem; padding: .2rem 0; } }
+@media (orientation: landscape) and (max-height: 500px) { h1 { font-size: 1.25rem; margin-bottom: .25rem; } #panel p { font-size: .95rem; line-height: 1.32; margin-bottom: .3rem; } #panel p.sub { font-size: .88rem; line-height: 1.3; } .pick { font-size: .92rem; padding: .2rem .7rem; margin-bottom: .25rem; line-height: 1.2; } .tasks li { font-size: .94rem; line-height: 1.28; padding: .1rem 0; } }
+#bar .name { line-height: 1.25; }
+:root { --bg: #0a2329; --ink: #f6f0e2; --ink2: #b4cccb; --line: rgba(246, 240, 226, .28); --accent: #f6bd86; --on-accent: #2a1709; --sheet: #0d2f35; --ok: #bfe6ea; }
+#tags span { white-space: pre; text-shadow: 0 0 .35em rgba(3, 22, 26, .75); }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="tags"></div>
+<div id="handles"></div>
+<main id="panel"></main>
+<header id="bar"></header>
+<nav id="nav" aria-label="Pages"></nav>
+<aside id="note" hidden></aside>
+<div id="black" hidden></div>
+<div id="boot"><b>Why steel ships float</b><p>This lesson did not start. Save the file and open it in Chrome, Edge, Firefox or Safari. On a phone, open the web link in your browser instead of previewing the file inside another app.</p></div>
+<script>
+/* Built from kit/kit.js, lessons/why-ships-float/model.js, lessons/why-ships-float/lesson.js with lessons/why-ships-float/en.txt. Source: https://github.com/Transcendo/awesome_edu_materials */
+window.LESSON = {"id":"why-ships-float","title":"Why steel ships float","about":{"fit":"For middle school physics (ages 13 to 15), before or after you teach Archimedes’ principle. It was written for Grade 8 in China. The link to the Chinese curriculum is our own reading, not an official one. Students should already know that forces have size and direction, and know about weight.","simplified":["The iron block, box and boat are drawn cut open. They are the same from front to back, 12 cm deep. The thin sheets that close off the two ends are not counted in the weight.","Real iron can’t be stretched like dough. As you pull, the amount of iron stays the same and the walls get thinner. We did not count the weight of the air in the hollow part, which is only a few grams.","The tank is always full. When an object pushes aside less water, water flows back from the jar by itself, so you can repeat the test. In a real experiment you would have to top it up.","The dial on the drum shows only the upward push of the water. The drum’s own weight is not included. When you let go, the drum bobs up a little.","All the force arrows start from the dot in the middle of the object. “Floor pushes” equals the weight minus the buoyancy. It is drawn on top of the buoyancy so you can see that the two together equal the weight.","Sinking and rising are slowed down so you can see them. How fast water pours through the hole in the ship is only an illustration.","The big ship is taken as 60,000 tonnes. At the waterline its hull is treated as a rectangle 150 m long and 32 m wide, which gives a neat draft of 12.5 m. Real ships are wider at the top than at the bottom, so the numbers would differ.","The nail is drawn larger and the sea shallower than in real life, or you would not see them. The water the nail pushes aside is drawn to the size of the nail, slightly thickened.","Seawater is taken as 35 g of salt per kilogram of water and about 1,027 kg per cubic meter. Temperature is not included.","The egg, submarine and foil boat are illustrations. Their sizes are not calculated."],"sources":["Densities: 7,900 kg per cubic meter for iron and steel, 1,000 for fresh water, about 1,027 for seawater and 917 for ice, all commonly used values. Every other number is worked out from these with Archimedes’ principle. The calculations are in model.js and are checked by separate tests.","Common misconceptions about floating and sinking: Ünal and Coştu (2005), Asia-Pacific Forum on Science Learning and Teaching, 6(1); Zhang Jie, Chen Jifeng and Gao Lingbiao (2003), same journal, 4(2).","All pictures, ships and apparatus are drawn in code. No photos or textbook illustrations were used."]}};
+(function () {
+  'use strict';
+  const K = (window.K = { noGL: /[?&#]nogl/.test(location.href) }), $ = (s) => document.querySelector(s);
+
+  K.TAU = Math.PI * 2;
+  K.clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
+  K.lerp = (a, b, t) => a + (b - a) * t;
+  K.smooth = (a, b, v) => { const t = K.clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+  K.ease = { io: (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2), out: (t) => 1 - Math.pow(1 - t, 3), in: (t) => t * t * t, lin: (t) => t };
+  K.wrap = (a, m = K.TAU) => ((a % m) + m) % m;
+  K.near = (a, b, m = K.TAU) => { const d = K.wrap(a - b, m); return d > m / 2 ? d - m : d; };
+  K.rng = (seed = 1) => { let s = seed >>> 0; return () => { s = (s + 0x6d2b79f5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+  K.hex = (h) => [1, 3, 5].map((i) => parseInt(h.substr(i, 2), 16));
+  K.mix = (a, b, t) => { const p = K.hex(a), q = K.hex(b); return `rgb(${p.map((v, i) => Math.round(K.lerp(v, q[i], t))).join(',')})`; };
+  K.rgba = (h, a) => `rgba(${K.hex(h).join(',')},${a})`;
+  K.h = (sel, attr, ...kids) => { const [tag, ...cls] = sel.split('.'), e = document.createElement(tag || 'div'); if (cls.length) e.className = cls.join(' '); for (const k in attr || {}) { const v = attr[k]; if (k === 'html') e.innerHTML = v; else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), v); else if (v === true) e.setAttribute(k, ''); else if (v !== false && v != null) e.setAttribute(k, v); } kids.forEach((c) => c != null && e.append(c)); return e; };
+  K.frac = (a, b) => `<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+
+  const tweens = [];
+  K.to = (o, to, sec = 1, done, ease = K.ease.io) => { for (const k in to) for (let i = tweens.length; i--;) if (tweens[i].o === o && k in tweens[i].to) delete tweens[i].to[k]; const t = { o, to: { ...to }, from: {}, t: 0, sec: calm ? Math.min(sec, 0.01) : sec, done, ease }; for (const k in to) t.from[k] = o[k]; tweens.push(t); return t; };
+  K.stop = (o) => { for (let i = tweens.length; i--;) if (tweens[i].o === o) tweens.splice(i, 1); };
+
+  let waits = []; K.later = (sec, fn) => { const w = { t: sec, fn }; waits.push(w); return () => { waits = waits.filter((x) => x !== w); }; };
+  const runWaits = (dt) => { const due = waits.filter((w) => (w.t -= dt) <= 0); if (due.length) { waits = waits.filter((w) => w.t > 0); due.forEach((w) => w.fn()); } };
+  const runTweens = (dt) => { const over = []; for (let i = 0; i < tweens.length; i++) { const w = tweens[i]; w.t += dt; const p = K.clamp(w.t / w.sec), e = w.ease(p); for (const k in w.to) w.o[k] = p >= 1 ? w.to[k] : w.from[k] + (w.to[k] - w.from[k]) * e; if (p >= 1) { tweens.splice(i--, 1); if (w.done) over.push(w.done); } } over.forEach((f) => f()); };
+  const calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; K.calm = calm;
+
+  let ac, out, mute = false;
+  try { mute = localStorage.getItem('aem:mute') === '1'; } catch (e) {  }
+  K.audio = () => { if (!ac) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; ac = new A(); out = ac.createGain(); out.gain.value = mute ? 0 : 0.5; out.connect(ac.destination); } if (ac.state === 'suspended') ac.resume(); return { ctx: ac, out }; };
+  K.tone = (f, dur = 0.18, { type = 'sine', gain = 0.2, to = f, at = 0 } = {}) => { if (testing) return; const a = K.audio(); if (!a) return; const t = ac.currentTime + at, o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, to), t + dur); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(gain, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g); g.connect(out); o.start(t); o.stop(t + dur + 0.03); };
+  K.sfx = { tap: () => K.tone(520, 0.07, { gain: 0.1, to: 640 }), pick: () => { K.tone(440, 0.12, { gain: 0.13 }); K.tone(660, 0.16, { gain: 0.1, at: 0.06 }); }, ok: () => [523, 659, 784].forEach((f, i) => K.tone(f, 0.3, { type: 'triangle', gain: 0.15, at: i * 0.09 })), page: () => K.tone(300, 0.1, { type: 'triangle', gain: 0.06, to: 380 }) };
+
+  const S = (K.S = { w: 0, h: 0, dpr: 1, q: 1, portrait: false, safe: {} });
+  const cv = document.createElement('canvas'), ctx = cv.getContext('2d'); S.ctx = ctx; S.canvas = cv;
+  let G = null, L, W, cur = -1, clock = 0, testing = false;
+
+  const fit = () => {
+    S.w = Math.max(1, window.innerWidth); S.h = Math.max(1, window.innerHeight); S.portrait = S.h >= S.w;
+    S.dpr = Math.min(window.devicePixelRatio || 1, 2) * S.q; S.rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    cv.width = Math.round(S.w * S.dpr); cv.height = Math.round(S.h * S.dpr); if (G) G.size(S.w, S.h, S.dpr);
+    layout(true); if (L && L.resize) L.resize(W, S);
+  };
+
+  const sideOf = () => { if (S.portrait || !L || cur < 0) return ''; const v = L.scenes[cur].side || L.side || 'left'; return v === 'bottom' && S.h <= 480 ? 'left' : v; };
+  const layout = (snap) => { const side = sideOf(), B = document.body.classList; ['right', 'bottom'].forEach((v) => B.toggle('side-' + v, side === v)); const p = $('#panel').getBoundingClientRect(), r = S.rem, bare = L && cur >= 0 && L.scenes[cur].bare;
+    const to = S.portrait ? { x: r, y: 3.4 * r, w: S.w - 2 * r, h: Math.max(80, (bare ? S.h - 5 * r : p.top) - 4.4 * r) } : bare ? { x: 2 * r, y: 3.6 * r, w: S.w - 4 * r, h: S.h - 7.6 * r } : side === 'right' ? { x: 2 * r, y: 3.6 * r, w: p.left - 3.6 * r, h: S.h - 7.6 * r } : side === 'bottom' ? { x: 2 * r, y: 3.6 * r, w: S.w - 4 * r, h: p.top - 4.4 * r } : { x: p.right + 1.6 * r, y: 3.6 * r, w: S.w - p.right - 3.4 * r, h: S.h - 7.6 * r };
+    S.panel = bare || S.portrait ? null : side === 'right' ? { x: p.left - r, y: 0, w: S.w - p.left + r, h: S.h } : side === 'bottom' ? { x: 0, y: p.top - 0.6 * r, w: S.w, h: S.h - p.top + 0.6 * r } : { x: 0, y: 0, w: p.right + r, h: S.h }; K.stop(S.safe); if (snap || calm) Object.assign(S.safe, to); else K.to(S.safe, to, 0.6); };
+
+  const makeGL = () => {
+    const c = document.createElement('canvas'), o = { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance' }, gl = c.getContext('webgl', o); if (!gl) return null;
+    $('#stage').insertBefore(c, cv); const cap = 2.4e6; let sc = 1, H = 1;
+    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    const VS = 'attribute vec2 a;uniform vec4 uRect;varying vec2 uv;void main(){uv=a;gl_Position=vec4(uRect.xy+a*uRect.zw,0.,1.);}';
+    const HEAD = '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec2 uv;uniform vec2 uRes;uniform float uTime;\n' + K.glsl;
+    const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS) && !gl.isContextLost()) throw new Error(gl.getShaderInfoLog(x)); return x; };
+    const g = {
+      gl, size(w, h, d) { sc = Math.min(d, Math.sqrt(cap / (w * h))); H = h; c.width = Math.round(w * sc); c.height = Math.round(h * sc); g.w = w; g.h = h; g.scale = sc; },
+      prog(frag) { const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, HEAD + frag)); gl.bindAttribLocation(p, 0, 'a'); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS) && !gl.isContextLost()) throw new Error(gl.getProgramInfoLog(p)); const u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS) || 0; for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(p, i), k = a.name.replace('[0]', ''); u[k] = { l: gl.getUniformLocation(p, a.name), t: a.type }; } return { p, u }; },
+      set(P, vals) { gl.useProgram(P.p); let unit = 0; for (const k in vals) { const u = P.u[k], v = vals[k]; if (!u) continue; if (u.t === gl.SAMPLER_2D) { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, v); gl.uniform1i(u.l, unit++); } else if (u.t === gl.FLOAT) v.length ? gl.uniform1fv(u.l, v) : gl.uniform1f(u.l, v); else if (u.t === gl.FLOAT_VEC2) gl.uniform2fv(u.l, v); else if (u.t === gl.FLOAT_VEC3) gl.uniform3fv(u.l, v); else if (u.t === gl.FLOAT_VEC4) gl.uniform4fv(u.l, v); else if (u.t === gl.FLOAT_MAT3) gl.uniformMatrix3fv(u.l, false, v); else gl.uniform1i(u.l, v); } },
+
+      draw(P, r, vals, blend = true) { const x = r.x === undefined ? { x: 0, y: 0, w: g.w, h: g.h } : r; blend ? gl.enable(gl.BLEND) : gl.disable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); g.set(P, { uTime: clock, ...vals, uRes: [x.w, x.h], uRect: [(x.x / g.w) * 2 - 1, 1 - ((x.y + x.h) / g.h) * 2, (x.w / g.w) * 2, (x.h / g.h) * 2] }); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); },
+
+      bake(frag, w, h, vals, raw) { const P = g.prog(frag), t = g.tex(null, w, h, false), f = gl.createFramebuffer(), n = 8; gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); gl.viewport(0, 0, w, h); gl.disable(gl.BLEND); g.set(P, { ...vals, uRes: [w, h], uRect: [-1, -1, 2, 2] }); gl.enable(gl.SCISSOR_TEST); for (let i = 0; i < n; i++) { gl.scissor(0, (h / n) * i, w, h / n); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.flush(); } gl.disable(gl.SCISSOR_TEST); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.deleteFramebuffer(f); gl.bindTexture(gl.TEXTURE_2D, t); if (raw) { gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST); } else { gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); } return t; },
+      tex(data, w, h, mip = true) { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); if (data && data.nodeName) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, data); else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, data); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, w ? gl.REPEAT : gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mip && w ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); if (mip && w) gl.generateMipmap(gl.TEXTURE_2D); return t; },
+      begin() { gl.viewport(0, 0, c.width, c.height); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT); },
+    };
+    c.addEventListener('webglcontextlost', (e) => { e.preventDefault(); G = null; c.remove(); L.gl(null, W, S); });
+    c.addEventListener('webglcontextrestored', () => startGL());
+    return g;
+  };
+
+  K.glsl = 'float hash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}float hash(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}float noise(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);}float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*noise(p);p=p*2.03+17.1;a*=.5;}return s;}float fbm(vec3 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*noise(p);p=p*2.03+17.1;a*=.5;}return s;}\n';
+
+  const startGL = () => { if (!L.gl) return; try { G = K.noGL ? null : makeGL(); if (G) G.size(S.w, S.h, S.dpr); L.gl(G, W, S); } catch (e) { console.error(e); const c = G && G.gl.canvas; G = null; if (c) c.remove(); L.gl(null, W, S); } };
+
+  const handles = [];
+
+  K.handle = (o) => { const b = K.h('button', { type: 'button', 'aria-label': o.label || 'Drag' }); $('#handles').append(b); const h = { ...o, b, used: false, grab: null };
+    const drop = () => { if (!h.grab) return; h.grab = null; if (o.end) o.end(W); };
+    b.addEventListener('pointerdown', (e) => { K.audio(); const p = o.at(W, S); h.grab = { id: e.pointerId, dx: p.x - e.clientX, dy: p.y - e.clientY }; try { b.setPointerCapture(e.pointerId); } catch (_) {  } h.used = true; b.classList.remove('hint'); if (o.start) o.start(W); e.preventDefault(); });
+    b.addEventListener('pointermove', (e) => { if (h.grab && e.pointerId === h.grab.id) o.move(e.clientX + h.grab.dx, e.clientY + h.grab.dy, W, S); });
+    b.addEventListener('pointerup', drop); b.addEventListener('pointercancel', drop); b.addEventListener('lostpointercapture', drop);
+    b.addEventListener('keydown', (e) => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (d && o.key) { o.key(d[0], d[1], W, S); h.used = true; b.classList.remove('hint'); e.preventDefault(); e.stopPropagation(); } });
+    handles.push(h); return h; };
+  const placeHandles = () => { for (const h of handles) { const on = !h.on || h.on(W); h.b.hidden = !on; if (!on) continue; const p = h.at(W, S), r = Math.max(24, typeof h.r === 'function' ? h.r(W, S) : h.r || 24); h.b.style.width = h.b.style.height = 2 * r + 'px'; h.b.style.transform = `translate(${p.x - r}px,${p.y - r}px)`; h.b.classList.toggle('hint', !h.used); } };
+
+  const tags = {}; K.tag = (id, text, x, y, { op = 1, ax = 0.5, ay = 0.5, color = '', size = '' } = {}) => { let t = tags[id]; if (!t) { t = tags[id] = { e: K.h('span'), s: '' }; $('#tags').append(t.e); } if (t.s !== text) { t.e.textContent = text; t.s = text; } t.f = clock; t.e.style.opacity = op; t.e.style.color = color; t.e.style.fontSize = size; t.e.style.transform = `translate(${x}px,${y}px) translate(${-ax * 100}%,${-ay * 100}%)`; };
+  const sweepTags = () => { for (const k in tags) if (tags[k].f !== clock) tags[k].e.style.opacity = 0; };
+
+  const ui = { el: null };
+
+  const more = () => { const e = ui.root; if (e) e.classList.toggle('more', Math.max(0, ...[...e.children].filter((c) => c.offsetHeight).map((c) => c.getBoundingClientRect().bottom)) - e.getBoundingClientRect().bottom > 6); }, reveal = (e) => requestAnimationFrame(() => { const r = ui.root; if (!r || !r.contains(e)) return; const d = e.getBoundingClientRect().bottom - r.getBoundingClientRect().bottom; if (d > 0) r.scrollTop += d + 4; more(); }); ui.reveal = reveal;
+  const put = (e) => { ui.el.append(e); return e; };
+  ui.p = (html, cls = '') => put(K.h('p' + (cls ? '.' + cls : ''), { html }));
+  ui.eq = (html) => put(K.h('div.eq', { html }));
+
+  ui.guess = (id, options, onPick) => { const box = put(K.h('div', { role: 'group' })), bs = options.map((o, i) => K.h('button.pick', { type: 'button', onclick: () => { K.sfx.pick(); mem(id, i); mark(i); done(); if (onPick) onPick(i, W); } }, o)), mark = (i) => bs.forEach((b, j) => { b.classList.toggle('on', i === j); b.setAttribute('aria-pressed', i === j); }); bs.forEach((b) => box.append(b)); const m = mem(id); if (m != null) { mark(m); done(true); } return box; };
+
+  ui.quiz = (q, options, onOver, last = true) => { put(K.h('p', { html: q })); const box = put(K.h('div', { role: 'group' })), why = put(K.h('p.sub.why', { hidden: true, 'aria-live': 'polite' })); let miss = 0, over = false; if (last) quizzes++;
+    const show = (html, yes) => { why.hidden = false; why.className = 'sub why' + (yes ? ' yes' : ''); why.innerHTML = html; reveal(why); }, end = () => { over = true; bs.forEach((b) => { if (!b.classList.contains('yes')) b.hidden = true; }); if (onOver) onOver(W); if (last && !--quizzes) done(); };
+    const bs = options.map((o, i) => K.h('button.pick', { type: 'button', onclick: () => { if (over || bs[i].classList.contains('no')) return; if (o.ok) { bs[i].classList.add('yes'); K.sfx.ok(); end(); show(o.why, true); return; } miss++; bs[i].classList.add('no'); K.sfx.tap(); if (miss < 2) return show(o.why); const r = options.findIndex((x) => x.ok); bs[r].classList.add('yes'); end(); show(o.why.replace(/, think again[^.?!]*[.?!]/g, '.').replace(/Think again[^.?!]*[.?!]\s*/g, '') + '<br>' + options[r].why, true); } }, o.t)); bs.forEach((b) => box.append(b)); return box; };
+
+  ui.quizzes = (list) => { const host = ui.el, box = put(K.h('div')); quizzes++; const ask = (i) => { const o = list[i]; box.innerHTML = ''; ui.el = box; if (o.before) o.before(W); if (list.length > 1) ui.p(`Question ${i + 1} of ${list.length}`, 'sub'); ui.quiz(o.q, o.options, () => { if (o.after) o.after(W); if (i === list.length - 1) { if (!--quizzes) done(); return; } ui.el = box; const b = ui.buttons([{ text: 'Next question', on: () => ask(i + 1) }])[0]; b.classList.add('main'); reveal(b); ui.el = host; }, false); ui.el = host; }; ask(0); };
+  ui.slider = ({ label, min = 0, max = 1, step = 0.01, value, get, fmt = (v) => v, on }) => { const out = K.h('output'), r = K.h('input', { type: 'range', min, max, step, 'aria-label': label }), show = () => { out.textContent = fmt(+r.value); r.style.setProperty('--v', ((r.value - min) / (max - min)) * 100 + '%'); }, set = (v) => { r.value = v; show(); }; r.addEventListener('input', () => { K.audio(); show(); on(+r.value, W); }); r.addEventListener('pointerup', () => r.blur()); set(value !== undefined ? value : get(W)); if (get) live.push(() => { if (document.activeElement !== r || !r.matches(':active')) { const v = get(W); if (Math.abs(v - r.value) > step / 2) set(v); } }); put(K.h('label.sl', null, K.h('span', null, label, out), r)); return { set, input: r }; };
+  ui.buttons = (list) => { const box = put(K.h('div.row')); return list.map((o) => { const b = K.h('button.go', { type: 'button', onclick: () => { K.sfx.tap(); o.on(W); } }, o.text); if (o.active) live.push(() => { const a = !!o.active(W); b.classList.toggle('on', a); b.setAttribute('aria-pressed', a); }); box.append(b); return b; }); };
+
+  ui.tasks = (list, onAll) => { const ul = put(K.h('ul.tasks')), li = list.map((t) => { const e = K.h('li', null, t.text); ul.append(e); return e; }), ok = list.map(() => false); live.push((dt) => list.forEach((t, i) => { if (ok[i]) return; t.held = t.test(W) ? (t.held || 0) + dt : 0; if (t.held > (t.hold === undefined ? 0.35 : t.hold)) { ok[i] = true; li[i].classList.add('ok'); if (t.after) li[i].textContent = t.after; K.sfx.ok(); if (t.done) t.done(W); if (ok.every(Boolean)) { done(); if (onAll) onAll(W); } } })); return { ok }; };
+  ui.live = (fn) => { const e = put(K.h('p')); let last; live.push(() => { const s = fn(W); if (s !== last) { e.innerHTML = s; last = s; } }); return e; };
+  ui.copy = (text, label = 'Copy') => { const b = K.h('button.go', { type: 'button', onclick: () => { K.sfx.tap(); const ok = () => { b.textContent = 'Copied'; setTimeout(() => (b.textContent = label), 1600); }, old = () => { const t = K.h('textarea', { style: 'position:fixed;top:0;left:0;opacity:0' }); t.value = text; document.body.append(t); t.select(); try { document.execCommand('copy') ? ok() : (b.textContent = 'Can’t copy here'); } catch (e) { b.textContent = 'Can’t copy here'; } t.remove(); }; if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, old); else old(); } }, label); put(K.h('div.row', null, b)); return b; };
+
+  ui.nextStop = () => { const n = (window.LESSON || {}).next; if (n && !(fromHome && fromHome[1] === 'room')) put(K.h('div.row', null, K.h('a.go.stop', { href: `../${n.id}/index.html${fromHome ? '#home' : ''}` }, `Next: ${n.title}`))); };
+  K.ui = ui;
+
+  const store = {}; const mem = (k, v) => { const key = `aem:${L.id}:${k}`; if (v === undefined) { if (k in store) return store[k]; try { const s = sessionStorage.getItem(key); return s == null ? null : JSON.parse(s); } catch (e) { return null; } } store[k] = v; try { sessionStorage.setItem(key, JSON.stringify(v)); } catch (e) {  } }; K.mem = mem;
+
+  let tall = 0, press = false, late = false; const watch = window.ResizeObserver ? new ResizeObserver(() => { more(); const h = $('#panel').offsetHeight; if (S.portrait && cur >= 0 && Math.abs(h - tall) > 4 && !testing) { if (press) late = true; else layout(); } tall = h; }) : null;
+  window.addEventListener('pointerdown', (e) => { press = !!(e.target.closest && e.target.closest('#stage,#handles')); }, true); ['pointerup', 'pointercancel'].forEach((n) => window.addEventListener(n, () => { press = false; if (late) { late = false; layout(); } }, true));
+  let live = [], seen = [], finished = false, quizzes = 0, dots = [], next, prev;
+  const done = (quiet) => { if (finished) return; finished = true; next.classList.add('main'); if (!quiet && L.scenes[cur].onDone) L.scenes[cur].onDone(W); };
+  K.done = done;
+  const go = (i) => {
+    i = K.clamp(i, 0, L.scenes.length - 1); if (i === cur) return; const from = cur, old = L.scenes[cur]; if (old && old.leave) old.leave(W);
+    cur = i; waits = []; live = []; finished = false; quizzes = 0; seen[i] = true; const s = L.scenes[i], box = K.h('div.in.rise'); next.classList.remove('main'); handles.forEach((h) => { h.used = false; });
+    box.append(K.h('h1', { html: s.h })); if (s.p) [].concat(s.p).forEach((t) => box.append(K.h('p', { html: t }))); ui.el = ui.root = box; box.addEventListener('scroll', more); if (s.ui) s.ui(ui, W); $('#panel').replaceChildren ? $('#panel').replaceChildren(box) : ($('#panel').innerHTML = '', $('#panel').append(box));
+    $('#panel').hidden = !!s.bare; dots.forEach((d, j) => { d.classList.toggle('on', j === i); d.classList.toggle('seen', !!seen[j]); d.setAttribute('aria-current', j === i ? 'step' : 'false'); }); prev.disabled = i === 0; next.textContent = i === L.scenes.length - 1 ? 'Start again' : s.next || 'Continue'; if (!s.ui || s.free) done(true);
+    layout(from < 0); tall = $('#panel').offsetHeight; more(); if (watch) { watch.disconnect(); watch.observe(box); } try { history.replaceState(null, '', '#' + (K.noGL ? 'nogl&' : '') + (fromHome ? fromHome[1] + '&' : '') + 'p' + (i + 1)); } catch (e) {  } if (s.enter) s.enter(W, from); note(); if (from >= 0) K.sfx.page();
+  };
+
+  const step = (d) => { const s = L.scenes[cur]; if (s.turn && s.turn(d, W)) return; if (d > 0 && cur === L.scenes.length - 1) go(0); else go(cur + d); };
+  K.nextText = (text, main) => { next.textContent = text; next.classList.toggle('main', !!main); };
+  const note = () => { const s = L.scenes[cur], n = $('#note'), A = (window.LESSON || {}).about || {}, li = (a) => '<ul>' + (a || []).map((x) => `<li>${x}</li>`).join('') + '</ul>', open = n.querySelector('details') && n.querySelector('details').open; n.innerHTML = '';
+    n.append(K.h('h2', null, `Teacher notes ${cur + 1} / ${L.scenes.length}`), K.h('p', { html: s.say || 'No notes for this page.' }), K.h('small', null, `About ${s.min || 1} min. Keys: T hides notes, B blacks out the screen, F goes full screen.`));
+    n.append(K.h('details', open ? { open: true } : null, K.h('summary', null, 'About this lesson'), K.h('div', { html: `<p>${A.fit || ''}</p>${A.simplified ? '<p>What we simplified so that you can see it clearly:</p>' + li(A.simplified) : ''}${A.sources ? '<p>Sources:</p>' + li(A.sources) : ''}<p>Free and open source. Made by people and AI together, and translated from Chinese by AI. Unofficial, and not authorized or endorsed by any publisher. ${A.net || 'It makes no network calls and collects nothing. '}Your guesses stay in this tab and disappear when you close it.</p>` }), K.h('button', { type: 'button', onclick: (e) => { for (const k in store) delete store[k]; try { [localStorage, sessionStorage].forEach((s) => Object.keys(s).filter((k) => k.indexOf('aem:') === 0).forEach((k) => s.removeItem(k))); } catch (_) {  } e.target.textContent = 'Cleared'; } }, 'Clear my answers'))); };
+
+  const icon = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`, I = { on: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500zM15.500 9a4 4 0 010 6M18 6.500a7.500 7.500 0 010 11"/>', off: '<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5"/>', full: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', note: '<path d="M5 4h14v16H5zM8.500 9h7M8.500 12.500h7M8.500 16h4"/>' };
+  const fromHome = /[#&](home|room)\b/.exec(location.hash), home = () => fromHome || /\.github\.io$/.test(location.hostname);
+  const chrome = () => {
+    const snd = K.h('button', { type: 'button', 'aria-label': 'Sound', html: icon(mute ? I.off : I.on), onclick: () => { mute = !mute; try { localStorage.setItem('aem:mute', mute ? '1' : '0'); } catch (e) {  } K.audio(); if (out) out.gain.value = mute ? 0 : 0.5; snd.innerHTML = icon(mute ? I.off : I.on); } });
+    const R = document.documentElement, canFull = R.requestFullscreen || R.webkitRequestFullscreen, full = () => { const on = document.fullscreenElement || document.webkitFullscreenElement; (on ? document.exitFullscreen || document.webkitExitFullscreen : canFull).call(on ? document : R); };
+    $('#bar').append(home() ? K.h('a.name', { href: '../index.html', onclick: (e) => { if (fromHome && fromHome[1] === 'room') { e.preventDefault(); window.parent.postMessage('aem:home', '*'); } }, html: `${icon('<path d="M14.5 5l-7 7 7 7"/>')}<span>All lessons</span>` }) : K.h('span.name', null, L.title), K.h('button', { type: 'button', 'aria-label': 'Teacher notes', html: icon(I.note), onclick: () => ($('#note').hidden = !$('#note').hidden) }), snd); if (canFull) $('#bar').append(K.h('button', { type: 'button', 'aria-label': 'Full screen', html: icon(I.full), onclick: full }));
+    prev = K.h('button.go.prev', { type: 'button', 'aria-label': 'Previous page', html: icon('<path d="M14.500 5.500L8 12l6.500 6.500"/>'), onclick: () => step(-1) }); prev.firstChild.setAttribute('style', 'width:1.4rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round'); next = K.h('button.go.next', { type: 'button', onclick: () => step(1) }); dots = L.scenes.map((s, i) => K.h('button', { type: 'button', 'aria-label': `Page ${i + 1}`, onclick: () => go(i) }, K.h('i'))); const d = K.h('div.dots', null, ...dots); $('#nav').append(prev, d, K.h('span', { style: 'flex:1' }), next);
+
+    window.addEventListener('keydown', (e) => { document.body.classList.add('kb'); const k = e.key, t = document.activeElement, busy = t && t !== document.body && (t.tagName === 'INPUT' || t.tagName === 'BUTTON' || t.tagName === 'SUMMARY'), range = t && t.type === 'range'; if (k === 'F5' && (document.fullscreenElement || document.webkitFullscreenElement)) e.preventDefault(); if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+      if (k === 'PageDown' || (!range && (k === 'ArrowRight' || k === 'ArrowDown')) || (!busy && (k === ' ' || k === 'Enter'))) { step(1); e.preventDefault(); } else if (k === 'PageUp' || (!range && (k === 'ArrowLeft' || k === 'ArrowUp'))) { step(-1); e.preventDefault(); } else if (/^[bB.,]$/.test(k)) $('#black').hidden = !$('#black').hidden; else if (/^[fF]$/.test(k) && canFull) full(); else if (/^[tT]$/.test(k)) $('#note').hidden = !$('#note').hidden; });
+    window.addEventListener('contextmenu', (e) => e.preventDefault());
+    window.addEventListener('pointerdown', () => { document.body.classList.remove('kb'); K.audio(); }, true); $('#black').addEventListener('click', () => ($('#black').hidden = true));
+  };
+
+  const update = (dt) => { clock += dt; runTweens(dt); runWaits(dt); if (L.update) L.update(W, dt, clock); live.forEach((f) => f(dt)); };
+  const paint = () => { if (G) G.begin(); ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0); ctx.clearRect(0, 0, S.w, S.h); L.draw(W, S, G, clock); placeHandles(); sweepTags(); };
+  let last = 0, slow = 0; const frame = (now) => { if (testing) return; requestAnimationFrame(frame); try { if (S.w !== Math.max(1, window.innerWidth) || S.h !== Math.max(1, window.innerHeight)) fit(); tick(now); } catch (e) { if (!K.failed) console.error(e); K.failed = true; } };
+  const tick = (now) => { const raw = (now - last) / 1000; last = now; if (raw > 0 && raw < 0.5) { update(Math.min(raw, 0.05)); paint(); slow = K.lerp(slow, raw, 0.05); if (slow > 0.03 && S.q > 0.5 && clock > 3) { S.q *= 0.8; slow = 0; fit(); } } };
+
+  K.lesson = (def) => {
+    L = def; const meta = window.LESSON || {}; L.id = L.id || meta.id; L.title = L.title || meta.title; $('#stage').append(cv); chrome(); W = L.setup ? L.setup(S) || {} : {}; K.W = W;
+    const start = () => { fit(); startGL(); const at = /[#&]p(\d+)/.exec(location.hash); go(at ? at[1] - 1 : 0); window.addEventListener('resize', fit); requestAnimationFrame((t) => { last = t; requestAnimationFrame(frame); }); const bt = $('#boot'); if (bt) bt.remove(); K.ready = true; };
+    (document.fonts && document.fonts.load ? Promise.race([document.fonts.load('20px KeKai', 'A'), new Promise((r) => setTimeout(r, 1500))]) : Promise.resolve()).then(start, start);
+  };
+
+  K.test = { on() { testing = true; document.body.classList.add('still'); }, go, bare(i) { L.scenes[i].bare = true; go(i); }, get i() { return cur; }, get n() { return L.scenes.length; }, get done() { return finished; }, get W() { return W; }, get gl() { return !!G; }, run(sec) { testing = true; for (let t = 0; t < sec; t += 1 / 60) update(1 / 60); layout(true); paint(); }, handles };
+})();
+
+const Float = (() => {
+  const g = 9.8, RHO = { fresh: 1000, sea: 1026.6, steel: 7900 }, DEEP = 12;
+  const push = (cm3, rho = RHO.fresh) => rho * g * cm3 * 1e-6;
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  const sub = (width, h, d) => { const top = Math.max(0, Math.min(h, d)), n = 240, dy = top / n; let s = 0; for (let i = 0; i < n; i++) s += width((i + 0.5) * dy) * dy; return s; };
+  const volume = (o, d) => sub(o.width, o.h, d) * DEEP;
+
+  const IRON = 20, STEEL = IRON / (RHO.steel * g * 1e-6), LUMP = { a: 7.2, h: STEEL / DEEP / 7.2 };
+
+  const used = (a, b, h, t, open) => { const k = Math.hypot(h, (a - b) / 2) / h, w = (y) => Math.max(0, lerp(b, a, y / h) - 2 * t * k), y1 = h - t * (1 - open); if (y1 <= t) return (a + b) / 2 * h; const m = w((t + y1) / 2); return (a + b) / 2 * h - m * (y1 - t); };
+
+  const hull = (s, open = 0) => { const a = lerp(LUMP.a, 26, s), b = lerp(LUMP.a, 19, s), h = lerp(LUMP.h, 14, s); let lo = 0, hi = Math.min(a, b, h) / 2; for (let i = 0; i < 40; i++) { const t = (lo + hi) / 2; if (used(a, b, h, t, open) < STEEL / DEEP) lo = t; else hi = t; } return { a, b, h, t: hi, open, width: (y) => lerp(b, a, y / h) }; };
+  const box = (w, h) => ({ a: w, b: w, h, t: 0, open: 0, width: () => w });
+  const DRUM = box(16, 11);
+
+  const draught = (o, weight, rho = RHO.fresh) => { if (push(volume(o, o.h), rho) < weight) return null; let lo = 0, hi = o.h; for (let i = 0; i < 44; i++) { const d = (lo + hi) / 2; if (push(volume(o, d), rho) < weight) lo = d; else hi = d; } return (lo + hi) / 2; };
+  const needS = (() => { let lo = 0, hi = 1; for (let i = 0; i < 40; i++) { const s = (lo + hi) / 2, o = hull(s); if (push(volume(o, o.h)) < IRON) lo = s; else hi = s; } return hi; })();
+
+  const force = (o, level, rho) => { const d = level - o.y, all = volume(o.shape, d); return push(lerp(all, Math.min(all, o.solid || 0), o.flood || 0), rho); };
+  const step = (o, dt, level, rho = RHO.fresh) => {
+    const n = Math.max(1, Math.ceil(dt / 0.008)), h = dt / n;
+    for (let i = 0; i < n; i++) {
+      const wet = level > o.y, f = force(o, level, rho), a = (f - o.weight) / Math.max(o.weight, 4) * (wet ? 62 : 420), c = wet ? 3.4 : 0.1;
+      o.v += (a - c * o.v - (wet ? 0.045 * o.v * Math.abs(o.v) : 0)) * h; o.y += o.v * h; if (o.y < 0) { o.y = 0; if (o.v < 0) o.v = 0; }
+      if (o.shape.open > 0.5) { const over = level - (o.y + o.shape.h); if (over > 0) o.flood = Math.min(1, (o.flood || 0) + h * (0.35 + over * 0.5)); }
+    }
+    return o;
+  };
+
+  const SHIP = { ton: 60000, len: 150, beam: 32 }, salty = (S) => RHO.fresh + 0.76 * S;
+  const ship = (S) => { const rho = salty(S), m3 = SHIP.ton * 1000 / rho; return { rho, m3, draught: m3 / (SHIP.len * SHIP.beam), lift: rho * g * m3 }; };
+  const markY = (i, S) => ship(S).draught - i;
+  return { g, RHO, DEEP, IRON, STEEL, LUMP, CRATE: 5, CRATE_V: 4.4 * 4.4 * DEEP, DRUM, push, sub, volume, used, hull, box, draught, needS, force, step, SHIP, salty, ship, markY };
+})();
+
+(() => {
+  const F = Float, C = { ink: '#f6f0e2', dim: '#a9c4c4', water: '#bfe6ea', sun: '#f3b67e', base: '#b7b3a8', red: '#a8442c' };
+  const GUESS = ['There is air inside, and air rises', 'It is too big for the water to pull down', 'Its wide bottom spreads the weight out', 'It pushes aside a huge amount of water'];
+  let P = null, T = {}, W = null;
+
+  const caustic = (n = 512) => {
+    const acc = new Float32Array(n * n), r = K.rng(7), ws = []; for (let i = 0; i < 26; i++) { const a = r() * 6.283, m = 1.5 + 8 * r() * r() + 2 * r(), kx = Math.round(Math.cos(a) * m), ky = Math.round(Math.sin(a) * m); if (kx || ky) ws.push([kx, ky, r() * 6.283, 0.0125 / Math.pow(Math.hypot(kx, ky), 1.35)]); }
+    const m = 1000, q = 6.2831853; for (let j = 0; j < m; j++) for (let i = 0; i < m; i++) { const u = i / m, v = j / m; let gx = 0, gy = 0; for (const w of ws) { const c = Math.cos(q * (w[0] * u + w[1] * v) + w[2]) * w[3] * q; gx += c * w[0]; gy += c * w[1]; } const x = ((u + gx * 0.105) % 1 + 1) % 1 * n, y = ((v + gy * 0.105) % 1 + 1) % 1 * n, x0 = x | 0, y0 = y | 0, fx = x - x0, fy = y - y0, x1 = (x0 + 1) % n, y1 = (y0 + 1) % n; acc[y0 * n + x0] += (1 - fx) * (1 - fy); acc[y0 * n + x1] += fx * (1 - fy); acc[y1 * n + x0] += (1 - fx) * fy; acc[y1 * n + x1] += fx * fy; }
+    const mean = m * m / (n * n), d = new Uint8Array(n * n * 4); for (let i = 0; i < n * n; i++) { const v = Math.min(255, Math.round(Math.pow(acc[i] / mean / 4.2, 0.8) * 255)); d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = v; d[i * 4 + 3] = 255; } return d;
+  };
+  const canvas = (w, h, fn) => { const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d'), w, h); return c; };
+
+  const marks = () => canvas(128, 1024, (c) => { c.fillStyle = '#fff'; c.font = '700 64px "Helvetica Neue", Arial, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; for (let i = 0; i < 10; i++) { const y = 1024 - i * 102.4; c.fillText(String(8 + i), 74, y - 2); c.fillRect(8, y - 6, 112, 6); for (let k = 1; k < 5; k++) c.fillRect(8, y - k * 20.48 - 4, k === 0 ? 40 : 18, 4); } });
+
+  const shore = () => canvas(1024, 128, (c) => { const r = K.rng(12); c.fillStyle = '#fff'; c.beginPath(); c.moveTo(0, 128); for (let x = 0; x <= 1024; x += 8) c.lineTo(x, 128 - 26 - 16 * Math.sin(x * 0.0061 + 1) - 7 * Math.sin(x * 0.019) - 2.5 * Math.sin(x * 0.071)); c.lineTo(1024, 128); c.fill();
+    for (let x = 300; x < 1000; x += 12 + r() * 30) c.fillRect(x, 128 - 12 - r() * 16, 10 + r() * 30, 40); c.strokeStyle = '#fff';
+
+    [[395, 1, 1], [452, -1, 0.8], [640, 1, 0.9], [700, 1, 0.7], [868, -1, 1]].forEach(([x, d, k]) => { c.save(); c.translate(x, 122); c.scale(d * k, k); c.lineWidth = 2.6; c.beginPath(); c.moveTo(-9, 0); c.lineTo(-5, -26); c.moveTo(9, 0); c.lineTo(5, -26); c.stroke(); c.fillRect(-7, -30, 14, 5); c.fillRect(-8, -44, 15, 13); c.lineWidth = 2; c.beginPath(); c.moveTo(-1, -44); c.lineTo(1, -66); c.moveTo(5, -40); c.lineTo(50, -84); c.moveTo(1, -66); c.lineTo(50, -84); c.moveTo(1, -66); c.lineTo(-9, -44); c.stroke(); c.lineWidth = 0.9; c.beginPath(); c.moveTo(50, -84); c.lineTo(50, -46); c.stroke(); c.fillRect(48, -48, 4, 4); c.restore(); }); });
+
+  const wallArt = () => { const big = canvas(320, 180, (c, w, h) => { const g = c.createLinearGradient(0, 0, w, h); g.addColorStop(0, '#22383a'); g.addColorStop(0.5, '#3a4d49'); g.addColorStop(1, '#2a3b3a'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+      c.fillStyle = '#6b5138'; c.fillRect(120, 62, 200, 5); c.fillStyle = '#1d2826'; c.fillRect(120, 67, 200, 5);
+      [[134, 20, 24, '#6f5a45'], [159, 10, 34, '#4d6260'], [170, 9, 31, '#7a5a49'], [181, 8, 36, '#857a5f'], [214, 30, 15, '#8d7756'], [262, 12, 30, '#4f625e'], [276, 18, 20, '#6e5647'], [300, 14, 38, '#5d675a']].forEach(([x, a, b, f]) => { c.fillStyle = f; c.fillRect(x, 62 - b, a, b); }); });
+    return canvas(48, 27, (c, w, h) => { c.imageSmoothingQuality = 'high'; c.drawImage(big, 0, 0, w, h); }); };
+
+  const hullShader = `uniform vec3 uEye,uDir;uniform vec4 uWinR;uniform float uF,uFine;uniform sampler2D uNum;
+const float T=12.5;
+float half_(float x,float y){float a=y/T;float xs=y>T?-(y-T)*.62-(y-T)*(y-T)*.012:2.6*smoothstep(T,0.,y)*smoothstep(-2.,6.,y);float le=mix(72.,46.,clamp(y/22.,0.,1.));float u=clamp((x-xs)/le,0.,1.);float b=16.*pow(1.-(1.-u)*(1.-u),mix(1.28,.70,clamp((y-3.)/20.,0.,1.)));
+float r=8.5;if(y<r){float k=1.-y/r;b*=sqrt(max(0.,1.-k*k*.985));b*=mix(.62,1.,smoothstep(-.1,1.,y/r+u*.6));}return x<xs?(x-xs)*1.2:b;}
+float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
+float map(vec3 p){float y=p.y;float d=(abs(p.z)-half_(p.x,max(y,0.)))*.56;d=max(d,-y*.9);d=max(d,y-(23.+max(0.,(18.-p.x))*.05));vec3 q=(p-vec3(1.5,4.6,0.))/vec3(8.8,3.5,3.1);float e=(length(q)-1.)*2.5;return smin(d,e,2.2);}
+vec3 nor(vec3 p){vec2 e=vec2(.05,0.);return normalize(vec3(map(p+e.xyy)-map(p-e.xyy),map(p+e.yxy)-map(p-e.yxy),map(p+e.yyx)-map(p-e.yyx)));}
+void main(){vec2 s=vec2(mix(uWinR.x,uWinR.z,uv.x),mix(uWinR.y,uWinR.w,uv.y));vec3 f=normalize(vec3(uDir.x,0.,uDir.z)),r=vec3(f.z,0.,-f.x);r=-r*sign(dot(r,vec3(-1.,0.,0.)));vec3 rd=normalize(f*uF+r*s.x+vec3(0.,1.,0.)*s.y),p=uEye;float t=0.,d=1.,best=9.,bt=0.;bool hit=false;for(int i=0;i<150;i++){p=uEye+rd*t;d=map(p);if(d<.004*(1.+t*.012)){hit=true;break;}if(t>8.&&d/t<best){best=d/t;bt=t;}t+=d*.92;if(t>420.)break;}
+float cov=1.;if(!hit){cov=clamp(1.-best/((uWinR.z-uWinR.x)/uRes.x/uF)*.9,0.,1.);if(cov<=0.){gl_FragColor=vec4(.10,.10,.09,0.);return;}t=bt;p=uEye+rd*t;}
+vec3 n=nor(p);float x=p.x,y=p.y;
+vec2 pl=vec2(x/7.5+.5*mod(floor(y/2.35),2.),y/2.35),id=floor(pl),fr=fract(pl);float tone=hash(id+3.);vec2 ed=min(fr,1.-fr)*vec2(7.5,2.35);float seam=1.-smoothstep(.03,.11,min(ed.x,ed.y));float dent=fbm(vec2(x*.32,y*.5)+id*1.7);
+vec3 e=vec3(0.);n=normalize(n+vec3(0.,1.,0.)*(noise(vec2(x*.21,y*.62))-.5)*.10+vec3(1.,0.,0.)*(noise(vec2(x*.4+7.,y*.4))-.5)*.10);
+float gr=fbm(vec2(x*1.9,y*1.9)),streak=fbm(vec2(x*2.6,y*.13+id.y*3.)),fine=noise(vec2(x*9.,y*9.));
+vec3 red=mix(vec3(.43,.120,.072),vec3(.57,.195,.110),tone*.55+gr*.45),top=mix(vec3(.050,.085,.095),vec3(.085,.125,.130),tone*.6+gr*.4),rust=vec3(.40,.17,.065);
+float wl=T+1.1;vec3 c=mix(red,top,smoothstep(wl-.03,wl+.03,y));c=mix(c,vec3(.80,.77,.68),smoothstep(.20,.17,abs(y-wl-.22)));
+c=mix(c,rust*(.7+.6*gr),smoothstep(.56,.80,streak)*mix(.30,.50,smoothstep(wl,wl+4.,y)));c=mix(c,vec3(.13,.15,.075),smoothstep(.42,.72,gr+.35*fine)*smoothstep(2.2,.0,abs(y-T+.8))*.55);c=mix(c,c*1.25+.02,smoothstep(.55,.8,dent)*.4);c*=1.-seam*.32;c*=.9+.2*fine;
+if(n.z<0.||true){float mx=x-(uFine>.5?3.1:4.2);vec2 m=vec2(mx/1.25,(y-8.)/10.);if(m.x>0.&&m.x<1.&&m.y>0.&&m.y<1.){float a=texture2D(uNum,m).a;c=mix(c,vec3(.90,.87,.78)*(.85+.15*gr),a*.93*(1.-.35*smoothstep(.5,.75,gr)));}}
+vec3 L=normalize(vec3(-.62,.30,-.55));float dif=max(dot(n,L),0.),sky=.5+.5*n.y;float under=smoothstep(T+.2,T-.4,y);vec3 above=c*(vec3(1.55,1.16,.80)*dif+vec3(.34,.42,.48)*sky*.9);float ao=mix(.32,1.,smoothstep(-.95,.15,n.y));vec3 below=c*(vec3(1.05,1.10,1.0)*(.30+.95*pow(sky,1.5))*ao+vec3(.9,.8,.6)*dif*.55);vec3 o=mix(above,below,under);vec3 h=normalize(L-rd);o+=vec3(1.,.8,.6)*pow(max(dot(n,h),0.),36.)*.10;
+gl_FragColor=vec4(min(o,1.),cov);}`;
+
+  const seaShader = `uniform vec2 uO;uniform vec4 uHR,uCut;uniform float uRiver,uU,uQ,uBed,uHull,uHy,uWl,uGhost,uCalm,uNear,uSunX,uWide;uniform sampler2D uHt,uCa,uSh;
+float cau(vec2 p){vec2 a=p+vec2(uTime*.021,uTime*.013),b=p*1.17+vec2(.37-uTime*.017,.61+uTime*.019);return min(texture2D(uCa,a).r,texture2D(uCa,b).r);}
+float wave(float x,float t){return .0075*sin(x*5.1+t*.9)+.0042*sin(x*11.7-t*1.35+1.)+.0021*sin(x*27.+t*2.1)+.0011*sin(x*61.-t*2.9);}
+vec4 hull(vec2 q){vec2 k=vec2((q.x-uHR.x)/(uHR.z-uHR.x),(-q.y+uHy-uHR.y)/(uHR.w-uHR.y));vec4 h=texture2D(uHt,clamp(k,.003,.997),-.4);return k.x<.003||k.x>.997||k.y<.003||k.y>.997?vec4(0.):h;}
+float far(float x){return clamp(.05+.10*max(x,0.),0.,.6);}
+vec3 skyc(vec2 p){float h=-p.y;vec2 s=p-vec2(uSunX,-.055);float d=length(s*vec2(.75,1.25));vec3 c=mix(vec3(.80,.60,.42),vec3(.36,.50,.55),smoothstep(-.02,.20,h));c=mix(c,vec3(.115,.225,.275),smoothstep(.10,.62,h));c+=vec3(.95,.56,.24)*exp(-d*4.2)*.60+vec3(1.,.82,.52)*exp(-d*13.)*.55;
+vec2 q=vec2(p.x*1.6+uTime*.004,h*7.5);float cl=smoothstep(.45,.82,fbm(q+vec2(fbm(q*.7+3.)*1.6,0.)));c=mix(c,mix(vec3(.30,.38,.42),vec3(1.05,.72,.48),exp(-d*2.0)),cl*.50*smoothstep(.0,.08,h));return c;}
+void main(){vec2 px=vec2(uv.x,1.-uv.y)*uRes;if(uCut.w!=0.){float l=uCut.x+uCut.y*(sin(px.x*uCut.z+uTime*3.)*.6+sin(px.x*uCut.z*2.7-uTime*4.)*.3);if((px.y-l)*uCut.w<0.)discard;}
+vec2 p=(px-uO)/uU;float t=uTime,wl=.026/uNear+wave(p.x*1.,t)*uCalm;vec3 c;float hw=0.;
+vec3 deep=vec3(.010,.080,.105),mid=vec3(.030,.225,.250),lite=vec3(.200,.520,.480);
+if(p.y<wl){
+ float hz=-.004;vec2 q=p;
+ if(p.y<hz){c=skyc(p);float sh=texture2D(uSh,vec2(clamp((p.x+.95)/2.1,0.,1.),clamp(-p.y/.115,0.,1.))).a*step(-p.y,.115);c=mix(c,mix(vec3(.30,.36,.38),vec3(.78,.55,.38),exp(-abs(p.x-uSunX)*2.4)),sh*.62);c=mix(c,vec3(.86,.64,.46),exp(-max(-p.y,0.)*34.)*.45);
+ }else{float k=(p.y-hz)/(wl-hz),z=1./(k+.06);vec2 w=vec2(p.x*z*3.2,z*2.6+t*.18);float n=noise(w*vec2(3.,2.))*.6+noise(w*vec2(7.,5.)-t*.4)*.4;vec3 r=skyc(vec2(p.x+(n-.5)*.1,-.02-abs(n-.35)*.42));c=mix(r*.86,vec3(.055,.190,.205),smoothstep(.1,1.,k)*.62*(1.-n*.5));float gl=exp(-abs(p.x-uSunX)*(3.4+3.*k))*smoothstep(.56,.80,n);c+=vec3(1.,.74,.42)*gl*.95;}
+ float hy=uWl+.0015*sin(p.x*40.+t*2.);vec4 h=hull(p);if(uHull>0.&&p.y<hy&&h.a>0.){float a=h.a,f=far(p.x);vec3 hc=mix(h.rgb,vec3(.62,.55,.47),f*.62);hc+=vec3(1.,.72,.45)*cau(vec2(p.x*1.4,p.y*2.6))*exp(-abs(p.y-hy)*13.)*.16;c=mix(c,hc,a*uHull);hw=a;}
+ else if(uHull>0.&&p.y>=hy){float k=(p.y-hy);vec4 m=hull(vec2(p.x+(noise(vec2(p.x*40.,p.y*260.+t*2.))-.5)*.05,hy-k*3.2-.004));float a=m.a;c=mix(c,m.rgb*.62+vec3(.02,.06,.07),a*.72*uHull);c+=vec3(.75,.72,.62)*a*smoothstep(.004,.0,abs(k-.0015+.002*noise(vec2(p.x*60.,t))))*.35;}
+}else{
+ float d=p.y-wl,dd=p.y;vec2 q=p;q.x+=(noise(vec2(p.x*9.,p.y*16.-t*.7))-.5)*.0052*exp(-d*1.5);
+ vec2 s=p-vec2(uSunX,-.12);float sd=length(s*vec2(.8,.85));c=mix(lite,mid,smoothstep(0.,.42,d));c=mix(c,deep,smoothstep(.28,1.55,d));c*=.72+.75*exp(-sd*1.55);c+=vec3(.34,.40,.26)*exp(-sd*3.6)*.55;
+ c=mix(c,c*vec3(1.42,1.0,.70)+vec3(.018,.008,0.),uRiver);
+ float an=(p.x-uSunX)/(p.y+.42);float ry=noise(vec2(an*15.+t*.10,t*.06))*.55+noise(vec2(an*34.-t*.13,t*.09+4.))*.45;ry=smoothstep(.42,.86,ry);float rays=ry*exp(-d*1.25)*smoothstep(0.,.10,d)*exp(-abs(an+.12)*1.3);
+ float un=exp(-d*20.);float rip=noise(vec2(p.x*13.+t*.3,d*150.-t*.9))*.6+noise(vec2(p.x*37.-t*.5,d*260.+t))*.4;c+=mix(vec3(.30,.46,.40),vec3(.95,.76,.50),exp(-abs(p.x-uSunX)*2.1))*un*(.12+.75*smoothstep(.46,.80,rip));
+ float by=.86;if(uBed>0.&&dd>by){float z=.30/(dd-by+.035),fo=exp(-z*.42);vec2 g=vec2((p.x-.35)*z*2.2,z*1.55);float r1=noise(g*vec2(1.1,2.2)+3.),rp=sin((g.y*3.2+r1*2.6+noise(g*3.)*.7)*5.5);vec3 sand=mix(vec3(.54,.55,.42),vec3(.74,.71,.52),r1*.55+.45*noise(g*60.));sand*=.84+.15*rp*fo;float sh=smoothstep(-.12,.45,p.x+.10*sin(z*2.))*uHull*.74;float ca=cau(g*.34);sand*=.30+(1.-sh)*(.42+4.6*ca*ca);sand*=vec3(.60,.92,.84);float at=smoothstep(by,by+.06,dd)*fo*uBed;c=mix(c,sand*.88+c*.2,at);}
+ vec4 h=hull(q);if(uHull>0.&&h.a>0.){float a=h.a,f=far(q.x);vec3 hc=h.rgb*exp(-dd/uNear*vec3(1.75,.62,.72))*1.16;float ca=cau(vec2(q.x*(1.1+f*2.4),q.y*1.45+q.x*.35));hc*=.66+2.6*ca*ca*exp(-dd*3.1)+.42*exp(-dd*2.);vec3 fog=c*.85+vec3(.01,.03,.03);hc=mix(hc,fog,clamp(f*1.12+.07+dd*.10,0.,.94));hc=mix(hc,mix(vec3(.56,.86,.90),vec3(.34,.68,.76),smoothstep(0.,.55,dd))*(.86+.9*ca*ca+.10*ry),uGhost*.90);rays*=1.-.6*uGhost*a;c=mix(c,hc,a*uHull);rays*=1.-.72*a*uHull;hw=a;}
+ c+=vec3(.62,.80,.58)*rays*.36;
+ for(int i=0;i<2;i++){float k=i==0?22.:46.;vec2 u=p*k+vec2(t*.10+float(i)*9.,sin(t*.2+p.x*3.)*.25-t*.05),g=floor(u),fr=fract(u)-.5;float hs=hash(g+float(i)*17.);if(hs>.80){vec2 o=(vec2(hash(g+3.),hash(g+8.))-.5)*.7;float r=length(fr-o)*uU/k,R=(i==0?1.9:1.1)*uU/1000.*mix(.6,1.3,hash(g+1.));c+=vec3(.55,.72,.60)*(1.-smoothstep(R*.2,R*1.5,r))*(.10+.5*ry*exp(-d*1.2))*exp(-sd*.8);}}
+ float m=d*uU/uRes.y*1080.;c=mix(c,vec3(.015,.075,.085),smoothstep(11.,2.,m)*.72);c+=mix(vec3(.55,.68,.60),vec3(1.,.82,.58),exp(-abs(p.x-uSunX)*1.6))*smoothstep(3.6,1.,abs(m-3.2))*.62;
+}
+vec2 v=(px/uRes-.5);c*=1.-.34*dot(v,v)*1.5;if(uQ>0.){float k=1.-smoothstep(uQ*.72,uQ*1.18,px.x);c=mix(c,c*vec3(.50,.56,.58),k*.78);}
+if(uCut.w>0.){float l=uCut.x+uCut.y*(sin(px.x*uCut.z+uTime*3.)*.6+sin(px.x*uCut.z*2.7-uTime*4.)*.3);c+=vec3(.7,.8,.72)*exp(-(px.y-l)*.10)*.8;}
+c+=(hash(px+fract(t)*61.)-.5)*.016;gl_FragColor=vec4(c,1.);}`;
+
+  const TW = 40, TB = 8, WH = 28, BR = TB + WH, BACK = 0.84;
+  const tankShader = `uniform vec2 uO,uVP;uniform vec4 uCut;uniform float uU,uQ,uRip,uGlow,uClear;uniform vec3 uShade;uniform sampler2D uWall,uCa;
+const float TW=40.,TB=8.,BR=36.,S=.84;
+float cau(vec2 p){vec2 a=p+vec2(uTime*.019,uTime*.012),b=p*1.15+vec2(.37-uTime*.015,.61+uTime*.017);return min(texture2D(uCa,a).r,texture2D(uCa,b).r);}
+float box(float a,float b,float x,float s){return smoothstep(a-s,a+s,x)*(1.-smoothstep(b-s,b+s,x));}
+vec3 wall(vec2 w){vec3 c=texture2D(uWall,clamp(vec2((w.x+62.)/140.,(w.y+6.)/78.),.004,.996)).rgb;c=c*.62+vec3(.012,.020,.020);
+vec2 s=w-vec2(27.,47.);s.x-=s.y*.55;float p=box(-25.,13.,s.x,2.6)*box(-15.,19.,s.y,2.2);p*=1.-.72*box(-7.4,-5.4,s.x,1.1);p*=1.-.72*box(3.4,5.0,s.y,1.0);float lf=smoothstep(.36,.66,noise(w*.16+vec2(sin(uTime*.3)*.3,uTime*.05)))*.55+.45;c+=(c*1.15+vec3(.13,.085,.045))*vec3(1.30,.98,.64)*p*lf*.80;return c;}
+vec3 wood(vec2 p){float g=noise(vec2(p.x*.09,p.y*2.2)),f=noise(vec2(p.x*.7,p.y*15.)),k=noise(vec2(p.x*.035+3.,p.y*.5));vec3 c=mix(vec3(.23,.125,.062),vec3(.44,.265,.145),g*.55+k*.35+f*.18);return c*(.86+.24*f);}
+vec3 scene(vec2 w){if(w.y>5.2)return wall(w)*(.86+.14*smoothstep(5.2,12.,w.y));
+ float k=(5.2-w.y)/9.2;vec3 c;if(k<1.){float per=mix(1.35,1.,k);vec2 q=vec2((w.x-uVP.x)*per+uVP.x,k*9.);c=wood(q);float pl=abs(fract(k*2.35+.1)-.5);c*=1.-.45*smoothstep(.485,.5,pl);float sun=.62+.75*box(-60.,-8.,w.x+k*6.,9.)+.55*box(58.,120.,w.x,8.);c*=sun*vec3(1.22,1.02,.80);
+ c*=1.-.62*box(-2.6,TW+9.,w.x-k*3.,2.6)*smoothstep(1.05,.45,k);c*=1.-.55*box(42.,62.,w.x-k*2.,1.6)*smoothstep(1.05,.5,k);
+ float ca=cau(vec2(w.x*.030,k*.34));c+=vec3(1.0,.92,.70)*ca*ca*.9*box(TW+4.,TW+44.,w.x,9.)*box(.05,1.,k,.2)*.55;}
+ else{c=wood(vec2(w.x,40.+w.y*.8))*mix(.46,.16,clamp((k-1.)*1.2,0.,1.));c+=vec3(.42,.27,.15)*smoothstep(.035,.0,abs(k-1.));}return c;}
+void main(){vec2 px=vec2(uv.x,1.-uv.y)*uRes;if(uCut.w!=0.){float l=uCut.x+uCut.y*(sin(px.x*uCut.z+uTime*3.)*.6+sin(px.x*uCut.z*2.7-uTime*4.)*.3);if((px.y-l)*uCut.w<0.)discard;}
+vec2 w=vec2(px.x-uO.x,uO.y-px.y)/uU;float aa=1./uU,t=uTime;vec3 c=scene(w);
+float pw=box(-1.6,TW+1.6,w.x,aa)*box(0.4,TB-.6,w.y,aa);if(pw>0.){vec3 b=wood(vec2(w.x*1.4+30.,w.y*.62+70.))*vec3(.66,.60,.56)*(1.05-.55*smoothstep(-4.,TW,w.x));b*=.62+.38*smoothstep(.4,3.,w.y);b+=vec3(.42,.29,.17)*smoothstep(.5,.0,abs(w.y-(TB-.95)))*.55;c=mix(c,b,pw);}
+float yb=uVP.y+(BR-uVP.y)*S;
+float top=BR+(yb-BR);
+if(w.x>-.9&&w.x<TW+.9&&w.y>TB-.6&&w.y<top+3.){
+ vec2 v=uVP;float ff=(v.y-w.y)/(v.y-TB),fl=(v.x-w.x)/v.x,fr=(w.x-v.x)/(TW-v.x),f=max(max(ff,S),max(fl,fr));float inx=step(0.,w.x)*step(w.x,TW);
+ if(w.y<BR&&inx>0.&&w.y>TB){
+  float d=(BR-w.y)/28.;vec2 sun=vec2(-14.,BR+24.);vec2 r=w-sun;float an=r.x/-r.y;float ry=noise(vec2(an*8.+t*.07,t*.05))*.6+noise(vec2(an*21.-t*.09,t*.07+4.))*.4;ry=smoothstep(.40,.84,ry)*exp(-d*.9);float sd=length((w-vec2(4.,BR))/vec2(44.,34.));
+  vec3 tint=mix(vec3(.50,.84,.78),vec3(.16,.48,.52),smoothstep(0.,1.05,d));vec3 bg=scene(vec2(v.x+(w.x-v.x)*.72+(noise(vec2(w.x*.5,w.y*.7-t*.4))-.5)*1.4,w.y*.62+12.));
+  vec3 q=bg*tint*.85+mix(vec3(.165,.455,.430),vec3(.022,.150,.185),smoothstep(-.05,1.1,d*.75+sd*.42));q+=vec3(.30,.36,.22)*exp(-sd*2.3)*.55;
+  if(f>S+.0005){bool fl_=ff>=max(fl,fr);if(fl_){float x=v.x+(w.x-v.x)/f,z=(1.-f)/(1.-S);vec2 g=vec2(x*.052,z*.42);float n=noise(vec2(x*7.,z*50.)),m=noise(vec2(x*.32,z*3.));float ca=cau(g*.62);vec3 sand=mix(vec3(.60,.52,.36),vec3(.80,.70,.49),n*.55+m*.45)*(.46+2.0*ca*ca+.36*exp(-sd*1.2));float sx=(x-uShade.x)/uShade.y,sz=(z-.46)/.62;sand*=1.-uShade.z*exp(-pow(abs(sx),3.)*1.1-sz*sz*1.6);q=mix(sand*vec3(.88,.97,.84),q,.16+.16*z);}
+   else{float ca=cau(vec2((1.-f)*2.4,w.y*.028));q=q*.80+vec3(.30,.42,.32)*ca*ca*.6;}}
+  else{float ca=cau(vec2(w.x*.022,w.y*.026+.3));q+=vec3(.30,.40,.30)*ca*ca*.42*exp(-d*1.4);}
+  q+=vec3(.62,.72,.46)*ry*.27*uGlow;
+  float un=(BR-w.y);float rip=noise(vec2(w.x*.55+t*.4,un*5.-t*.7))*.6+noise(vec2(w.x*1.5-t*.5,un*9.+t))*.4;q+=vec3(.75,.86,.68)*exp(-un*1.15)*(.10+.62*smoothstep(.45,.8,rip));
+  for(int i=0;i<2;i++){float k=i==0?.42:.85;vec2 u=w*k+vec2(t*.05+float(i)*9.,sin(t*.17+w.x*.1)*.3+t*.02),g=floor(u),fr_=fract(u)-.5;float hs=hash(g+float(i)*17.);if(hs>.78){vec2 o=(vec2(hash(g+3.),hash(g+8.))-.5)*.7;float l=length(fr_-o)/k*uU,R=(i==0?1.7:1.)*uU/15.;q+=vec3(.62,.74,.52)*(1.-smoothstep(R*.2,R*1.4,l))*(.10+.45*ry);}}
+  c=mix(q,c,uClear);
+ }else if(w.y>=BR&&w.y<yb){float k=(w.y-BR)/(yb-BR),f2=mix(1.,S,k),x=v.x+(w.x-v.x)/f2;if(x>0.&&x<TW){float z=1.+k*3.;float n=noise(vec2(x*.34*z-t*.25*(1.+uRip),k*5.+t*(.5+uRip)))*.6+noise(vec2(x*1.1+t*.6*(1.+uRip),k*13.-t))*.4;vec3 r=mix(vec3(.15,.36,.36),vec3(.92,.80,.60),smoothstep(.42,.78,n)*(.45+.55*exp(-abs(x-15.)*.06)));c=mix(c,r,.93);}}
+ float e1=min(abs(w.x+.30),abs(w.x-TW-.30));float gy=box(TB-.6,BR+.9,w.y,aa);c=mix(c,vec3(.32,.55,.50),smoothstep(.34,.34-aa*1.5,e1)*gy*.62);c+=vec3(.85,.95,.82)*smoothstep(aa*1.6,0.,abs(e1-.12))*gy*(w.x<TW*.5?.55:.28);
+ float bx=min(abs(w.x-v.x*(1.-S)),abs(w.x-(TW-(TW-v.x)*(1.-S))));c+=vec3(.5,.7,.62)*smoothstep(aa*1.4,0.,bx)*box(v.y-(v.y-TB)*S,yb+.8,w.y,aa)*.16;
+ c+=vec3(.80,.90,.78)*smoothstep(aa*1.5,0.,abs(w.y-BR-.9))*box(-.6,TW+.6,w.x,aa)*.50;c+=vec3(.6,.72,.64)*smoothstep(aa*1.4,0.,abs(w.y-yb-.75))*box(v.x*(1.-S),TW-(TW-v.x)*(1.-S),w.x,aa)*.26;
+ c+=vec3(.6,.8,.7)*smoothstep(.45,.0,abs(w.y-TB+.25))*box(-.6,TW+.6,w.x,aa)*.35;
+ float gl=w.x+w.y*.42;c+=vec3(.75,.88,.80)*(box(30.,33.,gl,.5)+.6*box(34.2,35.,gl,.3))*box(TB,BR,w.y,aa)*inx*.045;
+}
+vec2 vg=(px/uRes-.5);c*=1.-.42*dot(vg,vg)*1.5;if(uQ>0.){float k=1.-smoothstep(uQ*.70,uQ*1.14,px.x);c=mix(c,c*vec3(.42,.47,.48),k*.80);}
+if(uCut.w>0.){float l=uCut.x+uCut.y*(sin(px.x*uCut.z+uTime*3.)*.6+sin(px.x*uCut.z*2.7-uTime*4.)*.3);c+=vec3(.7,.8,.72)*exp(-(px.y-l)*.10)*.8;}
+c+=(hash(px+fract(t)*61.)-.5)*.014;gl_FragColor=vec4(c,1.);}`;
+
+  const steelShader = `uniform vec2 uP,uV;uniform vec4 uS;uniform vec3 uTone;uniform float uU,uTilt,uOpen,uLevel,uA,uFlood,uPaint,uFoil,uHole;uniform sampler2D uCa;uniform vec4 uCut;
+float cau(vec2 p){vec2 a=p+vec2(uTime*.019,uTime*.012),b=p*1.15+vec2(.37-uTime*.015,.61+uTime*.017);return min(texture2D(uCa,a).r,texture2D(uCa,b).r);}
+vec2 ring(vec2 p){float a=uS.x,b=uS.y,h=uS.z,t=uS.w,cs=h/length(vec2(h,(a-b)*.5)),hw=mix(b,a,p.y/h)*.5;float rr=p.y<h*.5?min(1.5,h*.12):.12;vec2 q=vec2((abs(p.x)-hw)*cs,abs(p.y-h*.5)-h*.5)+rr;float o=length(max(q,0.))+min(max(q.x,q.y),0.)-rr;float top=h-t*(1.-uOpen)+(uOpen>.98?9.:0.);float ri=max(rr-t,.02);vec2 m=vec2((abs(p.x)-hw)*cs+t,t-p.y)+ri;float i=length(max(m,0.))+min(max(m.x,m.y),0.)-ri;i=max(i,p.y-top);if(uHole>.01)i=min(i,max(abs(p.x-3.4)-uHole*(.6+.07*sin(p.y*17.)),p.y-t*1.7));return vec2(o,i);}
+void clip(vec2 n,float k,vec2 o,vec2 d,inout float s0,inout float s1){float a=dot(n,d),b=k-dot(n,o);if(a<-1e-6)s0=max(s0,b/a);else if(a>1e-6)s1=min(s1,b/a);else if(b<0.)s1=-1.;}
+float f_(vec2 q){return noise(q*3.7)*2.4;}
+vec4 one(vec2 px){float ct=cos(uTilt),st=sin(uTilt);mat2 R=mat2(ct,-st,st,ct);vec2 q=R*(vec2(px.x-uP.x,uP.y-px.y)/uU),v=R*(vec2(uV.x-uP.x,uP.y-uV.y)/uU);float wy=(uP.y-px.y)/uU;
+vec3 raw=uTone,rust=mix(vec3(.42,.185,.090),uTone*.8,uFoil),paint=mix(vec3(.56,.165,.095),uTone,uFoil);vec2 r=ring(q);vec3 c;float a=1.;float in0=step(r.x,0.)*step(r.y,0.);
+if(r.x<0.&&r.y>0.){float br=noise(vec2(q.x*1.2,q.y*26.))*.5+noise(vec2(q.x*4.,q.y*60.))*.5;float e=min(-r.x,r.y);c=raw*(.70+.42*br)*(1.02+.018*(q.y-uS.z*.5)-.012*q.x);c*=mix(.72,1.,smoothstep(0.,.14,e));c+=vec3(.55,.50,.42)*smoothstep(.10,.02,-r.x)*step(-q.x*.6+q.y-uS.z*.3,99.)*.34*step(q.x,0.);c=mix(c,rust*(.75+.5*br),smoothstep(.22,.06,-r.x+.10*(noise(q*3.)-.5))*.85*(1.-uFoil));}
+else{bool hit=false;float f=1.;vec2 m=q;bool inner=r.y<0.&&r.x<0.;if(!inner&&uOpen<.98){vec2 d=q-v;float s0=1.,s1=1./.865,g_=(uS.x-uS.y)*.5/uS.z;clip(vec2(0.,1.),uS.z,v,d,s0,s1);clip(vec2(0.,-1.),0.,v,d,s0,s1);clip(vec2(1.,-g_),uS.y*.5,v,d,s0,s1);clip(vec2(-1.,-g_),uS.y*.5,v,d,s0,s1);if(s0<=s1){m=v+d*s0;if(ring(m).x<.03){hit=true;f=1./s0;}}}
+if(!hit){float pf=1.;for(int i=1;i<=26;i++){f=mix(1.,.865,float(i)/26.);m=v+(q-v)/f;vec2 k=ring(m);if(k.x<0.&&k.y>0.){hit=true;float lo=pf,hi=f;for(int j=0;j<4;j++){float h_=(lo+hi)*.5;vec2 e=ring(v+(q-v)/h_);if(e.x<0.&&e.y>0.)hi=h_;else lo=h_;}f=hi;m=v+(q-v)/f;break;}pf=f;}}
+ float z=(1.-f)/.135;if(hit){vec2 e=vec2(.05,0.);vec2 g=inner?-vec2(ring(m+e).y-ring(m-e).y,ring(m+e.yx).y-ring(m-e.yx).y):vec2(ring(m+e).x-ring(m-e).x,ring(m+e.yx).x-ring(m-e.yx).x);g=normalize(g+1e-5);float br=noise(vec2(m.x*1.4+z*9.,m.y*1.4+z*30.));if(inner){float li=.26+.55*max(dot(g,normalize(vec2(-.35,.9))),0.)*(.35+.65*uOpen);c=mix(raw*.72,rust,.22+.3*br)*li*(1.-.35*z);}else{float li=.42+.80*max(dot(g,normalize(vec2(-.45,.9))),0.);c=mix(mix(raw*.75,rust*1.25,.55+.4*br),paint*(.8+.4*br),uPaint)*li*(1.-.18*z);}}
+ else{m=v+(q-v)/.865;vec2 k=ring(m);if(k.x<0.){float br=noise(vec2(m.x*.8,m.y*18.));c=mix(raw*.55,rust*.75,.25+.35*noise(m*.7+9.))*(.30+.10*br+.34*uOpen*smoothstep(0.,uS.z,m.y)*smoothstep(uS.x*.6,-uS.x*.4,m.x)+.05);c*=.62+.38*smoothstep(0.,1.6,-k.y);if(uFlood>0.)c=mix(c,vec3(.12,.36,.38),.62*step(m.y,uFlood*uS.z*1.05));}else return vec4(0.);}}
+if(uFoil>.5&&!(r.x<0.&&r.y>0.))c*=1.75+.55*noise(q*vec2(1.3,2.1)+f_(q));
+if(wy<uLevel){float d=uLevel-wy;float dry=(r.x<0.&&r.y<0.&&q.y>uFlood*uS.z)?.35:1.;float ca=cau(vec2(px.x/uU*.030,wy*.030));c=mix(c,c*vec3(.80,.94,.88)*(.88+1.9*ca*ca*dry)+vec3(.0,.038,.042)*(1.+d*.04),dry);c*=1.-.006*d;}
+return vec4(c,a);}
+void main(){vec2 px=vec2(uv.x,1.-uv.y)*uRes+uRO;if(uCut.w!=0.&&(px.y-uCut.x)*uCut.w<0.)discard;vec4 s=vec4(0.);for(int i=0;i<4;i++){vec2 o=vec2(mod(float(i),2.)-.5,floor(float(i)*.5)-.5)*.5;vec4 k=one(px+o);s+=vec4(k.rgb*k.a,k.a);}gl_FragColor=s*.25*uA;}`.replace('uniform vec2 uP', 'uniform vec2 uRO,uP');
+
+  const subShader = `uniform vec2 uRO,uP,uO;uniform vec4 uCut;uniform float uU,uL,uTilt,uA,uH;uniform sampler2D uCa;
+float cau(vec2 p){vec2 a=p+vec2(uTime*.021,uTime*.013),b=p*1.17+vec2(.37-uTime*.017,.61+uTime*.019);return min(texture2D(uCa,a).r,texture2D(uCa,b).r);}
+float wave(float x,float t){return .0075*sin(x*5.1+t*.9)+.0042*sin(x*11.7-t*1.35+1.)+.0021*sin(x*27.+t*2.1)+.0011*sin(x*61.-t*2.9);}
+float prof(float x){float b=x<-.33?sqrt(max(0.,1.-pow((-.33-x)/.17,2.))):x>.18?pow(max(0.,1.-pow((x-.18)/.312,1.8)),.85):1.;return .090*b;}
+vec4 one(vec2 px){vec2 s=(px-uP)/uL;float ct=cos(uTilt),st=sin(uTilt);vec2 p=vec2(s.x*ct+s.y*st,s.x*st-s.y*ct);vec3 n,c;float R=prof(p.x),lo=0.;bool body=abs(p.y)<R&&abs(p.x)<.5;
+vec2 sp;if(body){float ny=p.y/R;n=normalize(vec3(-(prof(p.x+.004)-prof(p.x-.004))/.008,ny,sqrt(max(.0,1.-ny*ny))));sp=vec2(p.x,asin(clamp(ny,-1.,1.))*.09);lo=ny;}
+else{float k=(p.y-.055)/.128,xl=mix(-.070,-.038,k)+.012*pow(max(k,0.),9.),xr=mix(.100,.050,k)-.020*pow(max(k,0.),9.),u=(p.x-(xl+xr)*.5)/max((xr-xl)*.5,.001);sp=p;lo=1.;
+ if(k>0.&&k<1.&&abs(u)<1.)n=normalize(vec3(u*u*u*1.3,.18+.9*smoothstep(.94,1.,k),1.));
+ else if((abs(p.x-.004)<.0042&&p.y>.18&&p.y<.262)||(abs(p.x-.022)<.0030&&p.y>.18&&p.y<.232))n=vec3((p.x-.012)*20.,.1,1.);
+ else if(p.x>.33&&p.x<.447&&abs(p.y)<.130&&p.x>mix(.335,.402,clamp((abs(p.y)-.045)/.085,0.,1.))){n=normalize(vec3(-.35*smoothstep(.41,.35,p.x),.12,1.));lo=sign(p.y);}
+ else if(abs(p.y)<.012&&p.x>.40&&p.x<.512)n=normalize(vec3(0.,p.y/.012,.5));
+ else if(abs(p.x-.508-.004*sign(p.y))<.0075*sqrt(max(0.,1.-pow((abs(p.y)-.037)/.036,2.)))){n=normalize(vec3(.5*sign(p.y),.3,.8));sp=p*3.;}
+ else return vec4(0.);n=normalize(n);}
+vec2 pl=vec2(sp.x*10.+.5*mod(floor(sp.y*30.),2.),sp.y*30.),id=floor(pl),fr=fract(pl);float tone=hash(id+3.);vec2 ed=min(fr,1.-fr)*vec2(.1,.0333);float seam=1.-smoothstep(.0006,.0020,min(ed.x,ed.y));float gr=fbm(sp*46.),streak=fbm(vec2(sp.x*70.,sp.y*5.+id.y*3.)),fine=noise(sp*260.);
+vec3 red=mix(vec3(.43,.120,.072),vec3(.57,.195,.110),tone*.55+gr*.45),top=mix(vec3(.075,.112,.122),vec3(.125,.172,.174),tone*.6+gr*.4),rust=vec3(.40,.17,.065);
+c=mix(red,top,smoothstep(-.30,-.28,lo));if(body)c=mix(c,vec3(.72,.70,.62),smoothstep(.030,.018,abs(lo+.27)));c=mix(c,rust*(.7+.6*gr),smoothstep(.54,.80,streak)*.48);c*=1.-seam*.42;c*=.88+.24*fine;
+if(body){float a=p.x*32.,m=fract(a)-.5;vec2 q=abs(vec2(m/32.,p.y-.030))-vec2(.0088,.0034);float d=length(max(q,0.))+min(max(q.x,q.y),0.)-.0014,in_=step(-.31,p.x)*step(p.x,.21);c*=1.-.86*smoothstep(.0012,-.0004,d)*in_;c+=vec3(.16,.17,.15)*smoothstep(.0012,0.,abs(d-.0012))*in_*step(p.y,.029);c=mix(c,rust*.8,in_*smoothstep(.026,.016,p.y)*step(-.012,p.y)*smoothstep(.30,.0,abs(m))*smoothstep(.4,.7,streak+.2*tone)*.6);}
+else if(p.y>.150&&p.y<.162&&p.x>-.040&&p.x<.02)c*=1.-.75*step(.35,fract(p.x*70.));
+float wx=(px.x-uO.x)/uU,dd=(px.y-uO.y)/uU,wl=.026+wave(wx,uTime),un=smoothstep(wl-.0012,wl+.0012,dd);vec3 L=normalize(vec3(-.62,.42,.55));float dif=max(dot(n,L),0.),sky=.5+.5*n.y;
+vec3 ab=c*(vec3(1.55,1.16,.80)*dif*1.25+vec3(.34,.42,.48)*sky)+vec3(1.,.66,.36)*pow(max(n.y,0.),5.)*.42*(body?1.:.5);
+float ca=cau(vec2(wx*1.5,sp.y*7.+.3));vec3 be=c*(vec3(1.0,1.10,1.0)*(.10+1.55*pow(sky,2.4))+vec3(.9,.8,.6)*dif*.45);be+=(c*2.4+vec3(.10,.15,.12))*ca*ca*2.3*smoothstep(.05,.85,n.y)*exp(-dd*1.1);be+=vec3(.42,.62,.52)*pow(1.-clamp(n.z,0.,1.),3.)*step(0.,n.y)*.34;be*=exp(-dd*vec3(1.35,.42,.50))*1.28;be=mix(be,vec3(.020,.185,.200),.10+.34*clamp(dd,0.,1.));
+vec3 o=mix(ab,be,un);float m=abs(dd-wl)*uU/uH*1080.;o+=vec3(.95,.86,.68)*smoothstep(3.2,.8,m)*.55;return vec4(min(o,1.),1.);}
+void main(){vec2 px=vec2(uv.x,1.-uv.y)*uRes+uRO;if(uCut.w!=0.&&(px.y-uCut.x)*uCut.w<0.)discard;vec4 s=vec4(0.);for(int i=0;i<4;i++){vec2 o=vec2(mod(float(i),2.)-.5,floor(float(i)*.5)-.5)*.5;vec4 k=one(px+o);s+=vec4(k.rgb*k.a,k.a);}gl_FragColor=s*.25*uA;}`;
+
+  const TAU = Math.PI * 2, PXN = 0.32, NEAR = 0.1365, HULL = 0.017;
+  const visH = (S) => (S.portrait ? S.safe.y + S.safe.h + S.rem * 0.9 : S.h);
+  const seaGeo = (S, c) => { const H = visH(S), p = S.portrait, U = Math.max(H * (p ? c.pz : c.z), c.near && p ? S.w * 0.78 : 0), fx = p ? c.px : S.w < S.h * 1.5 ? c.qx : c.fx; return { U, ox: S.w * fx - c.x * U, oy: H * (p ? 0.33 : 0.27) - (c.y + (p ? c.pd : 0)) * U }; };
+  const tankGeo = (S, c) => { const s = S.safe, h = s.h - (S.portrait ? S.rem * 1.3 : 0), u = Math.min(s.w / c.w, h / c.h); return { u, ox: s.x + s.w / 2 - c.x * u, oy: s.y + h / 2 + c.y * u }; };
+  const VP = [20, 45], G3 = { x: 29.6, y: 24.5, w: 61, h: 57 }, G4 = { x: 30, y: 21, w: 58, h: 43 }, G5 = { x: 29.6, y: 27, w: 61, h: 60 }, G7 = { x: 29.6, y: 31, w: 61, h: 67.5 }, G8 = { x: 20, y: 24, w: 46, h: 44 };
+
+  const lg = (c, x0, y0, x1, y1, ...st) => { const g = c.createLinearGradient(x0, y0, x1, y1); st.forEach(([p, k]) => g.addColorStop(p, k)); return g; };
+  const rr = (c, x, y, w, h, r) => { r = Math.max(0, Math.min(r, w / 2, h / 2)); c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); };
+
+  const dial = (c, x, y, r, n) => { c.save(); c.translate(x, y); c.fillStyle = lg(c, -r, -r, r, r, [0, '#e2c58e'], [0.5, '#8d6a38'], [1, '#4e3819']); c.beginPath(); c.arc(0, 0, r, 0, TAU); c.fill(); c.fillStyle = lg(c, -r, -r, r, r, [0, '#fffaf0'], [1, '#d9cfb8']); c.beginPath(); c.arc(0, 0, r * 0.86, 0, TAU); c.fill();
+    c.strokeStyle = 'rgba(60,40,20,.20)'; c.lineWidth = r * 0.07; c.beginPath(); c.arc(0, r * 0.03, r * 0.83, Math.PI * 1.05, Math.PI * 1.75); c.stroke(); c.strokeStyle = '#3a3128'; for (let i = 0; i <= 8; i++) { const a = -Math.PI * 1.25 + i / 8 * Math.PI * 1.5, q = i % 2 ? 0.68 : 0.6; c.lineWidth = r * (i % 2 ? 0.035 : 0.06); c.beginPath(); c.moveTo(Math.cos(a) * r * q, Math.sin(a) * r * q); c.lineTo(Math.cos(a) * r * 0.77, Math.sin(a) * r * 0.77); c.stroke(); }
+    c.rotate(-Math.PI * 1.25 + K.clamp(n / 40, 0, 1.03) * Math.PI * 1.5); c.fillStyle = C.red; c.beginPath(); c.moveTo(-r * 0.18, -r * 0.055); c.lineTo(r * 0.68, -r * 0.014); c.lineTo(r * 0.68, r * 0.014); c.lineTo(-r * 0.18, r * 0.055); c.fill(); c.fillStyle = '#3a2c1c'; c.beginPath(); c.arc(0, 0, r * 0.09, 0, TAU); c.fill(); c.restore(); };
+
+  const arrow = (c, x, y, len, up, col, u, a) => { if (len < 0.12 * u || a < 0.01) return; const d = up ? -1 : 1, w = Math.max(u * 0.36, 2.2), hd = Math.min(w * 4.4, len * 0.72), e = y + d * len; c.save(); c.globalAlpha *= a; c.fillStyle = col; c.strokeStyle = 'rgba(5,26,30,.78)'; c.lineWidth = Math.max(2, w * 0.7); c.lineJoin = 'round'; c.beginPath(); c.moveTo(x - w, y); c.lineTo(x - w, e - d * hd); c.lineTo(x - w * 2.7, e - d * hd); c.lineTo(x, e); c.lineTo(x + w * 2.7, e - d * hd); c.lineTo(x + w, e - d * hd); c.lineTo(x + w, y); c.closePath(); c.stroke(); c.fill(); c.restore(); };
+  const dotAt = (c, x, y, r, a) => { c.save(); c.globalAlpha *= a; c.fillStyle = '#fbf6e8'; c.strokeStyle = 'rgba(5,26,30,.78)'; c.lineWidth = Math.max(2, r * 0.5); c.beginPath(); c.arc(x, y, r, 0, TAU); c.stroke(); c.fill(); c.restore(); };
+  const nailArt = (c, x, y, L, rot, wet) => { const w = L * 0.052; c.save(); c.translate(x, y); c.rotate(rot); c.shadowColor = 'rgba(0,10,14,.55)'; c.shadowBlur = L * 0.06 * K.S.dpr; c.shadowOffsetY = L * 0.02; c.fillStyle = lg(c, -w, 0, w, 0, [0, K.mix('#dfe3e0', '#a5cfc8', wet)], [0.35, K.mix('#8b8f8e', '#5e8a87', wet)], [1, K.mix('#33302d', '#173c40', wet)]); c.beginPath(); c.moveTo(-w, -L * 0.44); c.lineTo(w, -L * 0.44); c.lineTo(w, L * 0.36); c.lineTo(0, L * 0.5); c.lineTo(-w, L * 0.36); c.closePath(); c.fill(); rr(c, -w * 2.6, -L * 0.5, w * 5.2, L * 0.062, L * 0.02); c.fillStyle = lg(c, -w * 2.6, 0, w * 2.6, 0, [0, K.mix('#f1f2ec', '#b5dbd2', wet)], [0.5, K.mix('#8d908e', '#5c8a86', wet)], [1, K.mix('#2e2b29', '#15383c', wet)]); c.fill(); c.shadowColor = 'transparent'; c.strokeStyle = 'rgba(20,24,24,.35)'; c.lineWidth = w * 0.18; for (let i = 0; i < 4; i++) { c.beginPath(); c.moveTo(-w, -L * (0.4 - i * 0.025)); c.lineTo(w, -L * (0.4 - i * 0.025)); c.stroke(); } c.restore(); };
+  const crateArt = (c, x, y, s, wet) => { c.save(); c.translate(x, y); c.shadowColor = 'rgba(0,0,0,.55)'; c.shadowBlur = s * 0.16 * K.S.dpr; c.fillStyle = lg(c, -s / 2, -s, s / 2, 0, [0, '#d8a566'], [0.6, '#a86f3b'], [1, '#6f4422']); rr(c, -s / 2, -s, s, s, s * 0.05); c.fill(); c.shadowColor = 'transparent'; c.strokeStyle = 'rgba(50,26,10,.55)'; c.lineWidth = s * 0.025; for (let i = 1; i < 4; i++) { c.beginPath(); c.moveTo(-s / 2, -s * i / 4); c.lineTo(s / 2, -s * i / 4); c.stroke(); } c.fillStyle = lg(c, -s / 2, -s, s / 2, 0, [0, '#e8bd80'], [1, '#875628']); const b = s * 0.15; c.fillRect(-s / 2, -s, s, b); c.fillRect(-s / 2, -b, s, b); c.fillRect(-s / 2, -s, b, s); c.fillRect(s / 2 - b, -s, b, s); c.save(); c.beginPath(); c.rect(-s / 2 + b, -s + b, s - 2 * b, s - 2 * b); c.clip(); c.lineWidth = b * 0.95; c.strokeStyle = '#b98049'; c.beginPath(); c.moveTo(-s / 2, 0); c.lineTo(s / 2, -s); c.stroke(); c.restore(); c.fillStyle = 'rgba(40,24,12,.6)'; [[-1, -1], [1, -1], [-1, 0], [1, 0]].forEach(([i, j]) => { c.beginPath(); c.arc(i * (s / 2 - b / 2), j ? -s + b / 2 : -b / 2, s * 0.025, 0, TAU); c.fill(); }); c.strokeStyle = 'rgba(40,20,8,.5)'; c.lineWidth = s * 0.02; c.strokeRect(-s / 2 + b, -s + b, s - 2 * b, s - 2 * b); if (wet) { c.fillStyle = 'rgba(20,92,98,.38)'; c.fillRect(-s / 2, -s, s, s); } c.restore(); };
+  const soft = (c, x, y, rx, ry, a) => { c.save(); c.translate(x, y); c.scale(rx, ry); const g = c.createRadialGradient(0, 0, 0.15, 0, 0, 1); g.addColorStop(0, `rgba(4,26,26,${a})`); g.addColorStop(0.55, `rgba(4,26,26,${a * 0.62})`); g.addColorStop(1, 'rgba(4,26,26,0)'); c.fillStyle = g; c.fillRect(-1, -1, 2, 2); c.restore(); };
+
+  const SPOT = (() => { const r = K.rng(5); return Array.from({ length: 46 }, () => [(r() - 0.5) * 2.3, (r() - 0.5) * 1.8, 0.012 + r() * 0.028, 0.10 + r() * 0.22]); })();
+  const eggArt = (c, x, y, r, sea) => { c.save(); c.translate(x, y); c.rotate(-0.12); const path = () => { c.beginPath(); c.moveTo(-r * 1.22, 0); c.bezierCurveTo(-r * 1.2, -r * 0.72, -r * 0.35, -r * 0.98, r * 0.25, -r * 0.92); c.bezierCurveTo(r * 0.85, -r * 0.84, r * 1.2, -r * 0.42, r * 1.2, 0); c.bezierCurveTo(r * 1.2, r * 0.45, r * 0.85, r * 0.86, r * 0.25, r * 0.92); c.bezierCurveTo(-r * 0.35, r * 0.98, -r * 1.2, r * 0.72, -r * 1.22, 0); c.closePath(); }; path(); c.clip();
+    let g = c.createRadialGradient(-r * 0.48, -r * 0.50, r * 0.05, -r * 0.10, -r * 0.10, r * 1.42); g.addColorStop(0, '#fff1d8'); g.addColorStop(0.32, '#eccba2'); g.addColorStop(0.66, '#c1946a'); g.addColorStop(0.9, '#6e5340'); g.addColorStop(1, '#5a4a3e'); c.fillStyle = g; c.fillRect(-r * 1.4, -r * 1.2, r * 2.8, r * 2.4); SPOT.forEach(([a, b, q, k]) => { c.fillStyle = `rgba(120,72,40,${k})`; c.beginPath(); c.arc(a * r, b * r, q * r, 0, TAU); c.fill(); }); g = c.createRadialGradient(r * 0.75, r * 0.95, r * 0.05, r * 0.75, r * 0.95, r * 0.9); g.addColorStop(0, 'rgba(120,190,170,.38)'); g.addColorStop(1, 'rgba(120,190,170,0)'); c.fillStyle = g; c.fillRect(-r * 1.4, -r * 1.2, r * 2.8, r * 2.4);
+    c.rotate(0.12); c.translate(-x, -y); const y0 = Math.max(sea, y - r * 1.2); c.fillStyle = 'rgba(30,120,122,.42)'; c.fillRect(x - r * 1.5, y0, r * 3, r * 3); if (sea > y - r) { c.fillStyle = 'rgba(8,60,66,.55)'; c.fillRect(x - r * 1.5, sea, r * 3, r * 0.09); c.fillStyle = 'rgba(246,255,242,.95)'; c.fillRect(x - r * 1.5, sea - r * 0.03, r * 3, r * 0.05); } c.restore(); };
+
+  const subArt = (c, x, y, L, tilt) => { c.save(); c.translate(x, y); c.rotate(tilt); c.scale(L, L); c.shadowColor = 'rgba(0,12,16,.5)'; c.shadowBlur = L * 0.05 * K.S.dpr; const g = lg(c, 0, -0.1, 0, 0.1, [0, '#7fb0a8'], [0.28, '#33605f'], [0.75, '#12333a'], [1, '#0a2229']); c.fillStyle = g; c.beginPath(); c.moveTo(-0.06, -0.075); c.lineTo(-0.035, -0.175); c.quadraticCurveTo(-0.03, -0.185, -0.01, -0.185); c.lineTo(0.045, -0.185); c.quadraticCurveTo(0.07, -0.185, 0.085, -0.07); c.closePath(); c.fill(); c.beginPath(); c.moveTo(-0.5, 0.0); c.bezierCurveTo(-0.5, -0.07, -0.42, -0.088, -0.33, -0.09); c.lineTo(0.22, -0.09); c.bezierCurveTo(0.38, -0.085, 0.46, -0.03, 0.5, 0); c.bezierCurveTo(0.44, 0.045, 0.36, 0.082, 0.22, 0.088); c.lineTo(-0.33, 0.09); c.bezierCurveTo(-0.43, 0.088, -0.5, 0.07, -0.5, 0); c.fill(); c.shadowColor = 'transparent'; c.fillStyle = lg(c, 0.34, -0.12, 0.46, 0.12, [0, '#5e908c'], [0.5, '#1d474a'], [1, '#0b262c']); c.beginPath(); c.moveTo(0.33, -0.055); c.lineTo(0.405, -0.128); c.lineTo(0.445, -0.128); c.lineTo(0.44, -0.02); c.lineTo(0.44, 0.02); c.lineTo(0.445, 0.128); c.lineTo(0.405, 0.128); c.lineTo(0.33, 0.055); c.quadraticCurveTo(0.37, 0, 0.33, -0.055); c.fill(); c.fillStyle = '#2b5a5b'; c.beginPath(); c.ellipse(0.505, -0.035, 0.007, 0.036, 0.1, 0, TAU); c.fill(); c.beginPath(); c.ellipse(0.505, 0.035, 0.007, 0.036, -0.1, 0, TAU); c.fill(); c.fillStyle = 'rgba(8,30,34,.6)'; for (let i = 0; i < 16; i++) c.fillRect(-0.3 + i * 0.031, -0.034, 0.018, 0.008); c.strokeStyle = 'rgba(190,226,214,.30)'; c.lineWidth = 0.004; c.beginPath(); c.moveTo(-0.44, -0.066); c.quadraticCurveTo(-0.4, -0.08, -0.33, -0.082); c.lineTo(0.22, -0.082); c.stroke(); c.strokeStyle = 'rgba(4,20,24,.5)'; [-0.3, -0.12, 0.1, 0.24].forEach((q) => { c.beginPath(); c.moveTo(q, -0.088); c.quadraticCurveTo(q + 0.012, 0, q, 0.088); c.stroke(); }); c.strokeStyle = '#3f6c69'; c.lineWidth = 0.008; c.beginPath(); c.moveTo(0.01, -0.185); c.lineTo(0.01, -0.25); c.stroke(); c.restore(); };
+
+  const bits = []; const spray = (k, kind, x, y, n, sp) => { if (bits.length > 160) return; for (let i = 0; i < n; i++) { const a = Math.random(), b = Math.random(); bits.push(kind === 'bub' ? { k, kind, x: x + (a - 0.5) * sp, y, vx: 0, vy: 1, r: 0.4 + b * 0.9, t: 0, life: 1.4 + a * 1.5, ph: b * 9 } : kind === 'drop' ? { k, kind, x: x + (a - 0.5) * sp, y, vx: (a - 0.5) * 2.4, vy: -(0.7 + b * 1.1), r: 0.5 + b * 0.8, t: 0, life: 0.9 } : { k, kind, x: x + (a - 0.5) * sp, y, vx: (a - 0.5) * 1.1, vy: -(0.05 + b * 0.24), r: k === 'sea' ? 2 + b * 4 : 1.4 + b * 2.6, t: 0, life: 1.2 + a * 1.1 }); } };
+  const moveBits = (dt) => { for (let i = bits.length; i--;) { const b = bits[i], q = b.k === 'sea' ? 1 : -24; b.t += dt; if (b.t > b.life) { bits.splice(i, 1); continue; } if (b.kind === 'bub') { b.y += (b.k === 'sea' ? -0.16 : 11) * (0.6 + b.r * 0.5) * dt; b.x += Math.sin(b.t * 7 + b.ph) * dt * (b.k === 'sea' ? 0.02 : 0.9); if (b.k === 'sea' ? b.y < 0.03 : b.y > BR - 0.4) bits.splice(i, 1); } else if (b.kind === 'drop') { const s = b.k === 'sea' ? 0.22 : 9; b.vy += 4.6 * dt; b.x += b.vx * s * dt * 0.6; b.y += b.vy * s * dt * (q > 0 ? 1 : -1); } else { const s = b.k === 'sea' ? 0.09 : 4.2; b.vx *= 1 - 1.4 * dt; b.vy *= 1 - 1.2 * dt; b.x += b.vx * s * dt; b.y += b.vy * s * dt * (q > 0 ? 1 : -1); } } };
+  const drawBits = (c, k, X, Y, m) => { for (const b of bits) { if (b.k !== k) continue; const p = b.t / b.life, x = X(b.x), y = Y(b.y), r = b.r * m; c.save(); if (b.kind === 'bub') { c.globalAlpha *= 0.75 * Math.min(1, 4 * (1 - p)); c.strokeStyle = 'rgba(214,244,232,.85)'; c.lineWidth = Math.max(0.8, r * 0.18); c.beginPath(); c.arc(x, y, r, 0, TAU); c.stroke(); c.fillStyle = 'rgba(240,255,246,.8)'; c.beginPath(); c.arc(x - r * 0.32, y - r * 0.35, r * 0.26, 0, TAU); c.fill(); } else if (b.kind === 'drop') { c.globalAlpha *= 1 - p; c.fillStyle = '#e6f3e6'; c.beginPath(); c.arc(x, y, r * 0.8, 0, TAU); c.fill(); } else { const R = r * (1.2 + p * 3.2), g = c.createRadialGradient(x, y, 0, x, y, R); g.addColorStop(0, 'rgba(176,184,136,.20)'); g.addColorStop(1, 'rgba(176,184,136,0)'); c.globalAlpha *= (1 - p) * Math.min(1, p * 8); c.fillStyle = g; c.fillRect(x - R, y - R, 2 * R, 2 * R); } c.restore(); } };
+
+  const drawSea = (S, G, t, v, cut) => {
+    const c = S.ctx, g = seaGeo(S, v), X = (x) => g.ox + x * g.U, Y = (y) => g.oy + y * g.U, m = S.rem, bob = 0.0016 * Math.sin(t * 0.7); if (v === W.sea) W.sg = g;
+    if (G) { G.draw(P.sea, {}, { uO: [g.ox, g.oy], uU: g.U, uHR: v.near ? P.hr2 : P.hr, uCut: cut, uQ: S.panel ? S.panel.w : 0, uBed: v.near ? 0 : 1, uHull: v.hull, uHy: (v.near ? HULL + F.markY(12.5, W.salt) * NEAR : -0.004) + bob, uWl: (v.near ? -0.001 : 0.006) + bob, uGhost: v.ghost, uCalm: v.near ? 0.42 : 1, uNear: v.near ? 1.6 : 1, uSunX: v.near ? -0.62 : -0.16, uRiver: v.near ? 1 - W.salt / 35 : 0, uHt: v.near ? T.near : T.hull, uCa: T.ca, uSh: T.sh }, cut[3] > 0); }
+    else seaFlat(c, S, g, v);
+
+    const n = W.nail; if (n.a > 0.01 && !v.near) { const L = nailLen(S, g); c.save(); c.globalAlpha = n.a; if (n.st === 'rest') { c.fillStyle = 'rgba(0,16,16,.38)'; c.beginPath(); c.ellipse(X(n.x) + L * 0.03, Y(n.y) + L * 0.06, L * 0.5, L * 0.07, 0.06, 0, TAU); c.fill(); } const wet = K.smooth(0, 0.7, n.y) * 0.8; nailArt(c, X(n.x), Y(n.y), L, n.rot, n.y > 0.02 ? 0.25 + wet * 0.7 : 0);
+
+      if (v.ghost > 0.01) { const w = L * 0.075, k = K.smooth(0.2, 1, v.ghost); c.translate(X(n.x), Y(n.y)); c.rotate(n.rot); c.globalAlpha = n.a * k * 0.92; c.shadowColor = 'rgba(4,34,40,.6)'; c.shadowBlur = L * 0.05 * S.dpr; c.fillStyle = lg(c, -w, 0, w, 0, [0, '#c4eef2'], [1, '#6fb8c6']); c.beginPath(); c.moveTo(-w * 2.3, -L * 0.52); c.lineTo(w * 2.3, -L * 0.52); c.lineTo(w * 2.3, -L * 0.42); c.lineTo(w, -L * 0.42); c.lineTo(w, L * 0.37); c.lineTo(0, L * 0.53); c.lineTo(-w, L * 0.37); c.lineTo(-w, -L * 0.42); c.lineTo(-w * 2.3, -L * 0.42); c.closePath(); c.fill(); } c.restore();
+      if (v.ghost > 0.2) K.tag('gn', 'Water the nail\npushes aside', X(n.x), Y(n.y) - m * 1.35, { op: K.smooth(0.3, 0.8, v.ghost) * W.lab * n.a, color: '#dff3f2', size: '1rem' }); }
+    const subL = Math.min(g.U * 0.86, S.safe.w * 0.92); if (G && W.sub.a > 0.01 && !v.near) { const sx = X(W.sub.x), sy = Y(W.sub.y) + Math.sin(t * 0.8) * m * 0.12, r = { x: sx - subL * 0.56, y: sy - subL * 0.31, w: subL * 1.12, h: subL * 0.50 }; G.draw(P.sub, r, { uRO: [r.x, r.y], uP: [sx, sy], uO: [g.ox, g.oy], uU: g.U, uL: subL, uTilt: W.sub.tilt, uA: W.sub.a, uH: S.h, uCa: T.ca, uCut: cut }); }
+    if (!G && W.sub.a > 0.01 && !v.near) { c.save(); c.globalAlpha = W.sub.a; subArt(c, X(W.sub.x), Y(W.sub.y) + Math.sin(t * 0.8) * m * 0.12, subL, W.sub.tilt); c.restore(); c.fillStyle = 'rgba(230,246,232,.8)'; c.fillRect(0, Y(0) - 1.5, S.w, 3); }
+    drawBits(c, 'sea', X, Y, Math.max(2.2, g.U * 0.0042));
+    if (S.portrait) { c.fillStyle = lg(c, 0, 0, 0, m * 5.2, [0, 'rgba(8,30,36,.72)'], [0.45, 'rgba(8,30,36,.42)'], [1, 'rgba(8,30,36,0)']); c.fillRect(0, 0, S.w, m * 5.2); }
+    if (v.near && W.arr > 0.01) { const x = X(S.portrait ? -0.343 : S.w < S.h * 1.5 ? -0.36 : 0.31), y = Y(0.10), L = g.U * 0.25, a = W.arr * W.lab; const r = m * 0.3; arrow(c, x, y - r, L, true, C.water, m * 0.62, a); arrow(c, x, y + r, L, false, C.sun, m * 0.62, a); dotAt(c, x, y, r, a); K.tag('fb', 'Buoyancy', x, y - L - m * 1.2, { op: a, color: C.water, size: '1.05rem' }); K.tag('fw', 'Weight', x, y + L + m * 1.2, { op: a, color: C.sun, size: '1.05rem' }); }
+    if (v.ghost > 0.2) K.tag('gh', 'Water the ship\npushes aside', X(S.portrait ? 0.12 : 0.42), Y(0.27), { op: K.smooth(0.3, 0.8, v.ghost) * W.lab, color: '#f2fbf6', size: '1.15rem' });
+  };
+  const nailLen = (S, g) => Math.max(g.U * 0.105, 62);
+  const clampS = (G, t) => { const gl = G.gl; gl.bindTexture(gl.TEXTURE_2D, t); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); return t; }, rep = (G, t) => { const gl = G.gl; gl.bindTexture(gl.TEXTURE_2D, t); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT); return t; };
+
+  const drawTank = (S, G, t, v, cut) => {
+    const c = S.ctx, g = tankGeo(S, v), u = g.u, X = (x) => g.ox + x * u, Y = (y) => g.oy - y * u, m = S.rem, I = W.iron, D = W.drum, lab = W.lab; W.tg = g;
+    if (G) { G.draw(P.tank, {}, { uO: [g.ox, g.oy], uU: u, uVP: VP, uCut: cut, uQ: S.panel ? S.panel.w : 0, uRip: Math.min(1.5, W.rip), uGlow: W.glow, uClear: 0, uShade: [I.x + 1.2 + 4 * Math.min(1, I.y / WH), I.shape.b / 2 + 2.2 + 3 * Math.min(1, I.y / WH), I.a * (0.86 - 0.42 * Math.min(1, I.y / WH))], uWall: T.wall, uCa: T.ca }, cut[3] > 0); } else tankFlat(c, S, g);
+
+    if (I.a > 0.01) { const o = I.shape, bx = X(I.x), by = Y(TB + I.y), hgt = Math.min(1, I.y / WH); if (!G) { c.save(); c.globalAlpha = I.a; soft(c, bx + u * (0.9 + hgt * 3), Y(TB + 2.0), u * (o.b / 2 + 3 + hgt * 3), u * (2.2 + hgt * 0.8), 0.85 - 0.45 * hgt); c.restore(); }
+      if (G) { const w = (o.a / 2 + 3) * u, h = (o.h + 4) * u, r = { x: bx - w, y: by - h, w: 2 * w, h: h + 2.4 * u }; G.draw(P.steel, r, { uRO: [r.x, r.y], uP: [bx, by], uV: [X(VP[0]), Y(VP[1])], uS: [o.a, o.b, o.h, o.t], uTone: I.foil ? [0.80, 0.83, 0.84] : [0.74, 0.70, 0.64], uU: u, uTilt: I.tilt, uOpen: I.open, uLevel: WH - I.y, uA: I.a, uFlood: I.flood, uHole: I.hole || 0, uFoil: I.foil ? 1 : 0, uPaint: I.foil ? 0 : K.smooth(0.05, 0.6, I.s), uCa: T.ca, uCut: cut }); } else steelFlat(c, bx, by, u, o, I);
+      W.crates.forEach((b) => { if (b.st !== 'in') return; c.save(); c.translate(bx, by); c.rotate(-I.tilt); crateArt(c, b.x * u, -(o.t + b.y) * u, 4.4 * u, I.flood > 0.5); c.restore(); });
+      if (I.flood > 0 && !I.foil) leak(c, bx, by, u, o, I, t);
+      if (I.foil) for (let i = 0; i < 9; i++) { const k = [0, 1, 2, 3, 0, 1, 2, 1, 2][i], j = i < 4 ? 0 : i < 7 ? 1 : 2, x = bx + ((k - 1.5) * 2.7 + (j === 1 ? 1.3 : 0) + (i % 2 ? 0.2 : 0)) * u, y = by - (0.45 + j * 0.42) * u; c.fillStyle = lg(c, x - 1.25 * u, 0, x + 1.25 * u, 0, [0, '#f4e2b0'], [0.4, '#c79f56'], [1, '#6f5023']); rr(c, x - 1.25 * u, y - 0.2 * u, 2.5 * u, 0.4 * u, 0.12 * u); c.fill(); } }
+    if (W.egg.a > 0.01) { const e = W.egg, x = X(e.x), y = Y(TB + e.y) + Math.sin(t * 1.3) * u * 0.12 * (e.y > 5 ? 1 : 0), r = 2.7 * u; c.save(); c.globalAlpha = e.a; soft(c, x + u * 0.8, Y(TB + 1.3), r * 1.6, r * 0.6, 0.75 - e.y * 0.012); eggArt(c, x, y - r * 1.05, r, Y(BR)); c.restore(); }
+    if (D.a > 0.01) { drawDrum(c, X, Y, u, D); K.tag('dn', num(F.push(F.volume(F.DRUM, WH - D.y))) + ' N', X(D.x - 8) - m * 0.5, Y(TB + D.y + 5), { op: lab * D.a, ax: 1, color: C.water, size: '1.15rem' }); }
+
+    c.save(); const wx = X(0), ww = TW * u, wy = Y(BR); c.fillStyle = lg(c, 0, wy, 0, wy + u * 0.8, [0, 'rgba(196,236,220,.55)'], [0.25, 'rgba(120,200,190,.26)'], [1, 'rgba(120,200,190,0)']); c.fillRect(wx, wy, ww, u * 0.8); c.strokeStyle = 'rgba(240,252,236,.78)'; c.lineWidth = Math.max(1, u * 0.09); c.beginPath(); for (let i = 0; i <= 60; i++) { const x = i / 60 * TW, y = wy + (Math.sin(x * 0.7 + t * 1.7) * 0.05 + Math.sin(x * 1.9 - t * 2.6) * 0.03) * u * (1 + W.rip * 2.4); i ? c.lineTo(X(x), y) : c.moveTo(X(x), y); } c.stroke(); c.restore();
+    if (W.bal.a > 0.01) drawBalance(c, X, Y, u, S, lab);
+    if (W.jar.a > 0.01) drawJar(c, X, Y, u, m, lab, S);
+
+    if (W.hook.a > 0.01) { const x = X(W.hook.x), y = Y(BR + 16.2 + W.hook.up * 22); c.save(); c.globalAlpha = W.hook.a; c.strokeStyle = '#c9b48c'; c.lineWidth = u * 0.16; c.beginPath(); c.moveTo(x, -10); c.lineTo(x, y - u * 0.8); c.stroke(); c.strokeStyle = '#d9d4c6'; c.lineWidth = u * 0.3; c.lineCap = 'round'; c.beginPath(); c.arc(x, y, u * 0.62, -Math.PI * 0.5, Math.PI * 0.85); c.stroke(); c.restore(); W.crates.forEach((b) => { if (b.st === 'in') return; const p = crateAt(b); c.save(); c.globalAlpha = W.hook.a; if (b.st === 'hook') { c.strokeStyle = '#c9b48c'; c.lineWidth = u * 0.13; c.beginPath(); c.moveTo(X(p.x) - 1.9 * u, Y(p.y + 4.4)); c.lineTo(x, y + u * 0.5); c.lineTo(X(p.x) + 1.9 * u, Y(p.y + 4.4)); c.stroke(); } crateArt(c, X(p.x), Y(p.y), 4.4 * u, false); c.restore(); }); }
+
+    const A = W.arr * lab * I.a; if (A > 0.01 && !I.foil) { const o = I.shape, x = X(I.x), y = Y(TB + I.y + o.h / 2), f = F.force(I, WH), w = I.weight, q = Math.max(0, w - f), sz = S.portrait ? '.9rem' : '1rem', lh = m * (S.portrait ? 1.22 : 1.35), r = Math.max(u * 0.42, 3), lu = f * PXN * u, lw = w * PXN * u, ls = q * PXN * u, B = A * W.sup * K.smooth(0.2, 0.9, q), nf = +num(f), side = Math.max(u * 1.5, 9);
+      if (B > 0.01) arrow(c, x, y - r - lu, ls, true, C.base, u, B); arrow(c, x, y - r, lu, true, C.water, u, A); arrow(c, x, y + r, lw, false, C.sun, u, A); dotAt(c, x, y, r, A);
+      const oy = TB + I.y + o.h, top = Math.min(Y(oy + K.smooth(8, 13, o.a) * Math.max(0, VP[1] - oy) * 0.135), W.grip > 0.01 ? Y(gripAt(1).y) - Math.max(u * 1.12, 12) : 1e5) - m * 0.15 - lh, bot = Y(TB + I.y), col = Y(BR + 1.2) - lh, k = K.smooth(0.3, 0.9, I.flood);
+
+      if (W.live === 'load') K.tag('fb', `Buoyancy\n${num(f)} N`, K.lerp(X((I.x - o.a / 2) / 2 + 0.1), x - side, k), K.lerp(Math.min(col, y - lu * 0.5), top, k), { op: A, ax: 0.5 + 0.5 * k, color: C.water, size: sz }); else K.tag('fb', `Buoyancy\n${num(f)} N`, x - side, top, { op: A, ax: 1, color: C.water, size: sz });
+      if (B > 0.01) K.tag('fs', `Floor pushes\n${num(+num(w) - nf)} N`, x + side, top, { op: B, ax: 0, color: '#e2ddd0', size: sz }); K.tag('fw', `Weight${K.S.portrait ? '\n' : ' '}${num(w)} N`, x + side, Math.max(bot + m * 0.95, (bot + y + r + lw) / 2), { op: A, ax: 0, color: C.sun, size: sz }); }
+    if (W.grip > 0.01) [-1, 1].forEach((d) => { const p = gripAt(d); c.save(); c.globalAlpha = W.grip * I.a; c.translate(X(p.x), Y(p.y)); const r = Math.max(u * 1.12, 12); c.fillStyle = lg(c, -r, -r, r, r, [0, '#ffe2ad'], [0.5, '#c98f45'], [1, '#6b431b']); c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = r * 0.6 * S.dpr; c.beginPath(); c.arc(0, 0, r, 0, TAU); c.fill(); c.shadowColor = 'transparent'; c.strokeStyle = '#4b2d10'; c.lineWidth = r * 0.2; c.lineCap = c.lineJoin = 'round'; c.beginPath(); [-1, 1].forEach((e) => { c.moveTo(e * r * 0.22, -r * 0.3); c.lineTo(e * r * 0.52, 0); c.lineTo(e * r * 0.22, r * 0.3); }); c.stroke(); c.restore(); });
+    drawBits(c, 'tank', X, Y, u * (S.portrait ? 0.28 : 0.22));
+  };
+
+  const leak = (c, bx, by, u, o, I, t) => { const lv = o.t + I.flood * (o.h - o.t), wi = (y) => o.width(y) / 2 - o.t * 1.1, k = K.smooth(0, 0.03, I.flood) * (1 - K.smooth(0.82, 1, I.flood)), P2 = (x, y) => [x * u, -y * u], tl = -Math.tan(I.tilt); if (k < 0.01) return; c.save(); c.globalAlpha = I.a * k; c.translate(bx, by); c.rotate(-I.tilt); c.beginPath(); c.moveTo(...P2(-wi(0) + 1.1, o.t)); c.lineTo(...P2(-wi(1.3), o.t + 1.2)); c.lineTo(...P2(-wi(o.h), o.h)); c.lineTo(...P2(wi(o.h), o.h)); c.lineTo(...P2(wi(1.3), o.t + 1.2)); c.lineTo(...P2(wi(0) - 1.1, o.t)); c.closePath(); c.clip();
+    const top = (x) => lv + x * tl + 0.10 * Math.sin(x * 1.3 + t * 5) + 0.06 * Math.sin(x * 2.9 - t * 7); c.beginPath(); for (let i = 0; i <= 40; i++) { const x = -14 + 28 * i / 40; i ? c.lineTo(...P2(x, top(x))) : c.moveTo(...P2(x, top(x))); } c.strokeStyle = 'rgba(232,248,240,.9)'; c.lineWidth = Math.max(1.5, u * 0.16); c.stroke(); c.lineTo(...P2(14, -1)); c.lineTo(...P2(-14, -1)); c.closePath(); c.fillStyle = lg(c, 0, -lv * u, 0, 0, [0, 'rgba(122,206,198,.62)'], [1, 'rgba(34,120,128,.62)']); c.fill();
+    if (I.hole > 0.1) { const x = 3.4, H = Math.max(0.5, (WH - I.y - lv) * 0.8) * (0.94 + 0.06 * Math.sin(t * 13)), y1 = Math.min(lv + H * I.hole, o.h - 1.4); c.globalAlpha *= 1 - K.smooth(0.55, 0.82, I.flood); c.fillStyle = lg(c, 0, -y1 * u, 0, 0, [0, 'rgba(232,250,244,.55)'], [0.25, 'rgba(214,244,238,.78)'], [1, 'rgba(198,238,234,.55)']); c.beginPath(); c.moveTo(...P2(x - 0.5, 0)); c.quadraticCurveTo(...P2(x - 0.55, y1 * 0.6), ...P2(x - 1.0, y1 * 0.92)); c.quadraticCurveTo(...P2(x - 0.7, y1 * 1.08), ...P2(x, y1)); c.quadraticCurveTo(...P2(x + 0.7, y1 * 1.08), ...P2(x + 1.0, y1 * 0.92)); c.quadraticCurveTo(...P2(x + 0.55, y1 * 0.6), ...P2(x + 0.5, 0)); c.closePath(); c.fill(); c.fillStyle = 'rgba(236,250,244,.75)'; for (let i = 0; i < 9; i++) { const q = (t * (1.1 + i * 0.07) + i * 0.37) % 1, d = i % 2 ? 1 : -1, xx = x + d * (0.6 + q * (1.4 + 0.3 * (i % 4))), yy = y1 + 1.4 * q - 5.2 * q * q; if (yy < lv) continue; c.beginPath(); c.arc(xx * u, -yy * u, u * (0.10 + 0.05 * (i % 3)), 0, TAU); c.fill(); } }
+    c.restore(); };
+  const num = (v) => (Math.round(v * 10) / 10).toFixed(1).replace(/\.0$/, '');
+  const drawDrum = (c, X, Y, u, D) => { const a = 16, h = 11, x0 = X(D.x - a / 2), w = a * u, top = TB + D.y + h, y0 = Y(top), H = h * u, e = Math.max(0.12, (VP[1] - top) * 0.055) * u, eb = Math.max(0.12, (VP[1] - top + h) * 0.055) * u; c.save(); c.globalAlpha = D.a;
+    soft(c, X(D.x + 1 + D.y * 0.1), Y(TB + 2.1), u * 11, u * 2.8, 0.8 - D.y * 0.014);
+
+    const gy = Y(top + 4.1); c.fillStyle = lg(c, X(D.x) - u * 0.35, 0, X(D.x) + u * 0.35, 0, [0, '#e6e8e4'], [1, '#4c5455']); c.fillRect(X(D.x) - u * 0.35, gy, u * 0.7, Y(top) - gy); rr(c, X(D.x - 4), gy - u * 0.75, 8 * u, 1.5 * u, 0.75 * u); c.fillStyle = lg(c, 0, gy - u * 0.75, 0, gy + u * 0.75, [0, '#e9b878'], [0.45, '#b07a40'], [1, '#5c3616']); c.fill();
+    const body = lg(c, x0, 0, x0 + w, 0, [0, '#5e7274'], [0.13, '#c9d3cf'], [0.26, '#8fa19f'], [0.62, '#5a6d6e'], [0.9, '#2f3e40'], [1, '#465557']); c.fillStyle = body; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x0, y0 + H); c.ellipse(x0 + w / 2, y0 + H, w / 2, eb, 0, Math.PI, 0, true); c.lineTo(x0 + w, y0); c.closePath(); c.fill();
+    [0.04, 0.96].concat([0.17, 0.83]).forEach((k) => { const y = y0 + H * k; c.strokeStyle = 'rgba(18,30,32,.55)'; c.lineWidth = u * 0.16; c.beginPath(); c.ellipse(x0 + w / 2, y, w / 2, e, 0, Math.PI, 0, true); c.stroke(); c.strokeStyle = 'rgba(236,244,236,.35)'; c.lineWidth = u * 0.1; c.beginPath(); c.ellipse(x0 + w / 2, y - u * 0.16, w / 2 - u * 0.1, e, 0, Math.PI, 0, true); c.stroke(); });
+    c.fillStyle = lg(c, x0, 0, x0 + w, 0, [0, '#dfe6e0'], [0.4, '#a3b2af'], [1, '#566566']); c.beginPath(); c.ellipse(x0 + w / 2, y0, w / 2, e, 0, 0, TAU); c.fill(); c.strokeStyle = 'rgba(30,44,46,.5)'; c.lineWidth = u * 0.12; c.beginPath(); c.ellipse(x0 + w / 2, y0, w / 2 - u * 0.5, e * 0.8, 0, 0, TAU); c.stroke(); c.fillStyle = 'rgba(20,34,36,.8)'; c.fillRect(X(D.x) - u * 0.35, gy + u * 0.7, u * 0.7, Math.max(0, y0 - gy - u * 0.7)); c.fillStyle = lg(c, X(D.x) - u * 0.35, 0, X(D.x) + u * 0.35, 0, [0, '#e6e8e4'], [1, '#4c5455']); c.fillRect(X(D.x) - u * 0.28, gy + u * 0.7, u * 0.56, Math.max(0, y0 - gy - u * 0.7));
+    const wy = Math.max(Y(BR), gy - u); if (wy < y0 + H + eb) { c.save(); c.beginPath(); c.moveTo(x0, y0); c.lineTo(x0, y0 + H); c.ellipse(x0 + w / 2, y0 + H, w / 2, eb, 0, Math.PI, 0, true); c.lineTo(x0 + w, y0); c.ellipse(x0 + w / 2, y0, w / 2, e, 0, 0, Math.PI, true); c.closePath(); c.clip(); c.fillStyle = 'rgba(28,112,112,.40)'; c.fillRect(x0 - 2, wy, w + 4, 60 * u); c.restore(); if (Y(BR) < gy + u * 0.7) { c.globalAlpha *= 0.35; c.fillStyle = '#1c7070'; rr(c, X(D.x - 4), Math.max(gy - u * 0.75, Y(BR)), 8 * u, Math.min(1.5 * u, gy + u * 0.75 - Y(BR)), 0.75 * u); c.fill(); c.globalAlpha = D.a; } }
+    dial(c, x0 + w / 2, y0 + H * 0.52 + e * 0.5, 3.5 * u, F.push(F.volume(F.DRUM, WH - D.y))); c.restore(); };
+  const J = { x: 45, w: 13, b: 7.6, h: 27.4, dy: (N) => N / F.push(13 * F.DEEP) };
+  const drawJar = (c, X, Y, u, m, lab, S) => { const q = W.jar, x = X(J.x), w = J.w * u, b = Y(J.b), top = Y(J.b + J.h), e = 0.55 * u, N = F.push(q.v), lv = b - J.dy(N) * u; c.save(); c.globalAlpha = q.a;
+
+    c.fillStyle = 'rgba(0,0,0,.35)'; c.beginPath(); c.ellipse(X(52.6), Y(-0.1), 9.4 * u, 1.0 * u, 0, 0, TAU); c.fill(); c.fillStyle = lg(c, X(43.5), 0, X(59.5), 0, [0, '#6f9089'], [0.18, '#a7c1b6'], [0.6, '#5b7d77'], [1, '#2c4644']); c.beginPath(); c.moveTo(X(45), Y(6.3)); c.lineTo(X(58), Y(6.3)); c.quadraticCurveTo(X(59.4), Y(5.6), X(59.6), Y(0.4)); c.lineTo(X(43.4), Y(0.4)); c.quadraticCurveTo(X(43.6), Y(5.6), X(45), Y(6.3)); c.fill(); c.fillStyle = '#1d2f2e'; c.fillRect(X(44.4), Y(0.5), 2.2 * u, 0.6 * u); c.fillRect(X(56.4), Y(0.5), 2.2 * u, 0.6 * u); c.fillStyle = lg(c, X(43.6), 0, X(59.4), 0, [0, '#d8ddd3'], [0.3, '#a5afa9'], [1, '#4b5856']); rr(c, X(43.6), Y(7.5), 15.8 * u, 0.85 * u, 0.3 * u); c.fill(); dial(c, X(51.5), Y(3.35), 2.75 * u, N);
+
+    if (N > 0.02) { c.fillStyle = lg(c, x, 0, x + w, 0, [0, 'rgba(96,164,176,.92)'], [0.16, 'rgba(190,232,236,.90)'], [0.55, 'rgba(142,206,214,.88)'], [1, 'rgba(66,128,142,.94)']); c.beginPath(); c.moveTo(x, lv); c.lineTo(x, b - e); c.ellipse(x + w / 2, b - e, w / 2, e, 0, Math.PI, 0, true); c.lineTo(x + w, lv); c.ellipse(x + w / 2, lv, w / 2, e, 0, 0, Math.PI); c.fill(); c.fillStyle = lg(c, x, 0, x + w, 0, [0, '#e4f7f4'], [1, '#8cc4ca']); c.beginPath(); c.ellipse(x + w / 2, lv, w / 2, e * 0.9, 0, 0, TAU); c.fill(); }
+
+    c.fillStyle = lg(c, x, 0, x + w, 0, [0, 'rgba(214,240,230,.30)'], [0.06, 'rgba(214,240,230,.05)'], [0.9, 'rgba(214,240,230,.03)'], [1, 'rgba(214,240,230,.22)']); c.fillRect(x - u * 0.3, top, w + u * 0.6, b - top); c.fillStyle = 'rgba(248,255,248,.34)'; rr(c, x + w * 0.10, top + u * 1.2, w * 0.055, b - top - u * 3, u * 0.3); c.fill(); c.strokeStyle = 'rgba(224,244,236,.72)'; c.lineWidth = Math.max(1, u * 0.12); c.beginPath(); c.moveTo(x - u * 0.3, top); c.lineTo(x - u * 0.3, b - e); c.ellipse(x + w / 2, b - e, w / 2 + u * 0.3, e, 0, Math.PI, 0, true); c.lineTo(x + w + u * 0.3, top); c.stroke(); c.beginPath(); c.ellipse(x + w / 2, top, w / 2 + u * 0.45, e * 0.95, 0, 0, TAU); c.stroke();
+    c.strokeStyle = 'rgba(240,250,244,.55)'; c.lineWidth = Math.max(0.8, u * 0.08); for (let i = 1; i <= 8; i++) { const y = b - J.dy(i * 5) * u; if (y < top + u) break; c.beginPath(); c.moveTo(x + w - u * (i % 2 ? 1.4 : 2.4), y); c.lineTo(x + w - u * 0.2, y); c.stroke(); }
+
+    c.fillStyle = lg(c, 0, Y(BR + 0.7), 0, Y(BR - 1.2), [0, '#f0c98d'], [0.5, '#a97438'], [1, '#58371a']); c.beginPath(); c.moveTo(X(39.6), Y(BR + 0.5)); c.lineTo(X(45.6), Y(BR + 0.05)); c.quadraticCurveTo(X(46.6), Y(BR - 0.1), X(46.7), Y(BR - 0.9)); c.lineTo(X(45.9), Y(BR - 0.9)); c.quadraticCurveTo(X(45.7), Y(BR - 0.75), X(45.2), Y(BR - 0.75)); c.lineTo(X(39.6), Y(BR - 0.35)); c.closePath(); c.fill();
+    if (q.flow > 0.02) { const k = Math.min(1, q.flow), sx = X(46.35), wd = u * (0.18 + 0.42 * k); c.fillStyle = `rgba(196,236,238,${0.35 + 0.5 * k})`; c.beginPath(); c.moveTo(sx - wd, Y(BR - 0.8)); c.quadraticCurveTo(sx + u * 0.2 - wd * 0.6, (Y(BR) + lv) / 2, sx + u * 0.3 - wd * 0.7, lv); c.lineTo(sx + u * 0.3 + wd * 0.7, lv); c.quadraticCurveTo(sx + u * 0.2 + wd * 0.6, (Y(BR) + lv) / 2, sx + wd, Y(BR - 0.8)); c.fill(); c.strokeStyle = `rgba(240,252,250,${0.6 * k})`; c.lineWidth = u * 0.1; c.beginPath(); c.ellipse(sx + u * 0.3, lv, u * (0.9 + 0.5 * Math.sin(W.t * 9)), e * 0.35, 0, 0, TAU); c.stroke(); }
+
+    if (q.mark > 0.01) { const y = b - J.dy(W.iron.weight) * u; c.globalAlpha = q.a * q.mark; c.fillStyle = '#ff8a5e'; c.fillRect(x - u * 0.6, y - u * 0.14, w + u * 1.2, u * 0.28); c.globalAlpha = q.a; K.tag('mk', W.iron.weight > F.IRON + 1 ? '= boat + cargo' : '= the iron', x + w / 2, y - m * 0.86, { op: q.mark * lab * (1 - K.smooth(35.5, 37, W.iron.weight)) * (1 - K.smooth(0.12, 0.5, (y - lv) / m)), color: '#ffb596', size: S.portrait ? '.85rem' : '.9rem' }); }
+    c.restore(); if (q.num > 0.01) K.tag('jn', num(N) + ' N', X(51.5), Y(-2.5), { op: q.num * lab * q.a, color: C.water, size: '1.15rem' }); };
+
+  const balAt = () => W.bal.h + F.LUMP.h + 13 + 2.4;
+  const drawBalance = (c, X, Y, u, S, lab) => { const B = W.bal, x = X(20), y0 = TB + balAt(), R = B.read; c.save(); c.globalAlpha = B.a; const ln = (a, b, w, col) => { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(x, a); c.lineTo(x, b); c.stroke(); };
+    ln(-10, Y(y0 + 9.6), u * 0.16, '#c9b48c'); if (!B.cut) ln(Y(y0 - 2.0), Y(TB + W.iron.y + F.LUMP.h + (VP[1] - TB - W.iron.y - F.LUMP.h) * 0.068), u * 0.14, '#e9dcc0'); else ln(Y(y0 - 2.0), Y(y0 - 4.0), u * 0.14, '#e9dcc0');
+    c.strokeStyle = '#d9d4c6'; c.lineWidth = u * 0.3; c.lineCap = 'round'; c.beginPath(); c.arc(x, Y(y0 - 1.5), u * 0.55, -Math.PI * 0.5, Math.PI * 0.9); c.stroke(); ln(Y(y0 + 0.2), Y(y0 - 1), u * 0.3, '#b9b4a6'); c.beginPath(); c.arc(x, Y(y0 + 9.2), u * 0.7, 0, TAU); c.stroke();
+    c.save(); c.translate(x, Y(y0)); c.scale(1.5, 1); const Z = (y) => -y * u; c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = u * 0.8 * S.dpr; c.fillStyle = lg(c, -2.1 * u, 0, 2.1 * u, 0, [0, '#e8c68c'], [0.35, '#b98a4a'], [1, '#5f421d']); rr(c, -2.1 * u, Z(8.6), 4.2 * u, 8.6 * u, 0.7 * u); c.fill(); c.shadowColor = 'transparent'; c.fillStyle = lg(c, 0, Z(8), 0, Z(0), [0, '#fffaf0'], [1, '#ddd2ba']); rr(c, -1.7 * u, Z(8.1), 3.4 * u, 7.6 * u, 0.4 * u); c.fill(); c.strokeStyle = '#3a3128'; for (let i = 0; i <= 10; i++) { const y = Z(7.4 - i * 0.62); c.lineWidth = u * (i % 2 ? 0.06 : 0.11); c.beginPath(); c.moveTo(1.55 * u, y); c.lineTo(u * (i % 2 ? 0.95 : 0.5), y); c.stroke(); }
+    c.strokeStyle = '#8b8577'; c.lineWidth = u * 0.13; c.beginPath(); const py = 7.4 - R / 25 * 6.2; for (let i = 0; i <= 60; i++) { const k = i / 60; c.lineTo(u * (-0.65 + 0.42 * Math.sin(k * 44)), Z(7.9 - (7.9 - py) * k)); } c.stroke(); c.fillStyle = C.red; c.beginPath(); c.moveTo(-1.3 * u, Z(py) - u * 0.2); c.lineTo(1.5 * u, Z(py) - u * 0.04); c.lineTo(1.5 * u, Z(py) + u * 0.04); c.lineTo(-1.3 * u, Z(py) + u * 0.2); c.fill(); c.restore(); c.restore();
+    K.tag('bn', num(R) + ' N', x + 6.2 * u, Y(y0 + 4.4), { op: lab * B.a, ax: 0, color: C.sun, size: '1.15rem' }); };
+
+  const seaFlat = (c, S, g, v) => { const rise = v.near ? -F.markY(12.5, W.salt) * NEAR : 0; const X = (x) => g.ox + x * g.U, Y = (y) => g.oy + y * g.U; c.fillStyle = lg(c, 0, Y(-0.6), 0, Y(0), [0, '#17323b'], [0.6, '#566a6b'], [1, '#b5855c']); c.fillRect(0, 0, S.w, Math.max(0, Y(0))); c.fillStyle = lg(c, 0, Y(0), 0, Y(1.2), [0, '#3a9488'], [0.3, '#12565d'], [1, '#062a33']); c.fillRect(0, Y(0), S.w, S.h); if (!v.near) { c.fillStyle = lg(c, 0, Y(0.86), 0, Y(1.3), [0, 'rgba(70,104,84,0)'], [0.3, '#466854'], [1, '#6d8260']); c.fillRect(0, Y(0.86), S.w, S.h); }
+    if (v.hull > 0.01) { const k = v.near ? 1.7 : 1, q = (x, y) => [X((x + (v.near ? -0.62 : 0)) * 1), Y(y * k - rise)]; c.globalAlpha = v.hull; const path = () => { c.beginPath(); c.moveTo(...q(-0.50, -0.80)); c.lineTo(...q(0, 0)); c.bezierCurveTo(...q(0.02, 0.12), ...q(-0.02, 0.15), ...q(-0.12, 0.18)); c.bezierCurveTo(...q(-0.36, 0.26), ...q(-0.34, 0.41), ...q(-0.06, 0.43)); c.bezierCurveTo(...q(0, 0.44), ...q(0, 0.48), ...q(0.03, 0.5)); c.lineTo(...q(1.6, 0.36)); c.lineTo(...q(1.6, -0.80)); c.closePath(); }; path(); c.save(); c.clip(); c.fillStyle = '#1b2a2c'; c.fillRect(0, 0, S.w, S.h); c.fillStyle = lg(c, 0, Y(-0.05), 0, Y(0.5 * k), [0, '#a8442c'], [0.35, '#7c3a28'], [1, '#2a2521']); c.fillRect(0, q(0, -0.05)[1], S.w, S.h); if (v.ghost) { c.fillStyle = `rgba(178,226,230,${0.8 * v.ghost})`; c.fillRect(0, Y(0), S.w, S.h); }
+      if (v.near) { c.fillStyle = '#efe6d0'; c.font = `700 ${NEAR * g.U * 0.55}px Arial, sans-serif`; for (let i = 10; i < 16; i++) { const y = Y(F.markY(i, W.salt) * NEAR); c.fillText(i, X(0.02), y); c.fillRect(X(-0.06), y - 2, NEAR * g.U, 3); for (let j = 1; j < 5; j++) c.fillRect(X(-0.06), y - j * NEAR * g.U / 5, NEAR * g.U * 0.2, 2); } } c.restore(); c.globalAlpha = 1; }
+    c.fillStyle = 'rgba(20,90,95,.35)'; c.fillRect(0, Y(0), S.w, S.h); c.fillStyle = 'rgba(230,246,232,.8)'; c.fillRect(0, Y(0) - 1.5, S.w, 3); };
+  const tankFlat = (c, S, g) => { const u = g.u, X = (x) => g.ox + x * u, Y = (y) => g.oy - y * u; c.fillStyle = lg(c, 0, 0, S.w, S.h, [0, '#14201f'], [1, '#2c3c39']); c.fillRect(0, 0, S.w, S.h); c.fillStyle = lg(c, 0, Y(5), 0, Y(-4), [0, '#4d2f19'], [1, '#6e4526']); c.fillRect(0, Y(5), S.w, S.h); c.fillStyle = '#25160c'; c.fillRect(0, Y(-4), S.w, S.h); c.fillStyle = '#3a2314'; c.fillRect(X(-1.6), Y(TB - 0.6), 43.2 * u, (TB - 1) * u); c.fillStyle = lg(c, 0, Y(BR), 0, Y(TB), [0, '#4fb0a4'], [0.4, '#22757a'], [1, '#124d58']); c.fillRect(X(0), Y(BR), TW * u, WH * u); c.fillStyle = '#8d8a62'; c.beginPath(); c.moveTo(X(0), Y(TB)); c.lineTo(X(3.2), Y(TB + 5.9)); c.lineTo(X(36.8), Y(TB + 5.9)); c.lineTo(X(TW), Y(TB)); c.fill(); c.strokeStyle = 'rgba(200,236,226,.7)'; c.lineWidth = Math.max(1.5, u * 0.3); c.strokeRect(X(-0.2), Y(BR + 1), 40.4 * u, 29 * u); };
+  const steelFlat = (c, bx, by, u, o, I) => { const y1 = o.h - o.t * (1 - I.open), k = Math.hypot(o.h, (o.a - o.b) / 2) / o.h, w = (y) => o.width(y) / 2, tr = (a, b, ya, yb) => { c.moveTo(-b * u, -ya * u); c.lineTo(-a * u, -yb * u); c.lineTo(a * u, -yb * u); c.lineTo(b * u, -ya * u); c.closePath(); }; c.save(); c.globalAlpha = I.a; c.translate(bx, by); c.rotate(-I.tilt); c.fillStyle = I.foil ? '#c9d2d2' : lg(c, 0, -o.h * u, 0, 0, [0, '#b9b2a6'], [1, '#7d6457']); c.beginPath(); tr(w(o.h), w(0), 0, o.h); c.fill(); if (y1 > o.t) { c.fillStyle = I.foil ? '#87908f' : I.open > 0.5 ? '#4a3f37' : '#2b2724'; c.beginPath(); tr(w(y1) - o.t * k, w(o.t) - o.t * k, o.t, y1); c.fill(); if (I.flood > 0.8) { c.fillStyle = `rgba(40,130,134,${0.6 * K.smooth(0.8, 1, I.flood)})`; c.fill(); } } if (I.hole > 0.1) { c.fillStyle = '#1d6a70'; c.fillRect((3.4 - 0.6 * I.hole) * u, -o.t * 1.3 * u, 1.2 * I.hole * u, o.t * 1.5 * u); } c.restore(); };
+
+  const gripAt = (d) => { const o = W.iron.shape; return { x: W.iron.x + d * (o.a / 2 + 1.8), y: TB + W.iron.y + o.h * 0.82 }; };
+  const SLOT = [[0, 0], [-4.8, 0], [4.8, 0], [-2.4, 4.4], [2.4, 4.4]], crateAt = (b) => (b.st === 'hook' ? { x: W.hook.x, y: BR + 8.6 + W.hook.up * 22 } : { x: b.x, y: b.y });
+  const load = () => { const n = W.crates.filter((b) => b.st === 'in').length, I = W.iron; I.weight = (I.foil ? 1.2 : F.IRON) + n * F.CRATE; I.solid = F.STEEL + n * F.CRATE_V; return n; };
+  const shapeIron = () => { const I = W.iron; I.shape = I.foil ? FOIL : F.hull(I.s, I.open); };
+  const FOIL = { a: 20, b: 15, h: 5, t: 0.14, open: 1, width: (y) => 15 + y };
+  const nextCrate = () => { if (W.crates.some((b) => b.st === 'hook') || W.crates.length > 5) return; W.crates.push({ st: 'hook', x: 0, y: 0, v: 0 }); W.hook.up = 1; K.to(W.hook, { up: 0 }, 0.9, null, K.ease.out); };
+  const thud = () => { K.tone(150, 0.16, { type: 'triangle', gain: 0.16, to: 70 }); }, plop = (k = 1) => { K.tone(620, 0.09, { gain: 0.09 * k, to: 240 }); K.tone(300, 0.2, { gain: 0.1 * k, to: 120, at: 0.05 }); };
+
+  const view = (k, cam, from, sec = 1.2) => { const same = W.at === k && (k !== 'sea' || !!cam.near === !!W.sea.near), first = from < 0 || !W.at, o = k === 'sea' ? W.sea : W.cam; if (first || !same) { if (!first) { W.old = { k: W.at, v: { ...(W.at === 'sea' ? W.sea : W.cam) } }; W.cut = 0; K.to(W, { cut: 1 }, 1.15, () => { W.old = null; }, K.ease.io); K.tone(180, 0.9, { type: 'sine', gain: 0.05, to: 420 }); } else W.old = null; K.stop(o); Object.assign(o, { near: 0 }, cam); W.at = k; } else K.to(o, cam, sec); W.lab = 0; K.later(first ? 0.1 : same ? 0.55 : 1.0, () => K.to(W, { lab: 1 }, 0.4)); };
+  const SEA = { x: 0, y: 0, z: 1, pz: 1.08, pd: 0, fx: 0.575, qx: 0.575, px: 0.6, hull: 1, ghost: 0 };
+  const calmDown = () => { W.auto = null; W.hold = false; W.pump = null; };
+
+  const free = (fn) => { if (W.drum.held || W.bal.held) K.later(0.2, () => free(fn)); else fn(); };
+  const setup = (want) => { const a = { drum: W.drum, iron: W.iron, jar: W.jar, hook: W.hook, bal: W.bal, egg: W.egg }; for (const n in a) K.to(a[n], { a: want[n] ? 1 : 0 }, 0.45); K.to(W, { arr: want.arr ? 1 : 0, grip: want.grip ? 1 : 0, glow: 1 }, 0.5); K.to(W.jar, { mark: want.mark ? 1 : 0, num: want.num ? 1 : 0 }, 0.5); if (want.iron !== 'keep' && want.iron) { W.crates = []; Object.assign(W.iron, { foil: 0, x: 20, tilt: 0, flood: 0, hole: 0, v: 0, open: 0, s: 0, weight: F.IRON, solid: F.STEEL }, want.iron); K.stop(W.iron); W.iron.a = 1; shapeIron(); } W.live = want.live || ''; };
+
+  K.lesson({
+    setup: () => { W = { t: 0, at: '', sea: { ...SEA }, cam: { ...G3 }, cut: 1, old: null, lab: 1, arr: 0, sup: 0, grip: 0, rip: 0, glow: 1, salt: 0, live: '', nail: { x: -0.2, y: -0.115, v: 0, rot: 0.25, a: 0, st: 'hang' }, sub: { x: 0.2, y: 0.2, a: 0, tilt: 0 }, drum: { x: 24, y: WH, v: 0, a: 0, held: false }, iron: { s: 0, open: 0, x: 20, y: 0, v: 0, flood: 0, tilt: 0, weight: F.IRON, solid: F.STEEL, a: 0, foil: 0 }, jar: { v: 0, flow: 0, a: 0, mark: 0, num: 0 }, hook: { x: 37, a: 0, up: 0 }, bal: { h: 28.5, read: F.IRON, a: 0, cut: false }, egg: { x: 20, y: 0, a: 0 }, crates: [] }; shapeIron(); return W; },
+    gl: (G) => { P = null; if (!G) return; T.ca = rep(G, G.tex(caustic(), 512, 512)); T.num = G.tex(marks()); T.sh = G.tex(shore()); T.wall = G.tex(wallArt()); const win = [-0.78, -0.62, 1.32, 0.42]; T.hull = clampS(G, G.bake(hullShader, 2048, 1024, { uEye: [-20, 12.5, -55], uDir: [0.6, 0, 1], uWinR: win, uF: 2.3, uFine: 0, uNum: T.num })); P = { sea: G.prog(seaShader), tank: G.prog(tankShader), steel: G.prog(steelShader), sub: G.prog(subShader), hr: [win[0] + 0.46, win[1], win[2] + 0.46, win[3]], hr2: [-1.15, -0.72, 0.77, 0.58] };
+      T.near = clampS(G, G.bake(hullShader, 2048, 1024, { uEye: [-6, 12.5, -22], uDir: [0.5, 0, 1], uWinR: P.hr2, uF: 3, uFine: 1, uNum: T.num }));
+
+      const gl = G.gl, dot = { x: 0, y: 0, w: 2, h: 2 }; gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, gl.canvas.width, gl.canvas.height);
+      [false, true].forEach((mix) => { G.draw(P.sea, dot, { uU: 900, uHR: P.hr, uCut: [0, 0, 0, 0], uHt: T.hull, uCa: T.ca, uSh: T.sh, uNear: 1, uHull: 1, uCalm: 1, uWl: 0.006 }, mix); G.draw(P.tank, dot, { uU: 20, uVP: VP, uCut: [0, 0, 0, 0], uShade: [20, 5, 1], uWall: T.wall, uCa: T.ca, uGlow: 1 }, mix); G.draw(P.steel, dot, { uRO: [0, 0], uP: [0, 0], uV: [9, 9], uS: [7, 7, 3, 1], uTone: [0.7, 0.7, 0.7], uU: 20, uA: 1, uCa: T.ca, uCut: [0, 0, 0, 0] }, mix); G.draw(P.sub, dot, { uRO: [0, 0], uP: [0, 0], uO: [0, 0], uU: 900, uL: 600, uA: 1, uH: 900, uCa: T.ca, uCut: [0, 0, 0, 0] }, mix); });
+      gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); },
+    update: (W, dt, t) => { W.t = t; const n = W.nail, I = W.iron, D = W.drum; moveBits(dt); W.sup = K.lerp(W.sup, I.y === 0 && I.weight > F.force(I, WH) ? 1 : 0, Math.min(1, dt * 9));
+
+      if (n.st === 'hang') { n.rot = 0.22 + Math.sin(t * 1.5) * 0.10; } else if (n.st === 'fall') { const wet = n.y > 0.02, was = n.y; n.v += (wet ? (0.30 - n.v) * 3.2 : 2.6) * dt; n.y += n.v * dt; n.rot = wet ? K.lerp(n.rot, 0.55 + 0.5 * Math.sin(t * 2.1), dt * 2) : n.rot; if (wet) n.x += Math.sin(t * 2.1) * 0.028 * dt; if (was <= 0.02 && wet) { spray('sea', 'drop', n.x, 0.0, 14, 0.05); spray('sea', 'bub', n.x, 0.05, 16, 0.05); plop(); n.v = Math.min(n.v, 0.7); } if (wet && Math.random() < dt * 9) spray('sea', 'bub', n.x, n.y - 0.03, 1, 0.02); if (n.y >= 1.03) { n.y = 1.03; n.st = 'rest'; n.v = 0; K.to(n, { rot: 1.48 }, 0.45, null, K.ease.out); spray('sea', 'sand', n.x, 1.05, 14, 0.10); thud(); } if (W.follow) W.sea.y = K.lerp(W.sea.y, K.clamp(n.y - 0.30, 0, 0.5), 1 - Math.exp(-dt * 3.2)); }
+
+      if (D.a > 0.5 && !D.held) { const o = { shape: F.DRUM, y: D.y, v: D.v, weight: 2, solid: 0 }; F.step(o, dt, WH); D.y = o.y; D.v = o.v; }
+
+      if (I.a > 0.01 && W.live !== 'bal') { shapeIron(); const was = I.y, wet = I.y < WH; const vin = I.v; F.step(I, dt, WH); if (!wet || (was >= WH && I.y < WH)) { if (I.y < WH && was >= WH) { spray('tank', 'drop', I.x, BR, 14, 5); spray('tank', 'bub', I.x, BR - 2, 12, 4); plop(); W.rip = 1.4; } } if (I.y === 0 && vin < -3) { spray('tank', 'sand', I.x - I.shape.b * 0.6, TB + 0.6, 6, 3); spray('tank', 'sand', I.x + I.shape.b * 0.6, TB + 0.6, 6, 3); thud(); } if (I.flood > 0 && I.flood < 1) { I.hole ? spray('tank', 'bub', I.x + 3.4, TB + I.y + 0.8 + 3.4 * Math.sin(I.tilt), 1, 1.2) : spray('tank', 'bub', I.x + (Math.random() - 0.5) * 14, TB + I.y + 5, 1, 6); I.tilt = K.lerp(I.tilt, I.hole ? -0.10 : 0.16, dt * 1.4); } if (I.flood >= 1) I.tilt = K.lerp(I.tilt, I.y < 0.5 ? 0 : I.hole ? -0.07 : 0.1, dt * 1.6); W.rip = Math.max(W.rip, Math.min(1, Math.abs(I.v) * 0.09)); }
+      if (W.live === 'bal') { const B = W.bal; if (!B.cut) { I.y = B.h; I.v = 0; } else { F.step(I, dt, WH); if (I.y === 0 && !B.hit) { B.hit = true; spray('tank', 'sand', I.x, TB + 0.6, 12, 5); thud(); } } B.read = K.lerp(B.read, B.cut ? 0 : F.IRON - F.force(I, WH), Math.min(1, dt * 9)); }
+
+      if (W.live === 'pull') { const free = I.y + I.shape.h - WH; if (!I.lid && I.s > 0.84 && free > 1.7 && Math.abs(I.v) < 3) { I.lid = 1; K.to(I, { open: 1 }, 1.5); K.tone(420, 0.5, { type: 'triangle', gain: 0.07, to: 640 }); } if (I.lid && I.s < 0.8) { I.lid = 0; K.to(I, { open: 0 }, 0.35); }
+        if (I.y === 0) I.land = 1; if (I.land && !I.up && I.y > 0.25) { I.up = 1; spray('tank', 'sand', I.x - I.shape.b * 0.4, TB + 0.5, 9, 5); spray('tank', 'sand', I.x + I.shape.b * 0.4, TB + 0.5, 9, 5); spray('tank', 'bub', I.x, TB + 0.8, 10, I.shape.b); K.to(W, { glow: 2.3 }, 1.4, () => K.to(W, { glow: 1.35 }, 3)); [196, 294, 392].forEach((f, i) => K.tone(f, 1.8, { gain: 0.06, at: i * 0.22 })); K.to(W.cam, G5, 3.2); } if (I.up && I.y === 0 && I.s < 0.6) I.up = 0; }
+
+      const vol = D.a > 0.5 ? F.volume(F.DRUM, WH - D.y) : I.a > 0.5 ? F.force(I, WH) / F.push(1) : 0, dv = vol - W.jar.v; W.jar.v = Math.abs(dv) < 160 ? vol : W.jar.v + dv * Math.min(1, dt * 14); W.jar.flow = K.lerp(W.jar.flow, K.clamp(dv / 90), Math.min(1, dt * 10)); W.rip = Math.max(0, W.rip - dt * 0.8);
+
+      W.crates.forEach((b) => { if (b.st !== 'drop') return; b.v -= 60 * dt; b.y += b.v * dt; const s = SLOT[b.slot], fl = TB + I.y + I.shape.t + s[1]; b.x += (I.x + s[0] - b.x) * Math.min(1, dt * 12); if (b.y <= fl) { b.st = 'in'; b.x = s[0]; b.y = s[1]; I.v -= 5; load(); thud(); W.rip = 1; K.later(0.5, nextCrate); } });
+      if (I.foil && I.a > 0.5) I.tilt = Math.sin(t * 0.9) * 0.018; else if (I.a > 0.5 && !I.flood && I.shape.open > 0.5) I.tilt = Math.sin(t * 1.1) * 0.006;
+    },
+    draw: (W, S, G, t) => { const f = (k, v, cut) => { const c = S.ctx; c.save(); if (cut[3]) { c.beginPath(); if (cut[3] > 0) c.rect(0, cut[0], S.w, S.h); else c.rect(0, -10, S.w, cut[0] + 10); c.clip(); } (k === 'sea' ? drawSea : drawTank)(S, P ? G : null, t, v, cut); c.restore(); }; if (W.old && W.cut < 1) { const y = K.lerp(S.h + 40, -40, W.cut), z = Math.max(6, S.h * 0.016), q = 9 / S.w * (S.portrait ? 0.8 : 1.6); f(W.old.k, W.old.v, [y, z, q, -1]); f(W.at, W.at === 'sea' ? W.sea : W.cam, [y, z, q, 1]); } else f(W.at || 'sea', W.at === 'tank' ? W.cam : W.sea, [0, 0, 0, 0]); },
+    scenes: [
+      { h: 'One iron nail, one steel ship', p: 'Grab the nail, hold it over the water and let go.', min: 1, say: 'Don’t explain anything yet. Ask one student to let go of the nail while the class follows it down. Then ask: how heavy is the nail? How heavy is the ship? Which one sank? This ship weighs 60,000 tonnes with its cargo. Write the students’ questions on the board in their own words.',
+        enter: (W, from) => { calmDown(); view('sea', { ...SEA }, from); Object.assign(W.nail, { x: -0.2, y: -0.115, v: 0, a: 1, st: 'hang' }); K.to(W.sub, { a: 0 }, 0.3); W.follow = true; W.live = ''; }, leave: (W) => { W.follow = false; if (W.nail.st !== 'rest') Object.assign(W.nail, { st: 'rest', y: 1.03, rot: 1.48 }); },
+        ui: (ui, W) => { let b; const a = ui.live((w) => (w.nail.st === 'rest' ? 'The nail weighs only a few grams, and it sank. The ship above it weighs <b style="white-space:nowrap">60,000 tonnes</b>, and it floats.' : w.nail.st === 'fall' ? 'Watch it go.' : '')); b = ui.buttons([{ text: 'Drop it again', on: (w) => { Object.assign(w.nail, { a: 0 }); K.to(w.sea, { y: 0 }, 1.1, () => { Object.assign(w.nail, { x: -0.2, y: -0.115, v: 0, st: 'hang' }); K.to(w.nail, { a: 1 }, 0.3); }); w.nail.st = 'back'; } }])[0]; b.parentNode.hidden = true; ui.tasks([{ text: 'Let the nail sink to the seabed', hold: 0.3, test: (w) => w.nail.st === 'rest', done: () => { b.parentNode.hidden = false; ui.reveal(b); } }]); a.parentNode.append(b.parentNode); } },
+      { h: 'So why doesn’t the ship sink?', p: 'Take a guess first. Soon you will test it yourself.', min: 1, say: 'Have everyone choose first, count hands, and write the numbers in a corner of the board. Don’t give the answer yet. “Air” is usually the favorite. You could ask: can air hold up 60,000 tonnes?',
+        enter: (W, from) => { calmDown(); view('sea', { ...SEA, y: 0.16, z: 0.74, pz: 0.74, pd: 0.08, fx: 0.62, qx: 0.62, px: 0.6 }, from, 1.6); Object.assign(W.nail, { st: 'rest', y: 1.03, rot: 1.48, a: 1 }); K.to(W.sub, { a: 0 }, 0.3); W.live = ''; }, ui: (ui) => ui.guess('why', GUESS) },
+      { h: 'Push an empty drum underwater', p: '', min: 3, say: 'Ask one student to push slowly and another to read out both numbers. At first only ask “what do you see?” Wait until they say “the two numbers are the same”, and then tell them this is Archimedes’ principle. Once the drum is completely under, pushing deeper changes nothing, because it no longer pushes aside any more water.',
+        enter: (W, from) => { calmDown(); view('tank', { ...G3 }, from); setup({ drum: 1, jar: 1, num: 1, live: 'drum' }); if (W.drum.a < 0.5) Object.assign(W.drum, { y: WH + 5, v: 0 }); W.drum.held = false; W.deep = 0; W.two = 0; },
+        ui: (ui, W) => { let q, box, r; const p = ui.p('A tank full to the brim, and an empty iron drum with its lid shut tight. The dial on the drum shows <b>how hard the water pushes up</b>. The scale under the jar shows <b>the weight of the water pushed out</b>.'); ui.tasks([{ text: 'Hold the drum and push it down until it is just under', after: 'The more of it is under, the harder the push', hold: 0.1, test: (w) => { if (w.drum.held && w.drum.y + 11 <= WH) w.deep = 1; return w.deep; } }, { text: 'Push deeper. Do the numbers still change?', after: 'Once it is all the way under, they stop changing', hold: 0.5, test: (w) => w.drum.held && w.drum.y + 11 <= WH - 6 }], () => free(() => { q.hidden = box.hidden = false; ui.reveal(box); }));
+          q = ui.p('How do the two numbers compare?'); box = ui.buttons([{ text: 'Always the same', on: () => { box.hidden = q.hidden = p.hidden = true; r.innerHTML = 'The water pushes up with a force <b>equal to the weight of the water you push aside</b>. This push is called buoyancy, or the buoyant force.<br>It is known as Archimedes’ principle: buoyant force = weight of the water displaced.'; r.hidden = false; K.sfx.ok(); ui.reveal(r); } }, { text: 'Different', on: () => { p.hidden = true; r.innerHTML = 'Push it down again, stop wherever you like, and read out both numbers.'; r.hidden = false; ui.reveal(r); } }])[0].parentNode; r = ui.p(''); q.hidden = box.hidden = r.hidden = true; } },
+      { h: 'Same iron, stretched open', p: 'A solid block of iron, cut open so you can see inside. Grab both sides and pull slowly. It becomes hollow. No iron is added and none is taken away.', min: 4, say: 'Take this page slowly. Have students watch the water in the jar and the red line, which marks “water that weighs as much as the iron”. The moment the water reaches the line, the iron leaves the bottom by itself. Ask: did the iron get lighter? No. The arrow “Weight 20 N” never changed. What changed is how much water it pushes aside. While it sits on the bottom there is a gray arrow: that is the floor of the tank holding it up. The more buoyancy there is, the less the floor has to push, and when that reaches zero the iron lifts off. The inside is just empty space. It is not air pulling it up.',
+        enter: (W, from) => { calmDown(); view('tank', { ...G4 }, from); setup({ iron: { s: 0, y: WH + 9, x: 21.5 }, jar: 1, mark: 1, arr: 1, grip: 1, live: 'pull' }); Object.assign(W.iron, { lid: 0, up: 0, land: 0 }); },
+        ui: (ui, W) => { const m = {}; ui.tasks([{ text: 'Pull until it leaves the bottom by itself', after: 'It came up by itself', hold: 0.6, test: (w) => w.iron.up && w.iron.y > 1.5, done: () => { m.a.hidden = false; ui.reveal(m.a); } }, { text: 'Keep pulling until it is a boat', after: 'An iron boat', hold: 0.5, test: (w) => w.iron.open > 0.98 && w.iron.y > 5, done: () => { m.a.hidden = true; m.b.hidden = false; ui.reveal(m.b); } }]); m.a = ui.p('As soon as the water in the jar passes the red line, <b>the water pushed aside weighs more than the iron</b>, and up it comes.'); m.b = ui.p('The top is already above the water. Take off the lid and it is a boat. Stretch it further and no more water goes into the jar.'); m.a.hidden = m.b.hidden = true; } },
+      { h: 'Load the boat', p: 'Each crate weighs 5 N. Drag one in. How much lower does the boat sit, and how much more water is in the jar?', min: 3, say: 'Before each crate, have students predict what the jar will read, in newtons. Stop after the third crate and ask: can it take one more? The fourth brings water over the side. Once the boat has sunk, look at the jar: the water pushed aside has suddenly dropped, so there is not enough buoyancy, and the floor of the tank holds up the rest.',
+        enter: (W, from) => { calmDown(); view('tank', { ...G5 }, from); const keep = W.iron.a > 0.5 && !W.iron.foil && !W.iron.flood && W.iron.shape.open > 0.9 && W.iron.y > 5; setup({ iron: { s: keep ? W.iron.s : 1, open: 1, y: keep ? W.iron.y : WH - 8.09, x: keep ? W.iron.x : 23.4 }, jar: 1, mark: 1, num: 1, arr: 1, hook: 1, live: 'load' }); K.to(W.iron, { s: 1, x: 23.4 }, 0.4); nextCrate(); },
+        ui: (ui, W) => { const inn = (w) => w.crates.filter((b) => b.st === 'in').length, m = {}; ui.tasks([{ text: 'Load two crates', after: 'Every extra 5 N pushes out 5 N more water', hold: 0.8, test: (w) => inn(w) >= 2 && (w.iron.flood > 0 || Math.abs(F.force(w.iron, WH) - w.iron.weight) < 0.25) }, { text: 'Keep loading until water comes over the side', after: 'Water poured in and it sank', hold: 0.6, test: (w) => w.iron.flood >= 1 && w.iron.y < 1, done: () => { m.a.hidden = false; m.b.hidden = false; ui.reveal(m.b); } }]); m.a = ui.p('Water filled the space inside. Now the boat pushes aside <b>far less water</b>, too little to hold it up.'); m.b = ui.buttons([{ text: 'Load it again', on: (w) => { w.crates = []; K.stop(w.iron); w.iron.flood = 0; w.iron.tilt = 0; w.iron.v = 0; w.iron.y = WH - 8.09; load(); nextCrate(); m.a.hidden = m.b.hidden = true; } }])[0].parentNode; m.a.hidden = m.b.hidden = true; } },
+      { h: 'From the river out to sea', p: '', min: 2, say: 'The numbers on the bow are draft marks, in meters. The bottom edge of a number that touches the water tells you how deep the ship sits. Have students guess before you drag the slider. The two arrows are equally long and never change: the ship is the same, so it needs the same buoyancy. A real ship this size rises only about thirty centimeters. Sailors can tell. People on shore can’t.',
+        enter: (W, from) => { calmDown(); W.salt = 0; view('sea', { ...SEA, near: 1, x: 0, y: -0.10, z: 0.95, pz: 1.04, fx: 0.765, qx: 0.885, px: 0.852 }, from); W.nail.a = 0; W.sub.a = 0; K.to(W, { arr: 1 }, 0.5); W.live = ''; },
+        ui: (ui, W) => { const r = ui.p('Seawater is salty, so a bucket of it weighs more than a bucket of river water. Will the ship ride higher or lower? Watch the draft marks.'); ui.slider({ label: 'Salt per kilogram of water', min: 0, max: 35, step: 1, value: 0, fmt: (v) => (v === 0 ? 'River water' : v === 35 ? 'Seawater, 35 g' : v + ' g'), on: (v) => { K.to(W, { salt: v }, 0.35, null, K.ease.out); } }); ui.live((w) => { const s = F.ship(w.salt); return `Draft <b>${s.draught.toFixed(2)}</b> m, water pushed aside <b>${(Math.round(s.m3 / 100) * 100).toLocaleString('en-US')}</b> m³`; }); ui.tasks([{ text: 'Take the ship from the river out to sea', after: `The ship rose ${Math.round((F.ship(0).draught - F.ship(35).draught) * 100)} cm`, hold: 0.7, test: (w) => w.salt > 34.5, done: () => { r.innerHTML = 'A liter of seawater weighs more, so the ship pushes aside fewer liters.<br>The buoyancy has not changed. It still equals the ship’s weight.'; ui.reveal(r); } }]); } },
+      { h: 'Does sunken iron get a push too?', p: 'A solid block of iron hangs from a spring scale. It weighs 20 N. Drag it down slowly into the water and watch the scale.', min: 3, say: 'Many people think “it sank, so there is no buoyancy”. Have students read the scale before the block enters the water, then again once it is fully under, work out the difference, and compare it with the scale under the jar. Then cut the string: the block still gets a 2.5 N push, but that can’t hold up 20 N. On the bottom, the floor supplies the other 17.5 N. Up and down are now equal, so it stays put.',
+        enter: (W, from) => { calmDown(); view('tank', { ...G7 }, from); setup({ iron: { s: 0, y: 28.5 }, jar: 1, num: 1, bal: 1, live: 'bal' }); Object.assign(W.bal, { h: 28.5, read: F.IRON, cut: false, hit: false, held: false }); W.crates = []; },
+        ui: (ui, W) => { const m = {}, less = num(F.push(F.STEEL)); ui.tasks([{ text: 'Lower the iron until it is fully underwater', after: `${less} N less: the weight of the water pushed aside`, hold: 0.5, test: (w) => w.bal.h < WH - F.LUMP.h - 0.4 }, { text: 'Go deeper. Does the number still change?', after: 'No, it pushes aside no more water', hold: 0.4, test: (w) => w.bal.h < 14.5, done: () => free(() => { m.b.hidden = false; ui.reveal(m.b); }) }]); m.b = ui.buttons([{ text: 'Cut the string', on: (w) => { w.bal.cut = true; m.b.hidden = true; K.to(w, { arr: 1 }, 0.5); K.later(2.2, () => { m.a.hidden = false; ui.reveal(m.a); }); } }])[0].parentNode; m.a = ui.p(`The water never stopped pushing up, but <b>${less} N can’t hold up 20 N</b>, so it sank. Now the floor supplies the other ${num(F.IRON - +less)} N.`); m.a.hidden = m.b.hidden = true; } },
+      { h: 'Hands off. Think it through', min: 3, say: 'There is nothing to drag on this page. Let students choose on their own first, then ask two who disagree to convince each other. After each answer, the picture acts it out. Key to question 2: the submarine’s size stays the same. What changes is its weight. Key to question 3: the water outside holds the ship up, not the air inside. When we loaded the boat we said “it pushes aside less water”, and here we say “the ship gets heavier”. These are the same thing. Count the water that got in as part of the outside water, and the ship pushes aside less. Count it as cargo, and the ship is heavier.',
+        enter: (W, from) => { calmDown(); W.quizFrom = from; }, ui: (ui) => ui.quizzes([
+          { q: 'An egg sits at the bottom of a glass of water. As you add salt, it slowly floats up. Why?', before: (W) => { view('tank', { ...G8 }, W.quizFrom); setup({ egg: 1 }); K.stop(W.egg); Object.assign(W.egg, { y: 0, a: 1 }); }, after: (W) => { K.to(W.egg, { y: 23.8 }, 3.6); }, options: [{ t: 'The salt made the egg lighter', why: 'It is still the same egg, with the same weight. Think again: what did change?' }, { t: 'The same volume of salt water weighs more', ok: true, why: 'The egg pushes aside as much water as before, but a liter of salt water weighs more. Now the push up is more than the egg’s weight.' }, { t: 'The salt added more water', why: 'More water in the glass doesn’t help. The sea is huge, and a nail still sinks. Think again: how is salt water different from fresh water?' }] },
+          { q: 'A submarine is floating at the surface and wants to dive. What should it do?', before: (W) => { view('sea', { ...SEA, y: 0.0, z: 0.86, pz: 0.86, hull: 0, fx: 0.62, qx: 0.62, px: 0.5 }, 0); W.nail.a = 0; K.stop(W.sub); Object.assign(W.sub, { a: 1, x: K.S.portrait ? 0 : 0.10, y: 0.082, tilt: 0 }); W.arr = 0; }, after: (W) => { K.to(W.sub, { tilt: -0.07 }, 1.2); K.to(W.sub, { y: K.S.portrait ? 0.4 : 0.5 }, 4, () => K.to(W.sub, { tilt: 0 }, 1)); for (let i = 0; i < 5; i++) K.later(0.15 + i * 0.35, () => spray('sea', 'bub', W.sub.x, W.sub.y - 0.06, 7, 0.4)); }, options: [{ t: 'Make itself a bit smaller', why: 'The hull is steel. Its size can’t change. Think again: what else could change?' }, { t: 'Let water into its tanks to get heavier', ok: true, why: 'Once it is fully under, the buoyancy stays the same. With water in its tanks it is heavier, too heavy to hold up, so down it goes.' }, { t: 'Turn off the engine', why: 'With the engine off, it just stops moving forward. Its weight and buoyancy are the same, so it still floats.' }] },
+          { q: 'A ship has a hole in its bottom and water keeps pouring in. Why does it sink?', before: (W) => { view('tank', { ...G8 }, 1); setup({ iron: { s: 1, open: 1, y: WH - 8.09 }, live: 'load' }); K.stop(W.egg); W.egg.a = 0; }, after: (W) => { thud(); K.to(W.iron, { hole: 1 }, 0.25); K.to(W.iron, { flood: 1 }, 3.2, null, K.ease.lin); }, options: [{ t: 'The air escapes, so nothing is lifting it', why: 'Air can’t lift a steel ship. The water outside holds it up. Think again: once water gets in, how much do the ship and that water weigh together?' }, { t: 'The water inside makes it too heavy', ok: true, why: 'The ship and the water inside get heavier, until they weigh more than the biggest push the water outside can give. You could also say: water takes up the space inside, so the ship pushes aside less. It means the same thing.' }, { t: 'Anything with a hole in it sinks', why: 'Drill a hole in a plank and it still floats. Think again: once water gets in, what changes?' }] }]) },
+      { h: 'Tell it to someone', min: 2, free: true, say: 'Put students in pairs to explain in their own words why the nail sinks and the steel ship doesn’t. Explain first, then press the button to see the picture. If they bring up the weight of the water pushed aside, they have got it. Then go back to the votes in the corner of the board. The pale blue areas are the water that the ship and the nail each push aside. The ship’s share weighs as much as the whole ship. The nail’s tiny share weighs less than the nail. To go further: if you count the air inside as well, the ship as a whole is, on average, lighter than water. That is the same idea as today’s.',
+        enter: (W, from) => { calmDown(); view('sea', { ...SEA, y: 0.16, z: 0.74, pz: 0.74, pd: 0.08, fx: 0.62, qx: 0.62, px: 0.6 }, from, 1.6); Object.assign(W.nail, { st: 'rest', x: -0.2, y: 1.03, rot: 1.48, a: 1 }); K.to(W.sub, { a: 0 }, 0.3); W.arr = 0; W.live = ''; },
+        ui: (ui) => { const g = K.mem('why'), q = ui.p('In your own words: why does the nail sink, and why doesn’t the steel ship?'), out = [ui.p('The ship pushes aside a huge block of water that weighs <b>exactly as much</b> as the whole ship, so the water can hold it up. The nail pushes aside too little water to be held up.')]; if (g != null) out.push(ui.p('Your first guess was “' + GUESS[g] + '”. ' + ['The air isn’t lifting the ship. It keeps the space open, so the ship can push aside more water.', 'Size isn’t the key. A solid block of iron sinks no matter how big it is. What counts is the weight of the water pushed aside.', 'A wide bottom does push aside more water, but what counts is how much is pushed aside, not how far the weight is spread.', 'You were right. Now you can say why.'][g], 'sub')); out.forEach((e) => { e.hidden = true; }); const b = ui.buttons([{ text: 'I’ve explained it. Show me', on: (w) => { b.hidden = q.hidden = true; out.forEach((e) => { e.hidden = false; }); ui.reveal(out[0]); K.to(w.sea, { ghost: 1 }, 1.8); } }])[0].parentNode; } },
+      { h: 'Build a boat from foil', min: 1, free: true, say: 'Safety: use a shallow bowl on a steady table with an adult nearby, and wipe up spills right away. For a fair test, the sheets must be the same size. Squeeze the foil ball really tight. If there are gaps inside, it will float, and that is a good thing to discuss: how could you make it sink? See whose boat carries the most, then work out how much water that boat pushed aside.',
+        enter: (W, from) => { calmDown(); view('tank', { ...G8, y: 27, h: 40 }, from); setup({ iron: { foil: 1, s: 1, open: 1, y: WH - 3 }, live: 'load' }); W.iron.weight = 4.6; W.sub.a = 0; },
+        ui: (ui) => { ui.p('Get some kitchen foil, some coins and a bowl of shallow water. Ask an adult to join you.'); ui.p('First fold a boat. Add coins one at a time. How many can it carry?'); ui.p('Then take another sheet the same size, crumple it into a ball, <b>squeeze it really tight</b> and put it in. What happens?'); } },
+    ],
+  });
+
+  const seaPt = (x, y) => { const g = W.sg || { ox: 0, oy: 0, U: 1 }; return { x: g.ox + x * g.U, y: g.oy + y * g.U }; }, tankPt = (x, y) => { const g = W.tg || { ox: 0, oy: 0, u: 1 }; return { x: g.ox + x * g.u, y: g.oy - y * g.u }; }, wx = (x) => (x - W.tg.ox) / W.tg.u, wy = (y) => (W.tg.oy - y) / W.tg.u, still = () => !W.old;
+  K.handle({ label: 'Iron nail, press the down arrow to let go', at: () => seaPt(W.nail.x, W.nail.y), r: () => (W.sg ? nailLen(K.S, W.sg) * 0.6 : 40), on: () => W.at === 'sea' && still() && W.follow && (W.nail.st === 'hang' || W.nail.st === 'hold') && W.nail.a > 0.5, start: () => { W.nail.st = 'hold'; K.sfx.tap(); }, move: (x, y) => { const g = W.sg, s = K.S.safe; W.nail.x = K.clamp((x - g.ox) / g.U, (s.x - g.ox) / g.U + 0.04, 0.5); W.nail.y = K.clamp((y - g.oy) / g.U, -0.2, -0.05); }, end: () => { if (W.nail.st === 'hold') { W.nail.st = 'fall'; W.nail.v = 0; } }, key: (dx, dy) => { if (dy > 0) { W.nail.st = 'fall'; W.nail.v = 0; } else W.nail.x = K.clamp(W.nail.x + dx * 0.02, -0.3, 0.5); } });
+  K.handle({ label: 'Empty iron drum, the up and down arrow keys also push it', at: () => tankPt(W.drum.x, TB + W.drum.y + 7.5), r: () => (W.tg ? W.tg.u * 7 : 40), on: () => W.at === 'tank' && still() && W.live === 'drum' && W.drum.a > 0.5, start: () => { W.drum.held = true; W.drum.v = 0; }, move: (x, y) => { const was = W.drum.y; W.drum.y = K.clamp(wy(y) - TB - 7.5, 3, WH + 3); W.rip = Math.max(W.rip, Math.min(0.9, Math.abs(was - W.drum.y) * 0.5)); }, end: () => { W.drum.held = false; W.drum.v = 0; }, key: (dx, dy) => { W.drum.held = true; W.drum.v = 0; W.drum.y = K.clamp(W.drum.y - dy * 1.2, 3, WH + 3); if (W.relax) W.relax(); W.relax = K.later(2.5, () => { W.drum.held = false; }); } });
+  const pull = (d) => (x) => { const a = 2 * (d * (wx(x) - W.iron.x) - 1.8); W.goalS = null; W.iron.s = K.clamp((a - F.LUMP.a) / (26 - F.LUMP.a), 0, 1); };
+  [1, -1].forEach((d) => K.handle({ label: (d > 0 ? 'Right side of the iron' : 'Left side of the iron') + ', the left and right arrow keys also pull it', at: () => { const p = gripAt(d); return tankPt(p.x, p.y); }, r: () => (W.tg ? Math.max(24, W.tg.u * 1.7) : 30), on: () => W.at === 'tank' && still() && W.live === 'pull' && W.grip > 0.5, start: () => { K.stop(W); W.grip = 1; W.lab = 1; }, move: pull(d), key: (dx) => { W.iron.s = K.clamp(W.iron.s + dx * d * 0.03, 0, 1); } }));
+  const inBoat = (b) => { const I = W.iron, y = b.y - TB - I.y; return Math.abs(b.x - I.x) < I.shape.a / 2 + 1.5 && y > -2; }, drop = (b) => { const used = W.crates.filter((q) => q.st === 'in' || q.st === 'drop').map((q) => q.slot), s = SLOT.findIndex((q, i) => used.indexOf(i) < 0); if (inBoat(b) && s >= 0 && !W.iron.flood) { b.slot = s; b.st = 'drop'; b.v = 0; } else { b.st = 'back'; K.to(b, { x: W.hook.x, y: BR + 8.6 }, 0.4, () => { b.st = 'hook'; }); } };
+  const held = () => W.crates.find((b) => b.st === 'held') || W.crates.find((b) => b.st === 'hook');
+  K.handle({ label: 'Crate, press the down arrow to put it in the boat', at: () => { const b = held(); if (!b) return { x: 0, y: 0 }; const p = crateAt(b); return tankPt(p.x, p.y + 2.2); }, r: () => (W.tg ? W.tg.u * 3 : 30), on: () => W.at === 'tank' && still() && W.live === 'load' && W.hook.a > 0.5 && W.hook.up < 0.3 && !W.iron.flood && !!held(), start: () => { const b = held(), p = crateAt(b); b.st = 'held'; b.x = p.x; b.y = p.y; }, move: (x, y) => { const b = held(); if (!b) return; b.x = K.clamp(wx(x), -2, 58); b.y = K.clamp(wy(y) - 2.2, BR - 6, 60); }, end: () => { const b = W.crates.find((q) => q.st === 'held'); if (b) drop(b); }, key: (dx, dy) => { const b = W.crates.find((q) => q.st === 'hook'); if (dy > 0 && b) { b.x = W.iron.x; b.y = BR + 8.6; drop(b); } } });
+  const grab = { start: () => { W.bal.held = true; }, end: () => { W.bal.held = false; } }, lower = (h) => { W.bal.h = K.clamp(h, 12.4, 28.6); };
+  K.handle({ label: 'Spring scale, the up and down arrow keys also move it', at: () => tankPt(20, TB + balAt() + 4.2), r: () => (W.tg ? W.tg.u * 5 : 40), on: () => W.at === 'tank' && still() && W.live === 'bal' && !W.bal.cut && W.bal.a > 0.5, ...grab, move: (x, y) => lower(wy(y) - TB - 4.2 - (balAt() - W.bal.h)), key: (dx, dy) => lower(W.bal.h - dy * 1.2) });
+  K.handle({ label: 'Block of iron, the up and down arrow keys also move it', at: () => tankPt(20, TB + W.bal.h + F.LUMP.h / 2), r: () => (W.tg ? W.tg.u * 3.4 : 30), on: () => W.at === 'tank' && still() && W.live === 'bal' && !W.bal.cut && W.bal.a > 0.5, ...grab, move: (x, y) => lower(wy(y) - TB - F.LUMP.h / 2), key: (dx, dy) => lower(W.bal.h - dy * 1.2) });
+})();
+</script>
+</body>
+</html>

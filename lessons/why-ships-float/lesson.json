@@ -35,7 +35,8 @@
   },
   "en": {
     "title": "Why steel ships float",
-    "question": "Drop a nail in the sea and it sinks. A steel ship weighing tens of thousands of tonnes floats. How?"
+    "question": "Drop a nail in the sea and it sinks. A steel ship weighing tens of thousands of tonnes floats. How?",
+    "order": 2
   },
   "order": 5
 }

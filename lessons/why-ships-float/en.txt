@@ -1,0 +1,271 @@
+# 英文对照表，用法见 tools/en.mjs。改了中文要来这里改英文，然后 node tools/en.mjs why-ships-float
+< 船里有空气，空气是往上跑的
+> There is air inside, and air rises
+< 船太大了，水压不住它
+> It is too big for the water to pull down
+< 船底宽，把重摊开了
+> Its wide bottom spreads the weight out
+< 船推开的水特别多
+> It pushes aside a huge amount of water
+< 铁钉推开的水
+> Water the nail\npushes aside
+< 浮力
+> Buoyancy
+< 重
+> Weight
+< 船推开的水
+> Water the ship\npushes aside
+<  牛
+>  N
+< 浮力\n${num(f)} 牛
+> Buoyancy\n${num(f)} N
+< 缸底托\n${num(+num(w) - nf)} 牛
+> Floor pushes\n${num(+num(w) - nf)} N
+< 重 ${num(w)} 牛
+> Weight${K.S.portrait ? '\n' : ' '}${num(w)} N
+< 船和货的重
+> = boat + cargo
+< 和铁一样重
+> = the iron
+< 一颗铁钉，一艘铁船
+> One iron nail, one steel ship
+< 抓住铁钉，挪到水面上，松手。
+> Grab the nail, hold it over the water and let go.
+< 先别讲道理。请一个学生上来松手，全班跟着镜头往下看。问：钉子多重，船多重？谁沉了？这艘船连货一共 6 万吨。把学生的疑问原样写在黑板上。
+> Don’t explain anything yet. Ask one student to let go of the nail while the class follows it down. Then ask: how heavy is the nail? How heavy is the ship? Which one sank? This ship weighs 60,000 tonnes with its cargo. Write the students’ questions on the board in their own words.
+< 铁钉只有几克重，沉了。上面那艘铁船有 <b style="white-space:nowrap">6 万吨</b>，却浮着。
+> The nail weighs only a few grams, and it sank. The ship above it weighs <b style="white-space:nowrap">60,000 tonnes</b>, and it floats.
+< 看着它。
+> Watch it go.
+< 再扔一次
+> Drop it again
+< 让铁钉沉到海底
+> Let the nail sink to the seabed
+< 铁船凭什么不沉？
+> So why doesn’t the ship sink?
+< 先猜一个，待会儿自己动手查。
+> Take a guess first. Soon you will test it yourself.
+< 让每个人都先选，举手统计，写在黑板角上，现在不公布答案。选“空气”的通常最多，可以追问：空气托得动 6 万吨吗？
+> Have everyone choose first, count hands, and write the numbers in a corner of the board. Don’t give the answer yet. “Air” is usually the favorite. You could ask: can air hold up 60,000 tonnes?
+< 把空桶按进水里
+> Push an empty drum underwater
+< 请一个学生慢慢按，另一个学生报两块表的数。先只问“你看到了什么”，等他们自己说出“两个数一样”，再说这就是阿基米德原理。桶全没进水里以后再往下按，数不变，因为推开的水不再变多。
+> Ask one student to push slowly and another to read out both numbers. At first only ask “what do you see?” Wait until they say “the two numbers are the same”, and then tell them this is Archimedes’ principle. Once the drum is completely under, pushing deeper changes nothing, because it no longer pushes aside any more water.
+< 一缸满满的水，一只盖紧的空铁桶。桶上的表，是<b>水往上顶的力</b>；罐下的秤，是<b>推开的水的重</b>。
+> A tank full to the brim, and an empty iron drum with its lid shut tight. The dial on the drum shows <b>how hard the water pushes up</b>. The scale under the jar shows <b>the weight of the water pushed out</b>.
+< 按住桶，往下按到刚好全没进水里
+> Hold the drum and push it down until it is just under
+< 浸在水里的越多，水顶得越厉害
+> The more of it is under, the harder the push
+< 再往下按，数还变吗？
+> Push deeper. Do the numbers still change?
+< 全没进去以后，数就不变了
+> Once it is all the way under, they stop changing
+< 两块表的数，是什么关系？
+> How do the two numbers compare?
+< 总是一样
+> Always the same
+< 推开多少水，水就用<b>那么重的力</b>往上托。这个托的力叫浮力。<br>课本上叫阿基米德原理：<span style="white-space:nowrap">浮力 = 排开的水的重。</span>
+> The water pushes up with a force <b>equal to the weight of the water you push aside</b>. This push is called buoyancy, or the buoyant force.<br>It is known as Archimedes’ principle: buoyant force = weight of the water displaced.
+< 不一样
+> Different
+< 再按一次，停在哪儿都行，念一念两块表的数。
+> Push it down again, stop wherever you like, and read out both numbers.
+< 同一块铁，拉开它
+> Same iron, stretched open
+< 一块实心铁，切开给你看。抓住两边慢慢往外拉，里面就空了。铁没有多，也没有少。
+> A solid block of iron, cut open so you can see inside. Grab both sides and pull slowly. It becomes hollow. No iron is added and none is taken away.
+< 这一页要慢。请学生盯住罐子里的水和红线：红线表示“和铁一样重的水”。水一到红线，铁自己离开了水底。追问：铁变轻了吗？没有，箭头“重 20 牛”一直没变，变的是它推开的水。沉在缸底时有个灰箭头，那是缸底托着它的力；浮力越大，缸底就托得越少，减到零，铁就离开了缸底。里面是空的，不是空气把它提起来。
+> Take this page slowly. Have students watch the water in the jar and the red line, which marks “water that weighs as much as the iron”. The moment the water reaches the line, the iron leaves the bottom by itself. Ask: did the iron get lighter? No. The arrow “Weight 20 N” never changed. What changed is how much water it pushes aside. While it sits on the bottom there is a gray arrow: that is the floor of the tank holding it up. The more buoyancy there is, the less the floor has to push, and when that reaches zero the iron lifts off. The inside is just empty space. It is not air pulling it up.
+< 拉到它自己离开水底
+> Pull until it leaves the bottom by itself
+< 它自己浮起来了
+> It came up by itself
+< 继续拉，拉成一条船
+> Keep pulling until it is a boat
+< 一条铁船
+> An iron boat
+< 罐里的水一过红线，<b>推开的水比铁重</b>，铁就起来了。
+> As soon as the water in the jar passes the red line, <b>the water pushed aside weighs more than the iron</b>, and up it comes.
+< 上面已经露出水面，掀掉盖子就是船。再拉大，罐里的水也不再变多。
+> The top is already above the water. Take off the lid and it is a boat. Stretch it further and no more water goes into the jar.
+< 往船里装货
+> Load the boat
+< 每箱货重 5 牛。拖进船里，看船沉下去多少，罐里的水多了多少。
+> Each crate weighs 5 N. Drag one in. How much lower does the boat sit, and how much more water is in the jar?
+< 先让学生预测“再放一箱，罐里的水会到几牛”，再放。装到第三箱时停一下，问：还能再装吗？第四箱会让水漫过船边。沉下去以后请看罐子：推开的水反而一下子少了，浮力也就不够了，剩下的靠缸底托着。
+> Before each crate, have students predict what the jar will read, in newtons. Stop after the third crate and ask: can it take one more? The fourth brings water over the side. Once the boat has sunk, look at the jar: the water pushed aside has suddenly dropped, so there is not enough buoyancy, and the floor of the tank holds up the rest.
+< 装进两箱货
+> Load two crates
+< 每多 5 牛的货，就多推开 5 牛的水
+> Every extra 5 N pushes out 5 N more water
+< 接着装，直到水漫过船边
+> Keep loading until water comes over the side
+< 水灌进船里，船沉了
+> Water poured in and it sank
+< 水灌进来，占了船里的地方。船推开的水<b style="white-space:nowrap">一下子少了</b>，托不住了。
+> Water filled the space inside. Now the boat pushes aside <b>far less water</b>, too little to hold it up.
+< 重新装
+> Load it again
+< 从江里开到海里
+> From the river out to sea
+< 船头的数字是吃水尺，单位是米：数字的底边对着水面，就是船在水下有多深。先让学生猜，再拖滑块。两个箭头一样长，而且一直不变：船没变，浮力就不用变。真实的大船只升高三十厘米左右，海员看得出来，站在岸上看不出来。
+> The numbers on the bow are draft marks, in meters. The bottom edge of a number that touches the water tells you how deep the ship sits. Have students guess before you drag the slider. The two arrows are equally long and never change: the ship is the same, so it needs the same buoyancy. A real ship this size rises only about thirty centimeters. Sailors can tell. People on shore can’t.
+< 海水有盐，同样一桶，比江水重。船会升高，还是往下沉一点？<span style="white-space:nowrap">看吃水尺。</span>
+> Seawater is salty, so a bucket of it weighs more than a bucket of river water. Will the ship ride higher or lower? Watch the draft marks.
+< 一千克水里的盐
+> Salt per kilogram of water
+< 江水
+> River water
+< 海水 35 克
+> Seawater, 35 g
+<  克
+>  g
+< 吃水 <b>${s.draught.toFixed(2)}</b> 米，推开水 <b>${(s.m3 / 10000).toFixed(2)}</b> 万立方米
+> Draft <b>${s.draught.toFixed(2)}</b> m, water pushed aside <b>${(Math.round(s.m3 / 100) * 100).toLocaleString('en-US')}</b> m³
+< 把船从江里开到海里
+> Take the ship from the river out to sea
+< 船升高了 ${Math.round((F.ship(0).draught - F.ship(35).draught) * 100)} 厘米
+> The ship rose ${Math.round((F.ship(0).draught - F.ship(35).draught) * 100)} cm
+< 海水重一点，少推开一些就够了。<br>浮力没变，还是和船一样重。
+> A liter of seawater weighs more, so the ship pushes aside fewer liters.<br>The buoyancy has not changed. It still equals the ship’s weight.
+< 沉底的铁，<span style="white-space:nowrap">有没有浮力？</span>
+> Does sunken iron get a push too?
+< 一块实心铁挂在弹簧秤上，重 20 牛。往下拖，让它慢慢进水，看秤上的数。
+> A solid block of iron hangs from a spring scale. It weighs 20 N. Drag it down slowly into the water and watch the scale.
+< 很多人以为“沉了就是没有浮力”。让学生先读出水前的数，再读没进水里以后的数，算一算差多少，再去看罐下的秤。然后剪断绳子：它照样受 2.5 牛的浮力，只是托不住 20 牛。沉到底以后，剩下的 17.5 牛由缸底托着，上下一样大，它才停住。
+> Many people think “it sank, so there is no buoyancy”. Have students read the scale before the block enters the water, then again once it is fully under, work out the difference, and compare it with the scale under the jar. Then cut the string: the block still gets a 2.5 N push, but that can’t hold up 20 N. On the bottom, the floor supplies the other 17.5 N. Up and down are now equal, so it stays put.
+< 让铁块全没进水里
+> Lower the iron until it is fully underwater
+< 少了 ${less} 牛，和推开的水一样重
+> ${less} N less: the weight of the water pushed aside
+< 再放深一点，数还变吗？
+> Go deeper. Does the number still change?
+< 不变，它推开的水没有变多
+> No, it pushes aside no more water
+< 剪断绳子
+> Cut the string
+< 水一直在托它，可 <b>${less} 牛托不住 20 牛</b>，所以沉了。剩下的 ${num(F.IRON - +less)} 牛由缸底托着，<span style="white-space:nowrap">它才停住。</span>
+> The water never stopped pushing up, but <b>${less} N can’t hold up 20 N</b>, so it sank. Now the floor supplies the other ${num(F.IRON - +less)} N.
+< 收起手，想一想
+> Hands off. Think it through
+< 这一页不能动手，先让学生独立选，再请选得不一样的两个人互相说理由。答完画面会演给大家看。第二题的关键：潜水艇的大小没变，变的是重。第三题的关键：托住船的是外面的水，不是船里的空气。装货那一页说“推开的水少了”，这里说“船变重了”，是一回事：灌进来的水，算成外面的水，就是推开的少了；算成船上的货，就是船变重了。
+> There is nothing to drag on this page. Let students choose on their own first, then ask two who disagree to convince each other. After each answer, the picture acts it out. Key to question 2: the submarine’s size stays the same. What changes is its weight. Key to question 3: the water outside holds the ship up, not the air inside. When we loaded the boat we said “it pushes aside less water”, and here we say “the ship gets heavier”. These are the same thing. Count the water that got in as part of the outside water, and the ship pushes aside less. Count it as cargo, and the ship is heavier.
+< 鸡蛋沉在清水底。往水里不停加盐，它慢慢浮了起来。为什么？
+> An egg sits at the bottom of a glass of water. As you add salt, it slowly floats up. Why?
+< 盐让鸡蛋变轻了
+> The salt made the egg lighter
+< 鸡蛋还是那个鸡蛋，重没有变。再想想变的是什么。
+> It is still the same egg, with the same weight. Think again: what did change?
+< 盐水更重，同样多的水托力更大
+> The same volume of salt water weighs more
+< 鸡蛋推开的水还是那么多，可盐水更重，往上托的力就更大，超过了鸡蛋的重。
+> The egg pushes aside as much water as before, but a liter of salt water weighs more. Now the push up is more than the egg’s weight.
+< 加了盐，水变多了
+> The salt added more water
+< 水多水少不管用。海那么大，铁钉照样沉。再想想盐水和清水有什么不同。
+> More water in the glass doesn’t help. The sea is huge, and a nail still sinks. Think again: how is salt water different from fresh water?
+< 潜水艇浮在水面，想潜下去，该怎么做？
+> A submarine is floating at the surface and wants to dive. What should it do?
+< 把自己缩小一点
+> Make itself a bit smaller
+< 钢做的外壳，大小变不了。再想想还有什么能变。
+> The hull is steel. Its size can’t change. Think again: what else could change?
+< 往水舱里灌水，让自己变重
+> Let water into its tanks to get heavier
+< 全没进水里以后，浮力就不变了。灌进水，自己更重，托不住，就潜下去。
+> Once it is fully under, the buoyancy stays the same. With water in its tanks it is heavier, too heavy to hold up, so down it goes.
+< 关掉发动机
+> Turn off the engine
+< 关掉发动机，它只是不往前走。重和浮力都没变，还是浮着。
+> With the engine off, it just stops moving forward. Its weight and buoyancy are the same, so it still floats.
+< 船底破了洞，水不停地灌进来。<span style="white-space:nowrap">船为什么会沉？</span>
+> A ship has a hole in its bottom and water keeps pouring in. Why does it sink?
+< 空气跑了，没有空气提着它
+> The air escapes, so nothing is lifting it
+< 空气提不动铁船，托着船的是外面的水。再想想水进来以后，船和水一共有多重。
+> Air can’t lift a steel ship. The water outside holds it up. Think again: once water gets in, how much do the ship and that water weigh together?
+< 灌进来的水让船越来越重，托不住了
+> The water inside makes it too heavy
+< 船加上里面的水越来越重，超过了外面的水最多能托的力，就沉了。也可以说：水占了船里的地方，船推开的水少了。两种说法<span style="white-space:nowrap">是一回事。</span>
+> The ship and the water inside get heavier, until they weigh more than the biggest push the water outside can give. You could also say: water takes up the space inside, so the ship pushes aside less. It means the same thing.
+< 有洞的东西都会沉
+> Anything with a hole in it sinks
+< 木板上钻个洞，照样浮着。再想想水进来以后，什么变了。
+> Drill a hole in a plank and it still floats. Think again: once water gets in, what changes?
+< 讲给一个人听
+> Tell it to someone
+< 请学生两人一组，用自己的话讲：铁钉为什么沉，铁船为什么不沉。先讲，再点按钮看图。能说出“推开的水有多重”就算讲清楚了。再回头看黑板角上的投票。画面里淡蓝色的部分，就是船和铁钉各自推开的水：船推开的那一大块，和整艘船一样重；铁钉推开的那一点点，比铁钉轻。拓展：把船里的空气也算上，整艘船平均下来比水轻，和今天说的是同一件事。
+> Put students in pairs to explain in their own words why the nail sinks and the steel ship doesn’t. Explain first, then press the button to see the picture. If they bring up the weight of the water pushed aside, they have got it. Then go back to the votes in the corner of the board. The pale blue areas are the water that the ship and the nail each push aside. The ship’s share weighs as much as the whole ship. The nail’s tiny share weighs less than the nail. To go further: if you count the air inside as well, the ship as a whole is, on average, lighter than water. That is the same idea as today’s.
+< 用自己的话讲：铁钉为什么沉，<span style="white-space:nowrap">铁船为什么不沉？</span>
+> In your own words: why does the nail sink, and why doesn’t the steel ship?
+< 船推开了一大块水，这块水和整艘船<b style="white-space:nowrap">一样重</b>，所以托得住。铁钉推开的水太少，<span style="white-space:nowrap">托不住。</span>
+> The ship pushes aside a huge block of water that weighs <b>exactly as much</b> as the whole ship, so the water can hold it up. The nail pushes aside too little water to be held up.
+< 一开始你猜的是“
+> Your first guess was “
+< ”。
+> ”. 
+< 空气没有提着船，它帮船占住了地方，好推开更多的水。
+> The air isn’t lifting the ship. It keeps the space open, so the ship can push aside more water.
+< 大小不是关键：再大的实心铁块也会沉。关键是推开的水有多重。
+> Size isn’t the key. A solid block of iron sinks no matter how big it is. What counts is the weight of the water pushed aside.
+< 底宽能多推开些水，可关键是推开多少，不是摊得多开。
+> A wide bottom does push aside more water, but what counts is how much is pushed aside, not how far the weight is spread.
+< 猜对了。现在你能说出为什么了。
+> You were right. Now you can say why.
+< 讲完了，看图
+> I’ve explained it. Show me
+< 用锡纸造一条船
+> Build a boat from foil
+< 安全：用浅盆，放在稳的桌子上，旁边有大人，洒出来的水马上擦干。纸要大小一样才公平。锡纸团一定要捏紧，里面留着空就会浮，这正好可以拿来讨论：怎么让它沉下去？比一比谁的船装得多，再说说那条船推开了多少水。
+> Safety: use a shallow bowl on a steady table with an adult nearby, and wipe up spills right away. For a fair test, the sheets must be the same size. Squeeze the foil ball really tight. If there are gaps inside, it will float, and that is a good thing to discuss: how could you make it sink? See whose boat carries the most, then work out how much water that boat pushed aside.
+< 准备锡纸、硬币和一盆浅水，请大人陪着。
+> Get some kitchen foil, some coins and a bowl of shallow water. Ask an adult to join you.
+< 先折成船，一枚一枚放硬币，看能装几枚。
+> First fold a boat. Add coins one at a time. How many can it carry?
+< 再拿一张一样大的，揉成团，<b>捏得紧紧的</b>，放下去。<span style="white-space:nowrap">会怎样？</span>
+> Then take another sheet the same size, crumple it into a ball, <b>squeeze it really tight</b> and put it in. What happens?
+< 铁钉，按下键松手
+> Iron nail, press the down arrow to let go
+< 空铁桶，上下方向键也能按
+> Empty iron drum, the up and down arrow keys also push it
+< 铁的右边
+> Right side of the iron
+< 铁的左边
+> Left side of the iron
+< ，左右方向键也能拉
+> , the left and right arrow keys also pull it
+< 一箱货，按下键放进船里
+> Crate, press the down arrow to put it in the boat
+< 弹簧秤，上下方向键也能移动
+> Spring scale, the up and down arrow keys also move it
+< 铁块，上下方向键也能移动
+> Block of iron, the up and down arrow keys also move it
+< 适合八年级下学期物理课“浮力”一章，可以放在学阿基米德原理的前后。课标对应关系是我们自己对照的，不是官方认定。需要先知道力有大小和方向，知道重力。
+> For middle school physics (ages 13 to 15), before or after you teach Archimedes’ principle. It was written for Grade 8 in China. The link to the Chinese curriculum is our own reading, not an official one. Students should already know that forces have size and direction, and know about weight.
+< 铁块、铁盒和铁船都画成切开的样子，前后一样宽，按 12 厘米算。两头封口的铁皮很薄，没有算进重量里。
+> The iron block, box and boat are drawn cut open. They are the same from front to back, 12 cm deep. The thin sheets that close off the two ends are not counted in the weight.
+< 真的铁不能像面团一样拉开。拉的时候铁的总量不变，铁皮越来越薄；里面空出来的地方也没有算空气的重，它只有几克。
+> Real iron can’t be stretched like dough. As you pull, the amount of iron stays the same and the walls get thinner. We did not count the weight of the air in the hollow part, which is only a few grams.
+< 水缸一直是满的。东西推开的水变少时，罐里的水会自己流回缸里，这样能反复做。真的实验要重新加满水。
+> The tank is always full. When an object pushes aside less water, water flows back from the jar by itself, so you can repeat the test. In a real experiment you would have to top it up.
+< 桶上的表只显示水往上顶的力，已经去掉了桶自己的重。手松开以后，桶会浮起来一点。
+> The dial on the drum shows only the upward push of the water. The drum’s own weight is not included. When you let go, the drum bobs up a little.
+< 力的箭头都从东西正中的圆点画起。“缸底托”的力等于重减去浮力，画在浮力的上面，方便看出两个合起来和重一样大。
+> All the force arrows start from the dot in the middle of the object. “Floor pushes” equals the weight minus the buoyancy. It is drawn on top of the buoyancy so you can see that the two together equal the weight.
+< 东西下沉和上浮的快慢调慢了，方便看清。船底破洞以后灌水的快慢也是示意。
+> Sinking and rising are slowed down so you can see them. How fast water pours through the hole in the ship is only an illustration.
+< 大船按 6 万吨算，水面处的船身折合成 150 米长、32 米宽的长方形，所以吃水是整齐的 12.5 米。真船上宽下窄，数会不一样。
+> The big ship is taken as 60,000 tonnes. At the waterline its hull is treated as a rectangle 150 m long and 32 m wide, which gives a neat draft of 12.5 m. Real ships are wider at the top than at the bottom, so the numbers would differ.
+< 铁钉画大了，海也画浅了，不然看不见。铁钉推开的水照铁钉的大小画，略微加粗。
+> The nail is drawn larger and the sea shallower than in real life, or you would not see them. The water the nail pushes aside is drawn to the size of the nail, slightly thickened.
+< 海水按每千克水含 35 克盐、每立方米约 1027 千克算，没有算温度。
+> Seawater is taken as 35 g of salt per kilogram of water and about 1,027 kg per cubic meter. Temperature is not included.
+< 鸡蛋、潜水艇和锡纸船是示意图，没有按尺寸计算。
+> The egg, submarine and foil boat are illustrations. Their sizes are not calculated.
+< 钢铁的密度取每立方米 7900 千克，淡水取 1000 千克，海水约 1027 千克，冰取 917 千克，都是常用的数值。其他数由这些数和阿基米德原理算出来，算法在 model.js 里，另有测试核对。
+> Densities: 7,900 kg per cubic meter for iron and steel, 1,000 for fresh water, about 1,027 for seawater and 917 for ice, all commonly used values. Every other number is worked out from these with Archimedes’ principle. The calculations are in model.js and are checked by separate tests.
+< 学生对浮沉常见的误解，参考 Ünal 与 Coştu（2005），Asia-Pacific Forum on Science Learning and Teaching 第 6 卷第 1 期；张杰、陈纪锋、高凌飙（2003），同刊第 4 卷第 2 期。
+> Common misconceptions about floating and sinking: Ünal and Coştu (2005), Asia-Pacific Forum on Science Learning and Teaching, 6(1); Zhang Jie, Chen Jifeng and Gao Lingbiao (2003), same journal, 4(2).
+< 画面、船和实验装置都是用代码画的，没有使用照片或课本插图。
+> All pictures, ships and apparatus are drawn in code. No photos or textbook illustrations were used.

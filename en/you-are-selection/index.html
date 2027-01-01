@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="renderer" content="webkit">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>You are the bird</title>
+<meta name="description" content="The moths keep getting harder to find. Did they turn themselves dark?">
+<meta property="og:title" content="You are the bird">
+<meta property="og:description" content="The moths keep getting harder to find. Did they turn themselves dark?">
+<meta property="og:image" content="https://transcendo.github.io/awesome_edu_materials/lessons/you-are-selection/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17120e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23232a57'/%3E%3Crect x='6' y='7' width='20' height='16' fill='%23ffd99a'/%3E%3Cpath d='M16 7v16M6 12h20' stroke='%23232a57' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+
+:root {
+--bg: #0c1226; --ink: #f4f1e6; --ink2: #b9c0d4; --line: rgba(255, 255, 255, .2);
+--accent: #ffd66b; --on-accent: #1b1a14; --sheet: #121a33; --ok: #8fe0a4;
+--kai: 'KeKai', 'LXGW WenKai GB', 'Kaiti SC', 'STKaiti', 'KaiTi', serif;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { font-size: 16px; font-size: clamp(16px, min(1.85vw, 3.3vh), 80px); background: var(--bg); }
+html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
+body { position: fixed; top: 0; right: 0; bottom: 0; left: 0; color: var(--ink); background: var(--bg); font: 1rem/1.7 var(--kai); -webkit-text-size-adjust: 100%; -webkit-user-select: none; user-select: none; }
+button, input { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+:focus { outline: none; }
+.kb :focus { outline: .16rem solid var(--accent); outline-offset: .2rem; }
+#stage, #stage canvas, #handles { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+#stage canvas { display: block; touch-action: none; }
+#handles { pointer-events: none; overflow: hidden; }
+#handles button { position: absolute; top: 0; left: 0; border-radius: 50%; pointer-events: auto; touch-action: none; cursor: grab; }
+#handles button:active { cursor: grabbing; }
+#handles button::after { content: ''; position: absolute; top: 0; right: 0; bottom: 0; left: 0; border-radius: 50%; border: .14rem solid var(--accent); opacity: 0; }
+#handles button.hint::after { animation: hint 1.8s ease-out infinite; }
+@keyframes hint { 0% { transform: scale(.8); opacity: 0; } 30% { opacity: .95; } 100% { transform: scale(1.35); opacity: 0; } }
+#bar { position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center; padding: max(.9rem, env(safe-area-inset-top)) 1.6rem 0; pointer-events: none; }
+#bar > * { pointer-events: auto; }
+#bar .name { font-size: .8rem; color: var(--ink2); margin-right: auto; text-decoration: none; }
+#bar a.name { display: flex; align-items: center; min-height: 44px; margin-left: -.35rem; padding-right: .6rem; } #bar a.name svg { width: 1.2rem; height: 1.2rem; } #bar a.name:hover { color: var(--ink); }
+h1 { text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; } #panel p { text-wrap: pretty; }
+#bar button { width: 2.2rem; height: 2.2rem; min-width: 44px; min-height: 44px; display: grid; place-items: center; color: var(--ink2); border-radius: 50%; }
+#bar button:hover { color: var(--ink); }
+#bar svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+#panel { position: absolute; left: 1.6rem; top: 3.4rem; bottom: 4.6rem; width: 21rem; max-width: 40vw; display: flex; flex-direction: column; justify-content: center; }
+#panel .in { max-height: 100%; overflow-y: auto; scrollbar-width: none; padding: .3rem .4rem .3rem 0; }
+#panel .in::-webkit-scrollbar { display: none; }
+#panel .in.more { -webkit-mask-image: linear-gradient(#000 calc(100% - 3rem), transparent); mask-image: linear-gradient(#000 calc(100% - 3rem), transparent); }
+h1 { font-size: 1.95rem; line-height: 1.28; font-weight: 400; margin: 0 0 .8rem; letter-spacing: .01em; }
+#panel p { margin: 0 0 .7rem; font-size: 1.04rem; line-height: 1.6; }
+#panel p.sub { color: var(--ink2); font-size: .84rem; line-height: 1.55; }
+#panel b, #panel strong { font-weight: 400; color: var(--accent); }
+.rise > * { animation: rise .55s cubic-bezier(.2, .7, .2, 1) backwards; }
+.rise > :nth-child(2) { animation-delay: .07s; } .rise > :nth-child(3) { animation-delay: .14s; } .rise > :nth-child(4) { animation-delay: .21s; } .rise > :nth-child(n+5) { animation-delay: .28s; }
+@keyframes rise { from { opacity: 0; transform: translateY(-.45rem); } }
+.side-right #panel { left: auto; right: 1.6rem; }
+.side-bottom #panel { right: 1.6rem; top: auto; width: auto; max-width: none; height: 10.6rem; justify-content: flex-start; }
+.side-bottom #panel .in > h1, .side-bottom #panel .in > h1 + p { float: left; clear: left; width: 45%; } .side-bottom #panel .in > * { margin-left: 50%; } .side-bottom #panel .in > h1, .side-bottom #panel .in > h1 + p { margin-left: 0; }
+.side-bottom #panel .in > .lf { float: left; clear: left; width: 45%; margin-left: 0; }
+#nav { position: absolute; left: 1.6rem; right: 1.6rem; bottom: max(1.2rem, env(safe-area-inset-bottom)); display: flex; align-items: center; pointer-events: none; }
+#nav > * { pointer-events: auto; }
+#nav .dots { display: flex; margin-left: .7rem; }
+#nav .dots button { width: 1.15rem; height: 2.4rem; min-height: 44px; display: grid; place-items: center; }
+#nav .dots i { width: .4rem; height: .4rem; border-radius: 50%; background: var(--ink2); opacity: .45; transition: transform .25s, opacity .25s; }
+#nav .dots .on i { opacity: 1; background: var(--accent); transform: scale(1.6); }
+#nav .dots .seen i { opacity: .9; }
+.go { height: 2.4rem; min-height: 46px; padding: 0 1.35rem; border-radius: 1.5rem; border: .1rem solid var(--line); display: inline-flex; align-items: center; justify-content: center; transition: background .25s, color .25s, border-color .25s, transform .15s; white-space: nowrap; }
+.stop { text-decoration: none; color: inherit; max-width: 100%; white-space: normal; height: auto; line-height: 1.3; padding-top: .3rem; padding-bottom: .3rem; }
+.go:hover { border-color: var(--ink2); }
+.go:active { transform: scale(.96); }
+.go.main { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+#nav .prev { padding: 0; width: 2.4rem; min-width: 46px; }
+#nav .prev[disabled] { opacity: .25; }
+.row { display: flex; flex-wrap: wrap; margin: .2rem -.5rem .7rem 0; }
+.row > * { margin: 0 .5rem .5rem 0; }
+.go.on { background: var(--ink); color: var(--bg); border-color: transparent; }
+.pick { position: relative; display: block; width: 100%; text-align: left; padding: .5rem .85rem; margin: 0 0 .45rem; min-height: 46px; border-radius: .7rem; border: .08rem solid var(--line); line-height: 1.4; font-size: 1rem; transition: background .2s, border-color .2s, color .2s; }
+.pick:hover { border-color: var(--ink2); }
+.pick.on { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+.sl { display: block; margin: .3rem 0 .9rem; }
+.sl span { display: flex; justify-content: space-between; align-items: baseline; }
+.sl output { font-size: 1.25rem; color: var(--accent); white-space: nowrap; margin-left: 1rem; }
+input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 2.75rem; min-height: 44px; margin: 0; background: transparent; cursor: pointer; touch-action: none; }
+input[type=range]::-webkit-slider-runnable-track { height: .34rem; border-radius: 1rem; background: linear-gradient(var(--accent), var(--accent)) 0 0 / var(--v, 0%) 100% no-repeat, var(--line); }
+input[type=range]::-moz-range-track { height: .34rem; border-radius: 1rem; background: linear-gradient(var(--accent), var(--accent)) 0 0 / var(--v, 0%) 100% no-repeat, var(--line); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--accent); margin-top: -.68rem; border: 0; }
+input[type=range]::-moz-range-thumb { width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--accent); border: 0; }
+.tasks { list-style: none; margin: .2rem 0 .8rem; padding: 0; }
+.tasks li { display: flex; padding: .3rem 0; font-size: 1rem; line-height: 1.5; }
+.tasks li::before { content: ''; flex: none; width: 1.25rem; height: 1.25rem; margin: .16rem .7rem 0 0; border-radius: 50%; border: .12rem solid var(--ink2); transition: background .3s, border-color .3s; }
+.tasks li.ok { color: var(--ink); }
+.tasks li.ok::before { border-color: var(--ok); background: var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.4 3.4L15 7' fill='none' stroke='%23122' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat; }
+.eq { font-size: 1.5rem; line-height: 1.6; margin: .2rem 0 .8rem; }
+.eq .fr { display: inline-block; vertical-align: middle; text-align: center; line-height: 1.25; margin: 0 .25em; }
+.eq .fr > span { display: block; padding: 0 .3em; }
+.eq .fr > span + span { border-top: .08em solid currentColor; }
+.eq i { font-style: normal; color: var(--accent); }
+.big { font-size: 2.6rem; line-height: 1.2; color: var(--accent); }
+.pick.yes { background: var(--ok); color: #14231a; border-color: transparent; }
+.pick.no { border-color: var(--ink2); color: var(--ink2); text-decoration: line-through; text-decoration-thickness: .06em; }
+.why { border-left: .16rem solid var(--ink2); padding-left: .7rem; } .why.yes { border-color: var(--ok); }
+#boot { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 2rem; opacity: 0; animation: late .4s 3s forwards; } #boot b { font-weight: 400; font-size: 1.6rem; } #boot p { color: var(--ink2); max-width: 24rem; }
+@keyframes late { to { opacity: 1; } }
+#tags { position: absolute; top: 0; left: 0; pointer-events: none; }
+#tags span { position: absolute; top: 0; left: 0; white-space: nowrap; font-size: .85rem; line-height: 1.35; text-align: center; transition: opacity .15s; }
+#note { position: absolute; right: 1.6rem; top: 3.2rem; width: 22rem; max-width: calc(100vw - 3.2rem); max-height: calc(100% - 10rem); overflow: auto; padding: 1.2rem 1.4rem; border-radius: 1rem; background: #fffdf5; color: #23211b; font-size: .8rem; line-height: 1.65; }
+#note h2 { margin: 0 0 .4rem; font-size: 1rem; font-weight: 400; } #note p { margin: 0 0 .6rem; } #note small { display: block; color: #6d675a; font-size: .7rem; margin-bottom: .5rem; } #note details { border-top: 1px solid #ddd6c3; padding-top: .5rem; } #note summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; } #note li { margin-bottom: .3rem; } #note ul { padding-left: 1.2em; margin: 0 0 .6rem; } #note button { min-height: 44px; text-decoration: underline; }
+#black { position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: #000; }
+[hidden] { display: none !important; }
+@media (orientation: portrait), (max-aspect-ratio: 1/1) {
+html { font-size: clamp(16px, min(4.55vw, 2.15vh), 38px); }
+#bar .name { font-size: .85rem; } #bar button { width: 44px; height: 44px; } #bar svg { width: 1.3rem; height: 1.3rem; } #note { font-size: .92rem; } #note small { font-size: .8rem; }
+#bar { padding-left: 1rem; padding-right: .5rem; }
+#panel { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-width: none; max-height: 56%; background: var(--sheet); border-radius: 1.4rem 1.4rem 0 0; padding: 1.15rem 1.15rem 4.9rem; justify-content: flex-start; }
+h1 { font-size: 1.5rem; margin-bottom: .45rem; }
+#panel p { font-size: 1rem; line-height: 1.62; margin-bottom: .6rem; } #panel p.sub { font-size: .9rem; }
+.pick { font-size: 1rem; padding: .55rem .9rem; margin-bottom: .45rem; } .tasks li { font-size: 1rem; padding: .28rem 0; }
+#nav { left: 1.15rem; right: 1.15rem; bottom: max(.9rem, env(safe-area-inset-bottom)); }
+#nav .dots { flex: 0 1 auto; min-width: 0; margin-left: .4rem; } #nav .dots button { width: .92rem; flex: 0 1 auto; min-width: 0; } #nav .go.next { padding: 0 .9rem; }
+#nav .dots i { width: .36rem; height: .36rem; }
+.eq { font-size: 1.3rem; } .big { font-size: 2rem; }
+#note { left: 1rem; right: 1rem; width: auto; max-width: none; }
+}
+@media (orientation: portrait) and (max-height: 700px) {
+#panel { max-height: 62%; padding: .9rem 1rem 4.2rem; } h1 { font-size: 1.32rem; margin-bottom: .3rem; }
+.tasks li:not(.ok) ~ li:not(.ok), .tasks li.ok:not(:last-child) { display: none; }
+#panel p, .pick, .tasks li { line-height: 1.5; } #panel p { margin-bottom: .45rem; } .pick { padding: .42rem .8rem; margin-bottom: .35rem; min-height: 44px; } .row { margin-bottom: .2rem; }
+}
+@media (orientation: landscape) and (max-height: 480px) {
+html { font-size: 15.5px; }
+#bar { padding-top: max(.2rem, env(safe-area-inset-top)); } #bar .name { font-size: .92rem; } #panel { left: max(1.2rem, env(safe-area-inset-left)); top: 2.5rem; bottom: 3.7rem; width: 45vw; max-width: 45vw; }
+h1 { font-size: 1.36rem; margin-bottom: .35rem; } #panel p { font-size: 1rem; line-height: 1.42; margin-bottom: .4rem; } #panel p.sub { font-size: .92rem; line-height: 1.42; }
+.pick { padding: .3rem .8rem; margin-bottom: .3rem; min-height: 44px; line-height: 1.3; } .tasks { margin: .1rem 0 .3rem; } .tasks li { padding: .12rem 0; line-height: 1.4; } .row { margin-bottom: 0; } .sl { margin: 0 0 .2rem; } .eq { margin: 0 0 .3rem; font-size: 1.3rem; } .big { font-size: 1.8rem; }
+#nav { bottom: max(.5rem, env(safe-area-inset-bottom)); left: max(1.2rem, env(safe-area-inset-left)); } #tags span { font-size: .92rem; }
+}
+@media (prefers-reduced-motion: reduce) { .rise > *, #handles button.hint::after { animation: none; } #handles button.hint::after { opacity: .9; } }
+.still *, .still *::after { animation: none !important; transition: none !important; }
+:root { --kai: Charter, "Bitstream Charter", Cambria, Georgia, "Noto Serif", serif; }
+h1 { font-size: 1.72rem; line-height: 1.16; letter-spacing: 0; margin-bottom: .6rem; }
+#panel, #note { overflow-wrap: break-word; }
+#panel p { font-size: .98rem; line-height: 1.45; margin-bottom: .55rem; }
+#panel p.sub { font-size: .84rem; line-height: 1.42; }
+.pick { font-size: .94rem; line-height: 1.28; padding: .42rem .8rem; margin-bottom: .36rem; }
+.tasks li { font-size: .95rem; line-height: 1.36; padding: .24rem 0; }
+@media (orientation: portrait) { h1 { font-size: 1.4rem; margin-bottom: .35rem; } #panel p { font-size: .96rem; line-height: 1.42; margin-bottom: .45rem; } #panel p.sub { font-size: .87rem; } .pick { font-size: .95rem; padding: .42rem .8rem; margin-bottom: .32rem; } .tasks li { font-size: .96rem; padding: .2rem 0; } }
+@media (orientation: landscape) and (max-height: 500px) { h1 { font-size: 1.25rem; margin-bottom: .25rem; } #panel p { font-size: .95rem; line-height: 1.32; margin-bottom: .3rem; } #panel p.sub { font-size: .88rem; line-height: 1.3; } .pick { font-size: .92rem; padding: .2rem .7rem; margin-bottom: .25rem; line-height: 1.2; } .tasks li { font-size: .94rem; line-height: 1.28; padding: .1rem 0; } }
+#bar .name { line-height: 1.25; }
+:root { --bg: #14100d; --ink: #f4ecdd; --ink2: #c4b8a4; --line: rgba(244, 236, 221, .26); --accent: #eba24c; --on-accent: #1f150a; --sheet: #1c1612; --ok: #bccb9b; }
+#bar svg, #bar .name { filter: drop-shadow(0 0 3px rgba(12, 8, 5, .85)); }
+#tags.bark span { text-shadow: 0 0 3px rgba(12, 8, 5, .95), 0 0 7px rgba(12, 8, 5, .9), 0 0 14px rgba(12, 8, 5, .8); }
+#tags.card span { text-shadow: 0 0 2px #a99c82, 0 0 4px #a99c82, 0 0 7px #a99c82; }
+#panel b.w { white-space: nowrap; }
+#panel p.two { min-height: 3.2em; }
+#panel .c { display: inline-block; }
+@media (orientation: landscape) and (min-height: 561px) { .tasks li { padding: .16rem 0; } .tasks { margin-bottom: .55rem; } }
+@keyframes rise { from { opacity: 0; transform: translateY(-.45rem); } }
+#handles button.eye { pointer-events: none; }
+@media (orientation: portrait) and (max-height: 660px) { .pick { margin-bottom: .16rem; } }
+@media (orientation: portrait) and (min-height: 661px) { .pick { margin-bottom: .2rem; } .row { margin-top: .5rem; margin-bottom: .4rem; } }
+@media (orientation: portrait) { #panel p.sub + p { margin-top: -.2rem; } .tasks li:not(.ok) ~ li:not(.ok), .tasks li.ok:not(:last-child) { display: none; } }
+#panel p.two { min-height: 2.9em; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="tags"></div>
+<div id="handles"></div>
+<main id="panel"></main>
+<header id="bar"></header>
+<nav id="nav" aria-label="Pages"></nav>
+<aside id="note" hidden></aside>
+<div id="black" hidden></div>
+<div id="boot"><b>You are the bird</b><p>This lesson did not start. Save the file and open it in Chrome, Edge, Firefox or Safari. On a phone, open the web link in your browser instead of previewing the file inside another app.</p></div>
+<script>
+/* Built from kit/kit.js, lessons/you-are-selection/model.js, lessons/you-are-selection/lesson.js with lessons/you-are-selection/en.txt. Source: https://github.com/Transcendo/awesome_edu_materials */
+window.LESSON = {"id":"you-are-selection","title":"You are the bird","about":{"fit":"For high school biology (ages 15 to 17), when you teach natural selection and how adaptations arise. It was written for the Chinese Biology Compulsory 2 course, standard 4.2: heritable variation, advantages in survival and reproduction, and how the share of individuals with an advantage grows. The allele frequency of S belongs to a later section, so it is marked “Going further” and can be skipped. Students should already know dominant, recessive and heterozygous.","simplified":["In reality, turning dark and turning pale each took decades. Here, 5 or 10 generations pass in a few minutes.","A group has only 30 moths and is topped up to 30 every generation. Real populations are far larger, and luck matters far less in them.","In every generation the parents lay eggs and die, so generations never mix. Survivors pair at random. No moths arrive from elsewhere and no new mutations appear.","There are no males and females here, and one moth can pair with several others.","Eggs, caterpillars and pupae are not shown. One generation stands for about one real year.","Besides dark and pale, real peppered moths also have in-between forms. Here there is just one pair of alleles: S (dark) is completely dominant over s (pale).","The starting mix of 10% SS, 20% Ss and 70% ss comes from an activity common in Chinese textbooks. It has too few Ss, so even if birds eat at random, one generation of random mating moves dark moths from about 30% to about 36%. Birds have nothing to do with that.","The textbook activity adds a tenth to the dark moths and removes a tenth of the pale ones each year, and does not model mating. Here genes really are drawn one moth at a time, so the numbers differ from the textbook.","“Another bird” only looks at contrast: at every glance, the bigger the difference in brightness, the more likely it is to spot the moth. The brightness values were measured from the pictures in this lesson, not in the field.","To make the moths easier to find, they all rest on the front of the trunk. In the wild, most peppered moths rest on branches, though quite a few do rest on trunks.","Being eaten by birds is the only cause of death shown. How many young a moth leaves also depends on more than whether it gets eaten."],"sources":["Shares of dark moths in Cambridge, 12% in 2001 and 1% in 2007; the six-year experiment that released 4,864 moths (four hours after sunrise, 963 of 4,522 pale ones and 100 of 342 dark ones were gone and presumed eaten; about 26% of those were seen being eaten by birds); and where wild moths rest: Cook et al., 2012, Biology Letters, doi.org/10.1098/rsbl.2011.1136. The percentages were calculated from the counts in the original table.","First live dark moth caught in Manchester in 1848 (an older specimen dates from before 1811), and about 98% dark in 1895: Wikipedia, Peppered moth evolution.","The dark form comes from a single chance mutation, estimated to have happened around 1819, before the 1848 record: van’t Hof et al., 2016, Nature, doi.org/10.1038/nature17951.","Peppered moth caterpillars change color to match twigs (mentioned in the teacher notes): Eacock et al., 2019, Communications Biology, doi.org/10.1038/s42003-019-0502-7.","Why thinking “it changed in order to…” is so common: a review in Evolution: Education and Outreach, 2020, doi.org/10.1186/s12052-019-0116-z.","Starting mix and yearly method of the textbook activity: several public slide decks for the Chinese course. We recalculated S in years 2, 3 and 4 (22.9%, 26.0%, 29.3%) with this lesson’s own code. We did not check them against the textbook itself."]}};
+(function () {
+  'use strict';
+  const K = (window.K = { noGL: /[?&#]nogl/.test(location.href) }), $ = (s) => document.querySelector(s);
+
+  K.TAU = Math.PI * 2;
+  K.clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
+  K.lerp = (a, b, t) => a + (b - a) * t;
+  K.smooth = (a, b, v) => { const t = K.clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+  K.ease = { io: (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2), out: (t) => 1 - Math.pow(1 - t, 3), in: (t) => t * t * t, lin: (t) => t };
+  K.wrap = (a, m = K.TAU) => ((a % m) + m) % m;
+  K.near = (a, b, m = K.TAU) => { const d = K.wrap(a - b, m); return d > m / 2 ? d - m : d; };
+  K.rng = (seed = 1) => { let s = seed >>> 0; return () => { s = (s + 0x6d2b79f5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+  K.hex = (h) => [1, 3, 5].map((i) => parseInt(h.substr(i, 2), 16));
+  K.mix = (a, b, t) => { const p = K.hex(a), q = K.hex(b); return `rgb(${p.map((v, i) => Math.round(K.lerp(v, q[i], t))).join(',')})`; };
+  K.rgba = (h, a) => `rgba(${K.hex(h).join(',')},${a})`;
+  K.h = (sel, attr, ...kids) => { const [tag, ...cls] = sel.split('.'), e = document.createElement(tag || 'div'); if (cls.length) e.className = cls.join(' '); for (const k in attr || {}) { const v = attr[k]; if (k === 'html') e.innerHTML = v; else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), v); else if (v === true) e.setAttribute(k, ''); else if (v !== false && v != null) e.setAttribute(k, v); } kids.forEach((c) => c != null && e.append(c)); return e; };
+  K.frac = (a, b) => `<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+
+  const tweens = [];
+  K.to = (o, to, sec = 1, done, ease = K.ease.io) => { for (const k in to) for (let i = tweens.length; i--;) if (tweens[i].o === o && k in tweens[i].to) delete tweens[i].to[k]; const t = { o, to: { ...to }, from: {}, t: 0, sec: calm ? Math.min(sec, 0.01) : sec, done, ease }; for (const k in to) t.from[k] = o[k]; tweens.push(t); return t; };
+  K.stop = (o) => { for (let i = tweens.length; i--;) if (tweens[i].o === o) tweens.splice(i, 1); };
+
+  let waits = []; K.later = (sec, fn) => { const w = { t: sec, fn }; waits.push(w); return () => { waits = waits.filter((x) => x !== w); }; };
+  const runWaits = (dt) => { const due = waits.filter((w) => (w.t -= dt) <= 0); if (due.length) { waits = waits.filter((w) => w.t > 0); due.forEach((w) => w.fn()); } };
+  const runTweens = (dt) => { const over = []; for (let i = 0; i < tweens.length; i++) { const w = tweens[i]; w.t += dt; const p = K.clamp(w.t / w.sec), e = w.ease(p); for (const k in w.to) w.o[k] = p >= 1 ? w.to[k] : w.from[k] + (w.to[k] - w.from[k]) * e; if (p >= 1) { tweens.splice(i--, 1); if (w.done) over.push(w.done); } } over.forEach((f) => f()); };
+  const calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; K.calm = calm;
+
+  let ac, out, mute = false;
+  try { mute = localStorage.getItem('aem:mute') === '1'; } catch (e) {  }
+  K.audio = () => { if (!ac) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; ac = new A(); out = ac.createGain(); out.gain.value = mute ? 0 : 0.5; out.connect(ac.destination); } if (ac.state === 'suspended') ac.resume(); return { ctx: ac, out }; };
+  K.tone = (f, dur = 0.18, { type = 'sine', gain = 0.2, to = f, at = 0 } = {}) => { if (testing) return; const a = K.audio(); if (!a) return; const t = ac.currentTime + at, o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, to), t + dur); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(gain, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g); g.connect(out); o.start(t); o.stop(t + dur + 0.03); };
+  K.sfx = { tap: () => K.tone(520, 0.07, { gain: 0.1, to: 640 }), pick: () => { K.tone(440, 0.12, { gain: 0.13 }); K.tone(660, 0.16, { gain: 0.1, at: 0.06 }); }, ok: () => [523, 659, 784].forEach((f, i) => K.tone(f, 0.3, { type: 'triangle', gain: 0.15, at: i * 0.09 })), page: () => K.tone(300, 0.1, { type: 'triangle', gain: 0.06, to: 380 }) };
+
+  const S = (K.S = { w: 0, h: 0, dpr: 1, q: 1, portrait: false, safe: {} });
+  const cv = document.createElement('canvas'), ctx = cv.getContext('2d'); S.ctx = ctx; S.canvas = cv;
+  let G = null, L, W, cur = -1, clock = 0, testing = false;
+
+  const fit = () => {
+    S.w = Math.max(1, window.innerWidth); S.h = Math.max(1, window.innerHeight); S.portrait = S.h >= S.w;
+    S.dpr = Math.min(window.devicePixelRatio || 1, 2) * S.q; S.rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    cv.width = Math.round(S.w * S.dpr); cv.height = Math.round(S.h * S.dpr); if (G) G.size(S.w, S.h, S.dpr);
+    layout(true); if (L && L.resize) L.resize(W, S);
+  };
+
+  const sideOf = () => { if (S.portrait || !L || cur < 0) return ''; const v = L.scenes[cur].side || L.side || 'left'; return v === 'bottom' && S.h <= 480 ? 'left' : v; };
+  const layout = (snap) => { const side = sideOf(), B = document.body.classList; ['right', 'bottom'].forEach((v) => B.toggle('side-' + v, side === v)); const p = $('#panel').getBoundingClientRect(), r = S.rem, bare = L && cur >= 0 && L.scenes[cur].bare;
+    const to = S.portrait ? { x: r, y: 3.4 * r, w: S.w - 2 * r, h: Math.max(80, (bare ? S.h - 5 * r : p.top) - 4.4 * r) } : bare ? { x: 2 * r, y: 3.6 * r, w: S.w - 4 * r, h: S.h - 7.6 * r } : side === 'right' ? { x: 2 * r, y: 3.6 * r, w: p.left - 3.6 * r, h: S.h - 7.6 * r } : side === 'bottom' ? { x: 2 * r, y: 3.6 * r, w: S.w - 4 * r, h: p.top - 4.4 * r } : { x: p.right + 1.6 * r, y: 3.6 * r, w: S.w - p.right - 3.4 * r, h: S.h - 7.6 * r };
+    S.panel = bare || S.portrait ? null : side === 'right' ? { x: p.left - r, y: 0, w: S.w - p.left + r, h: S.h } : side === 'bottom' ? { x: 0, y: p.top - 0.6 * r, w: S.w, h: S.h - p.top + 0.6 * r } : { x: 0, y: 0, w: p.right + r, h: S.h }; K.stop(S.safe); if (snap || calm) Object.assign(S.safe, to); else K.to(S.safe, to, 0.6); };
+
+  const makeGL = () => {
+    const c = document.createElement('canvas'), o = { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance' }, gl = c.getContext('webgl', o); if (!gl) return null;
+    $('#stage').insertBefore(c, cv); const cap = 2.4e6; let sc = 1, H = 1;
+    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    const VS = 'attribute vec2 a;uniform vec4 uRect;varying vec2 uv;void main(){uv=a;gl_Position=vec4(uRect.xy+a*uRect.zw,0.,1.);}';
+    const HEAD = '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec2 uv;uniform vec2 uRes;uniform float uTime;\n' + K.glsl;
+    const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS) && !gl.isContextLost()) throw new Error(gl.getShaderInfoLog(x)); return x; };
+    const g = {
+      gl, size(w, h, d) { sc = Math.min(d, Math.sqrt(cap / (w * h))); H = h; c.width = Math.round(w * sc); c.height = Math.round(h * sc); g.w = w; g.h = h; g.scale = sc; },
+      prog(frag) { const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, HEAD + frag)); gl.bindAttribLocation(p, 0, 'a'); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS) && !gl.isContextLost()) throw new Error(gl.getProgramInfoLog(p)); const u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS) || 0; for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(p, i), k = a.name.replace('[0]', ''); u[k] = { l: gl.getUniformLocation(p, a.name), t: a.type }; } return { p, u }; },
+      set(P, vals) { gl.useProgram(P.p); let unit = 0; for (const k in vals) { const u = P.u[k], v = vals[k]; if (!u) continue; if (u.t === gl.SAMPLER_2D) { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, v); gl.uniform1i(u.l, unit++); } else if (u.t === gl.FLOAT) v.length ? gl.uniform1fv(u.l, v) : gl.uniform1f(u.l, v); else if (u.t === gl.FLOAT_VEC2) gl.uniform2fv(u.l, v); else if (u.t === gl.FLOAT_VEC3) gl.uniform3fv(u.l, v); else if (u.t === gl.FLOAT_VEC4) gl.uniform4fv(u.l, v); else if (u.t === gl.FLOAT_MAT3) gl.uniformMatrix3fv(u.l, false, v); else gl.uniform1i(u.l, v); } },
+
+      draw(P, r, vals, blend = true) { const x = r.x === undefined ? { x: 0, y: 0, w: g.w, h: g.h } : r; blend ? gl.enable(gl.BLEND) : gl.disable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); g.set(P, { uTime: clock, ...vals, uRes: [x.w, x.h], uRect: [(x.x / g.w) * 2 - 1, 1 - ((x.y + x.h) / g.h) * 2, (x.w / g.w) * 2, (x.h / g.h) * 2] }); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); },
+
+      bake(frag, w, h, vals, raw) { const P = g.prog(frag), t = g.tex(null, w, h, false), f = gl.createFramebuffer(), n = 8; gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); gl.viewport(0, 0, w, h); gl.disable(gl.BLEND); g.set(P, { ...vals, uRes: [w, h], uRect: [-1, -1, 2, 2] }); gl.enable(gl.SCISSOR_TEST); for (let i = 0; i < n; i++) { gl.scissor(0, (h / n) * i, w, h / n); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.flush(); } gl.disable(gl.SCISSOR_TEST); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.deleteFramebuffer(f); gl.bindTexture(gl.TEXTURE_2D, t); if (raw) { gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST); } else { gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); } return t; },
+      tex(data, w, h, mip = true) { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); if (data && data.nodeName) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, data); else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, data); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, w ? gl.REPEAT : gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mip && w ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); if (mip && w) gl.generateMipmap(gl.TEXTURE_2D); return t; },
+      begin() { gl.viewport(0, 0, c.width, c.height); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT); },
+    };
+    c.addEventListener('webglcontextlost', (e) => { e.preventDefault(); G = null; c.remove(); L.gl(null, W, S); });
+    c.addEventListener('webglcontextrestored', () => startGL());
+    return g;
+  };
+
+  K.glsl = 'float hash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}float hash(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}float noise(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);}float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*noise(p);p=p*2.03+17.1;a*=.5;}return s;}float fbm(vec3 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*noise(p);p=p*2.03+17.1;a*=.5;}return s;}\n';
+
+  const startGL = () => { if (!L.gl) return; try { G = K.noGL ? null : makeGL(); if (G) G.size(S.w, S.h, S.dpr); L.gl(G, W, S); } catch (e) { console.error(e); const c = G && G.gl.canvas; G = null; if (c) c.remove(); L.gl(null, W, S); } };
+
+  const handles = [];
+
+  K.handle = (o) => { const b = K.h('button', { type: 'button', 'aria-label': o.label || 'Drag' }); $('#handles').append(b); const h = { ...o, b, used: false, grab: null };
+    const drop = () => { if (!h.grab) return; h.grab = null; if (o.end) o.end(W); };
+    b.addEventListener('pointerdown', (e) => { K.audio(); const p = o.at(W, S); h.grab = { id: e.pointerId, dx: p.x - e.clientX, dy: p.y - e.clientY }; try { b.setPointerCapture(e.pointerId); } catch (_) {  } h.used = true; b.classList.remove('hint'); if (o.start) o.start(W); e.preventDefault(); });
+    b.addEventListener('pointermove', (e) => { if (h.grab && e.pointerId === h.grab.id) o.move(e.clientX + h.grab.dx, e.clientY + h.grab.dy, W, S); });
+    b.addEventListener('pointerup', drop); b.addEventListener('pointercancel', drop); b.addEventListener('lostpointercapture', drop);
+    b.addEventListener('keydown', (e) => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (d && o.key) { o.key(d[0], d[1], W, S); h.used = true; b.classList.remove('hint'); e.preventDefault(); e.stopPropagation(); } });
+    handles.push(h); return h; };
+  const placeHandles = () => { for (const h of handles) { const on = !h.on || h.on(W); h.b.hidden = !on; if (!on) continue; const p = h.at(W, S), r = Math.max(24, typeof h.r === 'function' ? h.r(W, S) : h.r || 24); h.b.style.width = h.b.style.height = 2 * r + 'px'; h.b.style.transform = `translate(${p.x - r}px,${p.y - r}px)`; h.b.classList.toggle('hint', !h.used); } };
+
+  const tags = {}; K.tag = (id, text, x, y, { op = 1, ax = 0.5, ay = 0.5, color = '', size = '' } = {}) => { let t = tags[id]; if (!t) { t = tags[id] = { e: K.h('span'), s: '' }; $('#tags').append(t.e); } if (t.s !== text) { t.e.textContent = text; t.s = text; } t.f = clock; t.e.style.opacity = op; t.e.style.color = color; t.e.style.fontSize = size; t.e.style.transform = `translate(${x}px,${y}px) translate(${-ax * 100}%,${-ay * 100}%)`; };
+  const sweepTags = () => { for (const k in tags) if (tags[k].f !== clock) tags[k].e.style.opacity = 0; };
+
+  const ui = { el: null };
+
+  const more = () => { const e = ui.root; if (e) e.classList.toggle('more', Math.max(0, ...[...e.children].filter((c) => c.offsetHeight).map((c) => c.getBoundingClientRect().bottom)) - e.getBoundingClientRect().bottom > 6); }, reveal = (e) => requestAnimationFrame(() => { const r = ui.root; if (!r || !r.contains(e)) return; const d = e.getBoundingClientRect().bottom - r.getBoundingClientRect().bottom; if (d > 0) r.scrollTop += d + 4; more(); }); ui.reveal = reveal;
+  const put = (e) => { ui.el.append(e); return e; };
+  ui.p = (html, cls = '') => put(K.h('p' + (cls ? '.' + cls : ''), { html }));
+  ui.eq = (html) => put(K.h('div.eq', { html }));
+
+  ui.guess = (id, options, onPick) => { const box = put(K.h('div', { role: 'group' })), bs = options.map((o, i) => K.h('button.pick', { type: 'button', onclick: () => { K.sfx.pick(); mem(id, i); mark(i); done(); if (onPick) onPick(i, W); } }, o)), mark = (i) => bs.forEach((b, j) => { b.classList.toggle('on', i === j); b.setAttribute('aria-pressed', i === j); }); bs.forEach((b) => box.append(b)); const m = mem(id); if (m != null) { mark(m); done(true); } return box; };
+
+  ui.quiz = (q, options, onOver, last = true) => { put(K.h('p', { html: q })); const box = put(K.h('div', { role: 'group' })), why = put(K.h('p.sub.why', { hidden: true, 'aria-live': 'polite' })); let miss = 0, over = false; if (last) quizzes++;
+    const show = (html, yes) => { why.hidden = false; why.className = 'sub why' + (yes ? ' yes' : ''); why.innerHTML = html; reveal(why); }, end = () => { over = true; bs.forEach((b) => { if (!b.classList.contains('yes')) b.hidden = true; }); if (onOver) onOver(W); if (last && !--quizzes) done(); };
+    const bs = options.map((o, i) => K.h('button.pick', { type: 'button', onclick: () => { if (over || bs[i].classList.contains('no')) return; if (o.ok) { bs[i].classList.add('yes'); K.sfx.ok(); end(); show(o.why, true); return; } miss++; bs[i].classList.add('no'); K.sfx.tap(); if (miss < 2) return show(o.why); const r = options.findIndex((x) => x.ok); bs[r].classList.add('yes'); end(); show(o.why.replace(/, think again[^.?!]*[.?!]/g, '.').replace(/Think again[^.?!]*[.?!]\s*/g, '') + '<br>' + options[r].why, true); } }, o.t)); bs.forEach((b) => box.append(b)); return box; };
+
+  ui.quizzes = (list) => { const host = ui.el, box = put(K.h('div')); quizzes++; const ask = (i) => { const o = list[i]; box.innerHTML = ''; ui.el = box; if (o.before) o.before(W); if (list.length > 1) ui.p(`Question ${i + 1} of ${list.length}`, 'sub'); ui.quiz(o.q, o.options, () => { if (o.after) o.after(W); if (i === list.length - 1) { if (!--quizzes) done(); return; } ui.el = box; const b = ui.buttons([{ text: 'Next question', on: () => ask(i + 1) }])[0]; b.classList.add('main'); reveal(b); ui.el = host; }, false); ui.el = host; }; ask(0); };
+  ui.slider = ({ label, min = 0, max = 1, step = 0.01, value, get, fmt = (v) => v, on }) => { const out = K.h('output'), r = K.h('input', { type: 'range', min, max, step, 'aria-label': label }), show = () => { out.textContent = fmt(+r.value); r.style.setProperty('--v', ((r.value - min) / (max - min)) * 100 + '%'); }, set = (v) => { r.value = v; show(); }; r.addEventListener('input', () => { K.audio(); show(); on(+r.value, W); }); r.addEventListener('pointerup', () => r.blur()); set(value !== undefined ? value : get(W)); if (get) live.push(() => { if (document.activeElement !== r || !r.matches(':active')) { const v = get(W); if (Math.abs(v - r.value) > step / 2) set(v); } }); put(K.h('label.sl', null, K.h('span', null, label, out), r)); return { set, input: r }; };
+  ui.buttons = (list) => { const box = put(K.h('div.row')); return list.map((o) => { const b = K.h('button.go', { type: 'button', onclick: () => { K.sfx.tap(); o.on(W); } }, o.text); if (o.active) live.push(() => { const a = !!o.active(W); b.classList.toggle('on', a); b.setAttribute('aria-pressed', a); }); box.append(b); return b; }); };
+
+  ui.tasks = (list, onAll) => { const ul = put(K.h('ul.tasks')), li = list.map((t) => { const e = K.h('li', null, t.text); ul.append(e); return e; }), ok = list.map(() => false); live.push((dt) => list.forEach((t, i) => { if (ok[i]) return; t.held = t.test(W) ? (t.held || 0) + dt : 0; if (t.held > (t.hold === undefined ? 0.35 : t.hold)) { ok[i] = true; li[i].classList.add('ok'); if (t.after) li[i].textContent = t.after; K.sfx.ok(); if (t.done) t.done(W); if (ok.every(Boolean)) { done(); if (onAll) onAll(W); } } })); return { ok }; };
+  ui.live = (fn) => { const e = put(K.h('p')); let last; live.push(() => { const s = fn(W); if (s !== last) { e.innerHTML = s; last = s; } }); return e; };
+  ui.copy = (text, label = 'Copy') => { const b = K.h('button.go', { type: 'button', onclick: () => { K.sfx.tap(); const ok = () => { b.textContent = 'Copied'; setTimeout(() => (b.textContent = label), 1600); }, old = () => { const t = K.h('textarea', { style: 'position:fixed;top:0;left:0;opacity:0' }); t.value = text; document.body.append(t); t.select(); try { document.execCommand('copy') ? ok() : (b.textContent = 'Can’t copy here'); } catch (e) { b.textContent = 'Can’t copy here'; } t.remove(); }; if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, old); else old(); } }, label); put(K.h('div.row', null, b)); return b; };
+
+  ui.nextStop = () => { const n = (window.LESSON || {}).next; if (n && !(fromHome && fromHome[1] === 'room')) put(K.h('div.row', null, K.h('a.go.stop', { href: `../${n.id}/index.html${fromHome ? '#home' : ''}` }, `Next: ${n.title}`))); };
+  K.ui = ui;
+
+  const store = {}; const mem = (k, v) => { const key = `aem:${L.id}:${k}`; if (v === undefined) { if (k in store) return store[k]; try { const s = sessionStorage.getItem(key); return s == null ? null : JSON.parse(s); } catch (e) { return null; } } store[k] = v; try { sessionStorage.setItem(key, JSON.stringify(v)); } catch (e) {  } }; K.mem = mem;
+
+  let tall = 0, press = false, late = false; const watch = window.ResizeObserver ? new ResizeObserver(() => { more(); const h = $('#panel').offsetHeight; if (S.portrait && cur >= 0 && Math.abs(h - tall) > 4 && !testing) { if (press) late = true; else layout(); } tall = h; }) : null;
+  window.addEventListener('pointerdown', (e) => { press = !!(e.target.closest && e.target.closest('#stage,#handles')); }, true); ['pointerup', 'pointercancel'].forEach((n) => window.addEventListener(n, () => { press = false; if (late) { late = false; layout(); } }, true));
+  let live = [], seen = [], finished = false, quizzes = 0, dots = [], next, prev;
+  const done = (quiet) => { if (finished) return; finished = true; next.classList.add('main'); if (!quiet && L.scenes[cur].onDone) L.scenes[cur].onDone(W); };
+  K.done = done;
+  const go = (i) => {
+    i = K.clamp(i, 0, L.scenes.length - 1); if (i === cur) return; const from = cur, old = L.scenes[cur]; if (old && old.leave) old.leave(W);
+    cur = i; waits = []; live = []; finished = false; quizzes = 0; seen[i] = true; const s = L.scenes[i], box = K.h('div.in.rise'); next.classList.remove('main'); handles.forEach((h) => { h.used = false; });
+    box.append(K.h('h1', { html: s.h })); if (s.p) [].concat(s.p).forEach((t) => box.append(K.h('p', { html: t }))); ui.el = ui.root = box; box.addEventListener('scroll', more); if (s.ui) s.ui(ui, W); $('#panel').replaceChildren ? $('#panel').replaceChildren(box) : ($('#panel').innerHTML = '', $('#panel').append(box));
+    $('#panel').hidden = !!s.bare; dots.forEach((d, j) => { d.classList.toggle('on', j === i); d.classList.toggle('seen', !!seen[j]); d.setAttribute('aria-current', j === i ? 'step' : 'false'); }); prev.disabled = i === 0; next.textContent = i === L.scenes.length - 1 ? 'Start again' : s.next || 'Continue'; if (!s.ui || s.free) done(true);
+    layout(from < 0); tall = $('#panel').offsetHeight; more(); if (watch) { watch.disconnect(); watch.observe(box); } try { history.replaceState(null, '', '#' + (K.noGL ? 'nogl&' : '') + (fromHome ? fromHome[1] + '&' : '') + 'p' + (i + 1)); } catch (e) {  } if (s.enter) s.enter(W, from); note(); if (from >= 0) K.sfx.page();
+  };
+
+  const step = (d) => { const s = L.scenes[cur]; if (s.turn && s.turn(d, W)) return; if (d > 0 && cur === L.scenes.length - 1) go(0); else go(cur + d); };
+  K.nextText = (text, main) => { next.textContent = text; next.classList.toggle('main', !!main); };
+  const note = () => { const s = L.scenes[cur], n = $('#note'), A = (window.LESSON || {}).about || {}, li = (a) => '<ul>' + (a || []).map((x) => `<li>${x}</li>`).join('') + '</ul>', open = n.querySelector('details') && n.querySelector('details').open; n.innerHTML = '';
+    n.append(K.h('h2', null, `Teacher notes ${cur + 1} / ${L.scenes.length}`), K.h('p', { html: s.say || 'No notes for this page.' }), K.h('small', null, `About ${s.min || 1} min. Keys: T hides notes, B blacks out the screen, F goes full screen.`));
+    n.append(K.h('details', open ? { open: true } : null, K.h('summary', null, 'About this lesson'), K.h('div', { html: `<p>${A.fit || ''}</p>${A.simplified ? '<p>What we simplified so that you can see it clearly:</p>' + li(A.simplified) : ''}${A.sources ? '<p>Sources:</p>' + li(A.sources) : ''}<p>Free and open source. Made by people and AI together, and translated from Chinese by AI. Unofficial, and not authorized or endorsed by any publisher. ${A.net || 'It makes no network calls and collects nothing. '}Your guesses stay in this tab and disappear when you close it.</p>` }), K.h('button', { type: 'button', onclick: (e) => { for (const k in store) delete store[k]; try { [localStorage, sessionStorage].forEach((s) => Object.keys(s).filter((k) => k.indexOf('aem:') === 0).forEach((k) => s.removeItem(k))); } catch (_) {  } e.target.textContent = 'Cleared'; } }, 'Clear my answers'))); };
+
+  const icon = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`, I = { on: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500zM15.500 9a4 4 0 010 6M18 6.500a7.500 7.500 0 010 11"/>', off: '<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5"/>', full: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', note: '<path d="M5 4h14v16H5zM8.500 9h7M8.500 12.500h7M8.500 16h4"/>' };
+  const fromHome = /[#&](home|room)\b/.exec(location.hash), home = () => fromHome || /\.github\.io$/.test(location.hostname);
+  const chrome = () => {
+    const snd = K.h('button', { type: 'button', 'aria-label': 'Sound', html: icon(mute ? I.off : I.on), onclick: () => { mute = !mute; try { localStorage.setItem('aem:mute', mute ? '1' : '0'); } catch (e) {  } K.audio(); if (out) out.gain.value = mute ? 0 : 0.5; snd.innerHTML = icon(mute ? I.off : I.on); } });
+    const R = document.documentElement, canFull = R.requestFullscreen || R.webkitRequestFullscreen, full = () => { const on = document.fullscreenElement || document.webkitFullscreenElement; (on ? document.exitFullscreen || document.webkitExitFullscreen : canFull).call(on ? document : R); };
+    $('#bar').append(home() ? K.h('a.name', { href: '../index.html', onclick: (e) => { if (fromHome && fromHome[1] === 'room') { e.preventDefault(); window.parent.postMessage('aem:home', '*'); } }, html: `${icon('<path d="M14.5 5l-7 7 7 7"/>')}<span>All lessons</span>` }) : K.h('span.name', null, L.title), K.h('button', { type: 'button', 'aria-label': 'Teacher notes', html: icon(I.note), onclick: () => ($('#note').hidden = !$('#note').hidden) }), snd); if (canFull) $('#bar').append(K.h('button', { type: 'button', 'aria-label': 'Full screen', html: icon(I.full), onclick: full }));
+    prev = K.h('button.go.prev', { type: 'button', 'aria-label': 'Previous page', html: icon('<path d="M14.500 5.500L8 12l6.500 6.500"/>'), onclick: () => step(-1) }); prev.firstChild.setAttribute('style', 'width:1.4rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round'); next = K.h('button.go.next', { type: 'button', onclick: () => step(1) }); dots = L.scenes.map((s, i) => K.h('button', { type: 'button', 'aria-label': `Page ${i + 1}`, onclick: () => go(i) }, K.h('i'))); const d = K.h('div.dots', null, ...dots); $('#nav').append(prev, d, K.h('span', { style: 'flex:1' }), next);
+
+    window.addEventListener('keydown', (e) => { document.body.classList.add('kb'); const k = e.key, t = document.activeElement, busy = t && t !== document.body && (t.tagName === 'INPUT' || t.tagName === 'BUTTON' || t.tagName === 'SUMMARY'), range = t && t.type === 'range'; if (k === 'F5' && (document.fullscreenElement || document.webkitFullscreenElement)) e.preventDefault(); if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+      if (k === 'PageDown' || (!range && (k === 'ArrowRight' || k === 'ArrowDown')) || (!busy && (k === ' ' || k === 'Enter'))) { step(1); e.preventDefault(); } else if (k === 'PageUp' || (!range && (k === 'ArrowLeft' || k === 'ArrowUp'))) { step(-1); e.preventDefault(); } else if (/^[bB.,]$/.test(k)) $('#black').hidden = !$('#black').hidden; else if (/^[fF]$/.test(k) && canFull) full(); else if (/^[tT]$/.test(k)) $('#note').hidden = !$('#note').hidden; });
+    window.addEventListener('contextmenu', (e) => e.preventDefault());
+    window.addEventListener('pointerdown', () => { document.body.classList.remove('kb'); K.audio(); }, true); $('#black').addEventListener('click', () => ($('#black').hidden = true));
+  };
+
+  const update = (dt) => { clock += dt; runTweens(dt); runWaits(dt); if (L.update) L.update(W, dt, clock); live.forEach((f) => f(dt)); };
+  const paint = () => { if (G) G.begin(); ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0); ctx.clearRect(0, 0, S.w, S.h); L.draw(W, S, G, clock); placeHandles(); sweepTags(); };
+  let last = 0, slow = 0; const frame = (now) => { if (testing) return; requestAnimationFrame(frame); try { if (S.w !== Math.max(1, window.innerWidth) || S.h !== Math.max(1, window.innerHeight)) fit(); tick(now); } catch (e) { if (!K.failed) console.error(e); K.failed = true; } };
+  const tick = (now) => { const raw = (now - last) / 1000; last = now; if (raw > 0 && raw < 0.5) { update(Math.min(raw, 0.05)); paint(); slow = K.lerp(slow, raw, 0.05); if (slow > 0.03 && S.q > 0.5 && clock > 3) { S.q *= 0.8; slow = 0; fit(); } } };
+
+  K.lesson = (def) => {
+    L = def; const meta = window.LESSON || {}; L.id = L.id || meta.id; L.title = L.title || meta.title; $('#stage').append(cv); chrome(); W = L.setup ? L.setup(S) || {} : {}; K.W = W;
+    const start = () => { fit(); startGL(); const at = /[#&]p(\d+)/.exec(location.hash); go(at ? at[1] - 1 : 0); window.addEventListener('resize', fit); requestAnimationFrame((t) => { last = t; requestAnimationFrame(frame); }); const bt = $('#boot'); if (bt) bt.remove(); K.ready = true; };
+    (document.fonts && document.fonts.load ? Promise.race([document.fonts.load('20px KeKai', 'A'), new Promise((r) => setTimeout(r, 1500))]) : Promise.resolve()).then(start, start);
+  };
+
+  K.test = { on() { testing = true; document.body.classList.add('still'); }, go, bare(i) { L.scenes[i].bare = true; go(i); }, get i() { return cur; }, get n() { return L.scenes.length; }, get done() { return finished; }, get W() { return W; }, get gl() { return !!G; }, run(sec) { testing = true; for (let t = 0; t < sec; t += 1 / 60) update(1 / 60); layout(true); paint(); }, handles };
+})();
+
+const Moths = (() => {
+  const floor = Math.floor, imul = Math.imul;
+  const N = 30, START = [[1, 1, 3], [1, 0, 6], [0, 0, 21]];
+  const FULL = 12, LOOKS = 46;
+  const rng = (seed = 1) => { let s = seed >>> 0; return () => { s = (s + 0x6d2b79f5) >>> 0; let t = s; t = imul(t ^ (t >>> 15), t | 1); t ^= t + imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+
+  let uid = 0;
+  const moth = (gen, a, b, ma, pa, r) => Object.freeze({ id: ++uid, gen, a, b, dark: a + b > 0, ma, pa, v: floor(r() * 16), rot: (r() - 0.5) * 3.4, u: r(), w: r(), size: 0.84 + r() * 0.30 });
+  const shuffle = (list, r) => { for (let i = list.length; i-- > 1;) { const j = floor(r() * (i + 1)), t = list[i]; list[i] = list[j]; list[j] = t; } return list; };
+  const first = (r) => { const list = []; START.forEach(([a, b, n]) => { for (let i = 0; i < n; i++) list.push([a, b]); }); return shuffle(list, r).map(([a, b]) => moth(1, a, b, null, null, r)); };
+
+  const share = (pop) => pop.filter((m) => m.dark).length / pop.length;
+  const freq = (pop) => pop.reduce((n, m) => n + m.a + m.b, 0) / (2 * pop.length);
+
+  const LUM = { soot: 0.054, clean: 0.33, dark: 0.045, light: 0.39 };
+  const contrast = (dark, bark) => { const a = dark ? LUM.dark : LUM.light, b = LUM[bark]; return Math.abs(a - b) / (a + b); };
+  const notice = (dark, bark) => { const c = contrast(dark, bark); return 0.02 + 0.9 * c * c / (c * c + 0.16); };
+
+  const hunt = (pop, bark, r, full = FULL, looks = LOOKS) => { const left = pop.slice(), got = []; if (!bark) { while (got.length < full && left.length > 2) got.push(left.splice(floor(r() * left.length), 1)[0]); return got; } for (let i = 0; i < looks && got.length < full && left.length > 2; i++) { const k = floor(r() * left.length); if (r() < notice(left[k].dark, bark)) got.push(left.splice(k, 1)[0]); } return got; };
+
+  const breed = (alive, r, n = N) => { const one = (p) => (r() < 0.5 ? p.a : p.b), kids = [], gen = alive[0].gen + 1; for (let i = 0; i < n; i++) { const k = floor(r() * alive.length), j = (k + 1 + floor(r() * (alive.length - 1))) % alive.length; kids.push(moth(gen, one(alive[k]), one(alive[j]), alive[k], alive[j], r)); } return kids; };
+
+  const run = (seed, gens, bark, ate) => { const r = rng(seed), out = { share: [], freq: [], ate: [], pops: [] }; let pop = first(r); for (let g = 1; ; g++) { out.pops.push(pop); out.share.push(share(pop)); out.freq.push(freq(pop)); if (g === gens) return out; const got = bark ? hunt(pop, bark, r) : hunt(pop, null, r, ate ? ate[g - 1] : FULL); out.ate.push(got.length); pop = breed(pop.filter((m) => got.indexOf(m) < 0), r); } };
+
+  const picky = (gens) => { const n = (f, d) => gens.reduce((k, g) => k + f(g).filter((m) => m.dark === d).length, 0), all = (g) => g.pop, ate = (g) => g.eaten, tl = n(all, false), td = n(all, true), el = n(ate, false), ed = n(ate, true), p = (el + ed) / (tl + td), se = Math.sqrt(p * (1 - p) * (1 / Math.max(1, tl) + 1 / Math.max(1, td))); return se > 0 ? (el / Math.max(1, tl) - ed / Math.max(1, td)) / se : 0; };
+
+  const textbook = (years, up = 1.1, down = 0.9) => { let g = [0.1, 0.2, 0.7]; const out = [g]; while (out.length < years) { const x = [g[0] * up, g[1] * up, g[2] * down], s = x[0] + x[1] + x[2]; g = x.map((v) => v / s); out.push(g); } return out.map((v) => ({ SS: v[0], Ss: v[1], ss: v[2], S: v[0] + v[1] / 2 })); };
+
+  const REAL = { first: 1848, manchester: [1895, 98], cambridge: [[2001, 12], [2007, 1]], majerus: { all: 4864, light: [4522, 963], dark: [342, 100] } };
+
+  const EXAMPLE = { seed: 14, back: 77 };
+  return { EXAMPLE, N, FULL, rng, moth, first, share, freq, LUM, contrast, notice, hunt, breed, run, picky, textbook, REAL };
+})();
+
+(() => {
+
+  const TEX = 104, UNIT = 'const float TX=104.;';
+  const barkH = UNIT + `uniform vec2 uOff;
+vec2 h2(vec2 p){return vec2(hash(p),hash(p+vec2(37.7,11.3)));}
+vec2 plate(vec2 q,vec2 A,float shut){vec2 c=q*A,g=floor(c),f=c-g,mr=vec2(0.),mg=vec2(0.);float md=9.;for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 n=vec2(float(i),float(j)),r=n+.10+.80*h2(g+n)-f;float d=dot(r,r);if(d<md){md=d;mr=r;mg=n;}}float e=9.;for(int j=-2;j<=2;j++)for(int i=-2;i<=2;i++){vec2 n=mg+vec2(float(i),float(j)),r=n+.10+.80*h2(g+n)-f,k=r-mr;if(dot(k,k)>1e-4){k=normalize(k);vec2 w=k*A;float len=length(w),flat_=abs(w.y)/len,cl=hash(g+mg+n)+hash(g+mg);e=min(e,dot(.5*(mr+r),k)/len+shut*smoothstep(.25,.95,flat_)*fract(cl*7.));}}return vec2(e,hash(g+mg+3.1));}
+void main(){vec2 p=uv*uRes/TX+uOff,q=p,k=mat2(.80,.60,-.60,.80)*p;
+q.x+=.85*(fbm(p*vec2(.40,.17)+3.)-.5)+.34*(noise(p*vec2(1.1,.62)+7.)-.5)+.15*(noise(p*vec2(3.1,1.7)+70.)-.5);q.y+=1.1*(noise(p*vec2(.8,.3)+21.)-.5)+.5*(noise(p*vec2(2.2,.9)+31.)-.5);
+float rough=fbm(k*4.3+40.)-.5;vec2 a=plate(q,vec2(.86,.150),.34),b=plate(q+5.+.10*vec2(noise(k*6.+4.),noise(k*6.+2.)),vec2(2.3,.52),.16);
+float deep=.42+.58*smoothstep(.22,.55,noise(p*vec2(.55,.26)+60.)),e=a.x+.24*rough+.06*(noise(k*15.)-.5);
+float h=smoothstep(-.02,.20,e)*deep+(1.-deep)*.95+.30*smoothstep(.05,.60,a.x)+.24*(a.y-.5)*smoothstep(.0,.3,e);
+float eb=b.x+.13*rough;h-=.20*(1.-smoothstep(.0,.075,eb))*smoothstep(.02,.2,e)*smoothstep(.2,.5,b.y);h+=.13*(b.y-.5)*smoothstep(.0,.12,eb);
+float fl=fbm(q*vec2(1.9,.62)+vec2(a.y*31.,b.y*9.))*8.+rough*2.2,st=floor(fl)+smoothstep(.62,.96,fract(fl))-.10*fract(fl);h+=st*.062*smoothstep(-.02,.2,e);
+float fib=fbm(vec2(q.x*13.+3.*fbm(k*1.2),q.y*1.25));h+=(fib-.5)*.24;float rid=abs(noise(vec2(q.x*5.2+1.2*rough,q.y*.55)+80.)-.5);h-=.16*(1.-smoothstep(.0,.08,rid))*smoothstep(.38,.6,noise(p*.6+13.));
+h+=.12*(fbm(k*11.)-.5)+.045*(noise(k*34.)-.5);h=clamp(h/2.3+.05,0.,.999);
+float cr=1.-smoothstep(.0,.20,e);gl_FragColor=vec4(floor(h*255.)/255.,fract(h*255.),cr,a.y);}`;
+
+  const barkL = `uniform sampler2D uH;uniform vec3 uL;float R0(vec2 u){vec2 t=texture2D(uH,u).xy;return t.x+t.y/255.;}
+float H(vec2 u){vec2 q=u*uRes-.5,f=fract(q),d=1./uRes,i=(floor(q)+.5)*d;return mix(mix(R0(i),R0(i+vec2(d.x,0.)),f.x),mix(R0(i+vec2(0.,d.y)),R0(i+d),f.x),f.y);}
+void main(){vec2 d=1./uRes;float Z=58.,h=R0(uv),ny=0.,nl=0.,ao=0.;for(int i=0;i<30;i++){float f=float(i),r=2.+f*1.25,a=f*2.39996;ao+=clamp((R0(uv+vec2(cos(a),sin(a))*r*d)-h)*Z/r-.08,0.,1.);}ao=1.-clamp(ao/30.*1.75,0.,.94);
+vec2 s=normalize(uL.xy);float tl=uL.z/length(uL.xy),j=hash(uv*uRes);vec3 L=normalize(uL);
+for(int k=0;k<4;k++){float g=float(k);vec2 u=uv+(vec2(mod(g,2.),floor(g*.5))-.5)*.62*d;float hh=H(u);vec3 n=normalize(vec3((H(u-vec2(d.x,0.))-H(u+vec2(d.x,0.)))*Z*.5,(H(u-vec2(0.,d.y))-H(u+vec2(0.,d.y)))*Z*.5,1.));
+float sh=1.;for(int i=1;i<=24;i++){float r=(float(i)-.5+fract(j+g*.25))*2.1,o=(H(u+s*r*d)-hh)*Z-r*tl;sh=min(sh,1.-clamp(o*.42/(1.+r*.06),0.,1.));}nl+=max(dot(n,L),0.)*sh*.25;ny+=n.y*.25;}
+gl_FragColor=vec4(ao*(.72+.28*ny),nl,h,texture2D(uH,uv).z);}`;
+
+  const barkC = UNIT + `uniform sampler2D uH;uniform vec2 uOff;uniform float uClean;
+void main(){vec2 p=uv*uRes/TX+uOff;vec4 t=texture2D(uH,uv);float h=t.x+t.y/255.,g=fbm(p*vec2(9.,2.)+3.),m=fbm(p*.55+90.),f=noise(p*30.);
+vec3 soot=mix(vec3(.022,.020,.0185),vec3(.062,.053,.047),smoothstep(.25,.8,h+.35*(g-.5)));soot=mix(soot,vec3(.080,.062,.049),smoothstep(.52,.8,fbm(p*vec2(1.3,.5)+t.w*9.))*.55);soot*=.62+.76*g;
+vec3 wood=mix(vec3(.10,.085,.07),vec3(.30,.27,.23),smoothstep(.22,.8,h+.3*(g-.5)));wood*=.75+.5*g;
+vec2 w=p+.28*vec2(fbm(p*2.3),fbm(p*2.3+8.));float a=fbm(w*1.05+30.),b=fbm(w*1.5+55.),rim=fbm(p*8.)*.10;
+float l1=smoothstep(.47,.53,a+rim*.6-.03),l2=smoothstep(.54,.58,b+rim-.04);float dots=smoothstep(.70,.80,noise(p*17.+4.)*.62+noise(p*31.)*.42);
+vec3 gray=mix(vec3(.24,.26,.215),vec3(.38,.395,.335),fbm(p*6.))*(1.-.80*dots),bone=mix(vec3(.33,.315,.275),vec3(.50,.48,.43),fbm(p*7.+3.))*(1.-.72*smoothstep(.72,.8,noise(p*22.+40.)*.6+noise(p*37.)*.45));
+vec3 clean=mix(wood,gray,l1*.93);clean=mix(clean,bone,l2*.9);
+float few=smoothstep(.655,.69,a*.6+b*.45+rim*.4);soot=mix(soot,vec3(.095,.102,.080)*(1.-.6*dots),few*.6);
+float damp=smoothstep(.50,.66,m+.10*f)*smoothstep(.25,.75,t.z+.35*(1.-h));vec3 moss=mix(vec3(.030,.040,.016),vec3(.115,.135,.045),fbm(p*22.));soot=mix(soot,moss*.45,damp*.7);clean=mix(clean,moss*1.1,damp*.6);
+gl_FragColor=vec4(sqrt(mix(soot,clean,uClean)),1.);}`;
+
+  const mothG = `uniform float uPass,uFine;uniform vec2 uGrid;uniform vec4 uIds;
+float smin(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
+float up(float u){return .285-.190*u-.115*u*u+.055*sin(u*3.14);}
+float lo(float u){return u<.60?.03-.40*pow(u/.60,1.12):-.37+.35*pow((u-.60)/.40,2.9);}
+float hw(float u){float k=(u-.31)/.40;return -.27-.30*sqrt(max(0.,1.-k*k))+.010*sin(u*52.);}
+float fore(vec2 c,float u){return smin(up(u)-c.y,c.y-lo(u),.09);}
+float body(vec2 c){float ab=length(c-vec2(0.,clamp(c.y,-.43,.05)))-mix(.030,.098,smoothstep(-.47,-.04,c.y)),th=length((c-vec2(0.,.150))*vec2(1.,.80))-.142,hd=length((c-vec2(0.,.318))*vec2(.85,1.))-.058;return smin(ab,min(th,hd),.05);}
+float height(vec2 c,float id){float u=abs(c.x),fw=fore(c,u),b=body(c),r=length(vec2(u,c.y-.22)),th=atan(c.y-.22,u);float h=.016*smoothstep(-.02,.03,fw)+.007*sin(th*30.)*smoothstep(.1,.5,r)+.075*sin(u*2.5);float t=clamp(-b/.12,0.,1.);h+=.092*t*(2.-t)+.010*noise(c*70.*uFine+id);return h;}
+void main(){vec2 k=uv*uGrid,g=floor(k);float n0=g.x+g.y*uGrid.x,id=uGrid.x>4.?n0:n0<.5?uIds.x:n0<1.5?uIds.y:n0<2.5?uIds.z:uIds.w,dk=step(15.5,id);vec2 c=(fract(k)-.5)*2.40;c.y-=.05;c.x+=.012*(noise(c*3.+id*7.)-.5);float u=abs(c.x),px=.011/uFine,sd=id*13.7;
+float fw=fore(c,u),hn=c.y-hw(u),b=body(c)+.026*(noise(c*vec2(52.,30.)+id)-.5);float aF=smoothstep(-px,px,fw)*step(u,1.),aH=smoothstep(-px,px,min(hn,.02-c.y))*smoothstep(.72,.70,u),aB=smoothstep(px,-px,b);
+float s=u,ay=.345+.34*s-.40*s*s,an=smoothstep(.016,.004,abs(c.y-ay)*(.80+.30*step(.5,fract(s*46.))))*step(s,.42)*step(.012,s);
+float al=max(max(aF,aH),max(aB,an*.85));if(uPass>.5){float e=.009;vec2 n=vec2(height(c-vec2(e,0.),id)-height(c+vec2(e,0.),id),height(c-vec2(0.,e),id)-height(c+vec2(0.,e),id))/(2.*e);n=clamp(n*.42,-.95,.95);
+float ao=1.-.42*smoothstep(.085,.0,b)*(1.-aB)-.62*smoothstep(.055,.0,-fw)*step(fw,0.)*(1.-aB);gl_FragColor=vec4(n*.5+.5,ao,al);return;}
+vec2 w=vec2(u,c.y-.22);float r=length(w*vec2(1.,1.18)),th=atan(w.y,w.x),z=.014*sin(th*15.+sd)+.13*(noise(vec2(th*4.5,sd))-.5)+.05*(noise(c*19.+sd)-.5);
+float hind=(1.-aF),nz=smoothstep(.22,.62,noise(c*11.+sd*5.)),L1=1.-smoothstep(.008,.058,abs(r+z-.34)),L2=1.-smoothstep(.004,.040,abs(r+z*1.3-.53)),L3=1.-smoothstep(.010,.064,abs(r+z*1.4-.75)),ln=max(max(L1*.9,L2*.6),L3)*nz*(1.-hind*.30),costa=smoothstep(.075,.0,up(u)-c.y)*aF*step(.45,fract(u*7.+sd));
+float mott=fbm(c*vec2(3.2,3.6)+sd*3.),pep=noise(c*vec2(48.,43.)*uFine+sd)*.54+noise(c*92.*uFine+sd*2.)*.44+(mott-.5)*.34+ln*.34+costa*.22,spk=smoothstep(.545,.70,pep);
+float vein=1.-smoothstep(.0,.10,abs(fract(th*4.6+.3)-.5)),fr=smoothstep(.036,.010,min(fw>0.?c.y-lo(u):9.,hind>.5?hn:9.))*step(.3,u),chk=step(.5,fract(th*13.+r*2.)),shade=mix(1.,.80,hind)*(.84+.16*smoothstep(.0,.55,r));
+vec3 lt=mix(vec3(.315,.300,.262),vec3(.46,.445,.398),fbm(c*7.+sd));lt=mix(lt,vec3(.285,.245,.195),smoothstep(.50,.78,fbm(c*4.2+sd*1.3+20.))*.45);lt=mix(lt,vec3(.062,.054,.048),clamp(spk*.84+ln*.20,0.,.93));lt*=shade*(1.-.15*vein*(1.-spk));lt=mix(lt,vec3(.07,.06,.05),fr*chk*.75);
+vec3 dn=mix(vec3(.023,.0205,.0195),vec3(.060,.052,.046),smoothstep(.25,.75,mott+.25*(noise(c*50.*uFine+sd)-.5)));dn*=(1.-.55*ln)*mix(1.,.88,hind);dn+=vec3(.050,.045,.039)*smoothstep(.70,.82,noise(c*66.*uFine+sd)*.6+noise(c*104.*uFine)*.42)*(.4+.8*mott);dn+=vec3(.018,.015,.012)*vein;dn=mix(dn,dn*.6,fr*chk);
+float dot0=smoothstep(.030,.014,length(w-vec2(.150,-.035)));dn=mix(dn,vec3(.26,.24,.205),dot0*.7);
+float fur=noise(vec2(c.x*60.,c.y*26.)*uFine+sd),bd=smoothstep(.38,.72,noise(vec2(c.x*24.,c.y*30.)+sd)),seg=smoothstep(.45,.95,sin(c.y*58.))*step(c.y,.02);vec3 bl=mix(vec3(.160,.148,.126),vec3(.335,.320,.282),fur);bl=mix(bl,vec3(.055,.048,.042),max(bd*.60,(1.-smoothstep(.026,.056,abs(c.y-.228+.10*u)))*.88));bl*=1.-.42*seg;
+vec3 bn=mix(vec3(.026,.023,.021),vec3(.066,.056,.049),fur)*(1.-.30*seg);vec3 col=mix(mix(lt,dn,dk),mix(bl,bn,dk),aB);col=mix(col,mix(vec3(.13,.11,.09),vec3(.035,.03,.026),dk),an*(1.-aB)*(1.-max(aF,aH)));gl_FragColor=vec4(sqrt(max(col,0.)),al);}`;
+
+  const LIGHT = `uniform sampler2D uLeaf;uniform vec2 uView;uniform vec3 uHead;uniform float uDay,uTall,uTop,uBare;
+float leaf(vec2 px){vec2 q=px/uView.y;float t=uTime;q+=.006*vec2(sin(t*.7+q.y*5.),sin(t*.53+q.x*4.));vec2 a=q*.62+vec2(.012*sin(t*.23),.010*sin(t*.31)),b=q*.98+vec2(.35+.020*sin(t*.29+1.),.2+.014*sin(t*.37));float s=texture2D(uLeaf,a,3.4).r*.62+texture2D(uLeaf,b,2.4).r*.38;return mix(.22,1.,smoothstep(.26,.86,s));}
+float trunk(vec2 px){vec2 q=px/uView;float s=mix(smoothstep(.10+.22*uTop,.60-.04*uTop,q.x)*(1.-.35*smoothstep(.84,1.06,q.x)),smoothstep(-.5,.30,q.x)*(1.-.45*smoothstep(.72,1.1,q.x)),uTall);s=mix(s,.55+.45*s,uBare);return mix(.055-.045*uTop*(1.-uTall),1.,s)*mix(uHead.z,1.,smoothstep(uHead.x,uHead.y,q.y))*mix(.42,1.,smoothstep(1.02,.86,q.y));}
+vec3 lit(vec3 alb,float amb,float dir,vec2 px,vec3 sky){float k=trunk(px),l=leaf(px);return alb*(sky*amb*.95*mix(.16,1.,k)+vec3(1.,.80,.56)*2.9*dir*l*k)*uDay;}
+vec3 film(vec3 c){c*=1.40;c=(c*(2.51*c+.03))/(c*(2.43*c+.59)+.14);return pow(clamp(c,0.,1.),vec3(1./2.2));}
+`;
+
+  const barkF = LIGHT + `uniform sampler2D uLit,uSoot,uPaleT;uniform vec2 uScale,uPale;uniform vec4 uCard[3];uniform float uTilt[3],uRem,uCurl;
+float box(vec2 q,vec2 b){return max(max(-q.x,q.x-b.x),max(-q.y,q.y-b.y));}
+void main(){vec2 px=vec2(uv.x,1.-uv.y)*uRes,t=vec2(px.x,-px.y)*uScale;vec4 l=texture2D(uLit,t);vec3 a=texture2D(uSoot,t).rgb;float g=max(uPale.x,uPale.y);
+if(g>0.){float n=noise(px/uView.y*7.)*.55+noise(px/uView.y*19.+9.)*.25+l.z*.35,m=mix(.65,.50,max(uBare,uTall)),w=max(uPale.x,uPale.y*smoothstep(m-.09,m+.09,px.x/uView.x+.10*(n-.5)));a=mix(a,texture2D(uPaleT,t).rgb,smoothstep(n-.02,n+.16,w*1.22));}
+vec3 c=film(lit(a*a,l.x,l.y,px,vec3(.36,.43,.52)));
+for(int i=0;i<3;i++){vec4 k=uCard[i];vec2 b=k.zw-k.xy;if(b.x<2.)continue;float A=uTilt[i];vec2 q=px-k.xy;q=vec2(q.x+q.y*A,q.y-q.x*A);float d=box(q,b)+(noise(px*.42+k.zw)-.5)*1.5+(noise(px*.07)-.5)*1.6;
+c*=1.-.62*smoothstep(.34*uRem,-.30*uRem,box(q-vec2(-.42,.30)*uRem*(1.+.7*uCurl),b));if(d>2.)continue;
+float f=noise(vec2(px.x*.055+2.5*noise(px*.018),px.y*.62))*.5+noise(px*.8)*.3+noise(px*vec2(.12,.02))*.2,u=q.x/uRem;vec3 m=vec3(.672,.618,.513)*(.945+.085*f)*(.955+.05*q.x/uView.x-.045*q.y/uView.y)*(.885+.125*leaf(px));m*=1.-.055*smoothstep(.74,.98,noise(vec2(px.x*.93+px.y*.37,(px.y*.93-px.x*.37)*7.)*.115+31.))-.050*smoothstep(.76,.98,noise(vec2(px.x*.62-px.y*.78,(px.y*.62+px.x*.78)*6.)*.13+67.));
+m*=1.+.13*smoothstep(2.6,.4,min(q.y,b.x-q.x))-.20*smoothstep(2.6,.4,min(q.x,b.y-q.y));m*=1.+uCurl*(.17*smoothstep(.55,.1,abs(u-.35))-.24*smoothstep(.75,.0,abs(u-1.25)));c=mix(c,m,smoothstep(.75,-.75,d));}
+gl_FragColor=vec4(c+(hash(px+fract(uTime))-.5)*.012,1.);}`;
+  const mothF = LIGHT + `uniform sampler2D uCol,uNor,uLit;uniform vec2 uCell,uGrid,uPos,uOrg,uScale,uDir;uniform vec4 uRot;uniform float uW,uLift,uFlat;
+vec2 cell(vec2 c){return (uCell+clamp(c*.5+.5,.004,.996))/uGrid;}
+vec2 toM(vec2 d){d/=uW*.60;d.y=-d.y;return vec2((d.x*uRot.x+d.y*uRot.y)/uRot.z,-d.x*uRot.y+d.y*uRot.x);}
+void main(){vec2 px=uOrg+vec2(uv.x,1.-uv.y)*uRes,d=px-uPos,c=toM(d);vec4 o=vec4(0.);
+vec2 so=uDir*uW*(.030+.15*uLift);vec2 s=toM(d-so);float sh=0.,R=.050+.18*uLift;for(int i=0;i<9;i++){float f=float(i),an=f*2.39996;vec2 q=s+vec2(cos(an),sin(an))*R*sqrt(f/8.);sh+=texture2D(uCol,cell(q),1.5).a*step(max(abs(q.x),abs(q.y)),.97);}sh=sh/9.*mix(.80,.44,uLift);
+vec4 a=texture2D(uCol,cell(c)),n=texture2D(uNor,cell(c)),l=texture2D(uLit,vec2(px.x,-px.y)*uScale,2.6);a.a*=step(max(abs(c.x),abs(c.y)),.97);
+vec2 w=n.xy*2.-1.,m=mix(vec2(w.x*uRot.x-w.y*uRot.y,w.x*uRot.y+w.y*uRot.x),w,uFlat);float nl=max(dot(normalize(vec3(m*1.15,1.)),normalize(vec3(-uDir.x,uDir.y,.62))),0.);vec3 alb=a.rgb*a.rgb;
+vec4 f=texture2D(uLit,vec2(px.x,-px.y)*uScale,.7);float drape=mix(1.,clamp(f.y/max(l.y,.10),.25,1.7),.55);
+float dir=nl*mix(mix(.55,1.,smoothstep(.05,.45,l.y))*drape,1.,uLift),amb=n.z*mix(mix(.7,1.,l.x)*mix(1.,f.x/max(l.x,.2),.5),1.,uLift);
+vec3 k=mix(film(lit(alb,amb,dir*.80,px,vec3(.41,.43,.45))),film(alb*(vec3(.44,.43,.42)*n.z+vec3(1.,.92,.81)*1.45*nl)),uFlat);o=vec4(k,1.)*a.a;
+o+=vec4(0.,0.,0.,sh)*(1.-o.a);gl_FragColor=o;}`;
+
+  const mothFlat = LIGHT + `uniform sampler2D uCol,uNor;void main(){vec4 a=texture2D(uCol,uv),n=texture2D(uNor,uv);float nl=max(dot(normalize(vec3((n.xy*2.-1.)*1.15,1.)),normalize(vec3(.84,.54,.62))),0.);gl_FragColor=vec4(film(a.rgb*a.rgb*(vec3(.44,.43,.42)*n.z+vec3(1.,.92,.81)*1.45*nl)),a.a);}`;
+
+  const R = { gl: false, img: null }, C = { ink: '#2a231e', bone: '#efe8d8', rust: '#7c2809', card: '#a99c82', amber: '#eba24c' };
+  const SUN = [0.80, 0.52, 0.42], DIR = (() => { const l = Math.hypot(SUN[0], SUN[1]); return [-SUN[0] / l, SUN[1] / l]; })();
+  const T = (s) => (K.calm ? 0.01 : s), smooth = K.smooth, lerp = K.lerp, clamp = K.clamp;
+  const src = (s) => s.replace(/\/\/.*$/gm, '');
+
+  const leafCanvas = () => { const n = 512, c = K.h('canvas', { width: n, height: n }), x = c.getContext('2d'), r = K.rng(12); x.fillStyle = '#fff'; x.fillRect(0, 0, n, n); x.fillStyle = x.strokeStyle = '#000'; const leaf = (px, py, a, l) => { for (const ox of [-n, 0, n]) for (const oy of [-n, 0, n]) { x.save(); x.translate(px + ox, py + oy); x.rotate(a); x.beginPath(); x.moveTo(0, 0); x.quadraticCurveTo(l * 0.45, -l * 0.42, l, 0); x.quadraticCurveTo(l * 0.45, l * 0.42, 0, 0); x.fill(); x.restore(); } };
+    for (let b = 0; b < 9; b++) { let px = r() * n, py = r() * n, a = 0.5 + r() * 1.2; for (let i = 0; i < 15; i++) { const nx = px + Math.cos(a) * 17, ny = py + Math.sin(a) * 17; x.lineWidth = 3; x.beginPath(); x.moveTo(px, py); x.lineTo(nx, ny); x.stroke(); leaf(nx, ny, a + (i % 2 ? 0.9 : -0.9) + (r() - 0.5) * 0.5, 34 + r() * 26); px = nx; py = ny; a += (r() - 0.5) * 0.4; } } return c; };
+  const canvas = (w, h) => { const c = K.h('canvas', { width: w, height: h }); return [c, c.getContext('2d')]; };
+
+  const setAtlas = (big) => { const half = (c) => { const [d, x] = canvas(c.width / 2, c.height / 2); x.imageSmoothingQuality = 'high'; x.drawImage(c, 0, 0, d.width, d.height); return d; }, mid = half(big), small = half(mid), [sh, x] = canvas(512, 256); x.shadowColor = '#000'; x.shadowBlur = 5; x.shadowOffsetX = 1000; x.drawImage(small, -1000, 0); R.img = [big, mid, small]; R.shade = sh; };
+
+  const bakeBark = (G, S) => { const tall = S.portrait, w = tall ? 1024 : 2048, h = tall ? 2048 : 1024, off = [3.7, 12.1], gl = G.gl, bake = (f, v, raw) => G.bake(src(f), w, h, v, raw); if (R.G === G) [R.lit, R.soot, R.pale].forEach((t) => gl.deleteTexture(t)); const H = bake(barkH, { uOff: off }, true);
+    R.G = G; R.tall = tall; R.size = [w, h]; R.lit = bake(barkL, { uH: H, uL: SUN }); R.soot = bake(barkC, { uH: H, uOff: off, uClean: 0 }); R.pale = bake(barkC, { uH: H, uOff: off, uClean: 1 }); gl.deleteTexture(H);
+    for (const t of [R.lit, R.soot, R.pale]) { gl.bindTexture(gl.TEXTURE_2D, t); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.MIRRORED_REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.MIRRORED_REPEAT); } };
+
+  const bakeBig = (ids) => { if (!R.gl || R.big) return; const v = { uGrid: [2, 2], uIds: ids, uFine: 1.7 }; R.big = { ids, col: R.G.bake(src(mothG), 1024, 1024, { ...v, uPass: 0 }), nor: R.G.bake(src(mothG), 1024, 1024, { ...v, uPass: 1 }) }; };
+  const initGL = (G, S) => {
+    bakeBark(G, S); const gl = G.gl, bake = (f, W_, H_, v) => G.bake(src(f), W_, H_, v), g = { uGrid: [8, 4], uIds: [0, 0, 0, 0], uFine: 1 }; R.big = null;
+    R.col = bake(mothG, 2048, 1024, { ...g, uPass: 0 }); R.nor = bake(mothG, 2048, 1024, { ...g, uPass: 1 }); const d = leafCanvas().getContext('2d').getImageData(0, 0, 512, 512); R.leaf = G.tex(new Uint8Array(d.data.buffer), 512, 512); gl.bindTexture(gl.TEXTURE_2D, R.leaf); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+    R.bark = G.prog(src(barkF)); R.moth = G.prog(src(mothF)); R.gl = true;
+    if (!R.img) { const t = bake(mothFlat, 2048, 1024, { uCol: R.col, uNor: R.nor, uLeaf: R.leaf }), f = gl.createFramebuffer(), px = new Uint8Array(2048 * 1024 * 4); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); gl.readPixels(0, 0, 2048, 1024, gl.RGBA, gl.UNSIGNED_BYTE, px); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.deleteFramebuffer(f); gl.deleteTexture(t);
+      const [c, x] = canvas(2048, 1024), [b, y] = canvas(2048, 1024); x.putImageData(new ImageData(new Uint8ClampedArray(px.buffer), 2048, 1024), 0, 0); y.setTransform(1, 0, 0, -1, 0, 1024); y.drawImage(c, 0, 0); setAtlas(b); }
+  };
+
+  const paper = (() => { const old = {}; return (col) => { if (old[col]) return old[col]; const [c, x] = canvas(900, 640), r = K.rng(6), g = x.createLinearGradient(900, 0, 0, 640); g.addColorStop(0, K.mix(col, '#ffffff', 0.10)); g.addColorStop(1, K.mix(col, '#3a2c1c', 0.10)); x.fillStyle = g; x.fillRect(0, 0, 900, 640); for (let i = 0; i < 2600; i++) { x.globalAlpha = 0.05 + r() * 0.08; x.strokeStyle = r() < 0.55 ? '#5d4c34' : '#fff'; x.lineWidth = 0.6 + r() * 0.5; const a = r() * 900, b = r() * 640, t = r() * 6.3, l = 3 + r() * 7; x.beginPath(); x.moveTo(a, b); x.lineTo(a + Math.cos(t) * l, b + Math.sin(t) * l * 0.5); x.stroke(); } return (old[col] = c); }; })();
+
+  const init2D = () => {
+    R.gl = false; if (!R.img) { const [c, x] = canvas(2048, 1024), up = (u) => 0.285 - 0.19 * u - 0.115 * u * u + 0.055 * Math.sin(u * 3.14), lo = (u) => (u < 0.6 ? 0.03 - 0.4 * Math.pow(u / 0.6, 1.12) : -0.37 + 0.35 * Math.pow((u - 0.6) / 0.4, 2.9)), hw = (u) => -0.27 - 0.3 * Math.sqrt(Math.max(0, 1 - Math.pow((u - 0.31) / 0.4, 2))) + 0.01 * Math.sin(u * 52), curve = (f, a, b, k) => { for (let i = 0; i <= 24; i++) { const u = lerp(a, b, i / 24); x.lineTo(u * k, f(u)); } };
+      for (let v = 0; v < 32; v++) { const dark = v > 15, r = K.rng(v * 7 + 3); x.save(); x.translate((v % 8) * 256 + 128, (3 - Math.floor(v / 8)) * 256 + 128); x.scale(106, -106); x.translate(0, 0.05); x.lineJoin = 'round';
+        const pat = (k) => { for (let i = 0; i < 620; i++) { const a = r() * 1.05 * k, b = 0.35 - r() * 1.0, q = 0.004 + r() * 0.011; x.fillStyle = dark ? (r() < 0.3 ? 'rgba(140,125,108,.32)' : 'rgba(18,14,12,.5)') : 'rgba(48,40,34,' + (0.35 + r() * 0.5) + ')'; x.beginPath(); x.ellipse(a, b, q * 1.6, q, r() * 3, 0, 7); x.fill(); } x.strokeStyle = dark ? 'rgba(15,11,9,.6)' : 'rgba(45,37,31,.72)'; x.lineWidth = 0.018; for (const q of [0.34, 0.53, 0.74]) { x.beginPath(); for (let t = 0; t <= 16; t++) { const th = 0.4 - t * 0.12, rr = q + (t % 2 ? 0.022 : -0.018) + (r() - 0.5) * 0.03; x.lineTo(Math.cos(th) * rr * k, 0.22 + Math.sin(th) * rr); } x.stroke(); } };
+        for (const k of [-1, 1]) for (const fore of [0, 1]) { x.save(); x.beginPath(); if (fore) { curve(up, 0, 0.985, k); curve(lo, 0.985, 0, k); } else { x.moveTo(0, 0); curve(hw, 0, 0.7, k); x.lineTo(0.7 * k, -0.2); } x.closePath(); const g = x.createLinearGradient(0, 0, k, -0.2), m = fore ? 0 : 0.14, lit = k > 0 ? 0 : 0.10; g.addColorStop(0, K.mix(dark ? '#3a312b' : '#a0988a', '#1a1512', m + lit)); g.addColorStop(1, K.mix(dark ? '#54483f' : '#cfc7b7', '#1a1512', m + lit)); if (fore) { x.shadowColor = 'rgba(12,8,6,.75)'; x.shadowBlur = 7; x.shadowOffsetY = 2; } x.fillStyle = g; x.fill(); x.shadowColor = 'transparent'; x.clip(); pat(k); x.restore(); }
+        x.strokeStyle = dark ? '#2b2420' : '#5f5547'; x.lineWidth = 0.014; for (const k of [-1, 1]) { x.beginPath(); x.moveTo(0.02 * k, 0.34); x.quadraticCurveTo(0.2 * k, 0.45, 0.4 * k, 0.4); x.stroke(); } x.shadowColor = 'rgba(12,8,6,.6)'; x.shadowBlur = 9; x.fillStyle = dark ? '#3d332d' : '#9c9383'; x.beginPath(); x.moveTo(-0.098, 0.1); x.quadraticCurveTo(-0.09, -0.3, 0, -0.46); x.quadraticCurveTo(0.09, -0.3, 0.098, 0.1); x.fill(); x.beginPath(); x.ellipse(0, 0.15, 0.142, 0.18, 0, 0, 7); x.fill(); x.shadowColor = 'transparent'; x.beginPath(); x.ellipse(0, 0.318, 0.062, 0.058, 0, 0, 7); x.fill(); x.fillStyle = dark ? 'rgba(14,10,8,.6)' : 'rgba(44,36,30,.75)'; x.fillRect(-0.12, 0.2, 0.24, 0.045); for (let i = 0; i < 5; i++) x.fillRect(-0.07 + i * 0.008, -0.04 - i * 0.085, 0.14 - i * 0.016, 0.024); x.restore(); } setAtlas(c); }
+    if (!R.wood) { const w = 640, h = 640, r = K.rng(4), N = 256, tab = new Float32Array(N * N); for (let i = 0; i < N * N; i++) tab[i] = r(); const no = (x, y) => { const i = Math.floor(x), j = Math.floor(y), f = x - i, g = y - j, a = f * f * (3 - 2 * f), b = g * g * (3 - 2 * g), q = (m, n) => tab[((n & 255) << 8) | (m & 255)]; return lerp(lerp(q(i, j), q(i + 1, j), a), lerp(q(i, j + 1), q(i + 1, j + 1), a), b); }, fb = (x, y) => no(x, y) * 0.53 + no(x * 2.1 + 9, y * 2.1) * 0.27 + no(x * 4.3, y * 4.3 + 5) * 0.2;
+      const H = new Float32Array(w * h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const u = x / 40, v = y / 40, q = u + 1.6 * fb(u * 0.4, v * 0.17) + 0.35 * no(u * 1.6, v * 0.9), k = Math.abs(no(q * 0.95, v * 0.13) - 0.5), k2 = Math.abs(no(q * 2.6 + 40, v * 0.4) - 0.5); H[y * w + x] = 0.62 * smooth(0, 0.13, k + 0.07 * (fb(u * 4, v * 3) - 0.5)) + 0.16 * smooth(0, 0.09, k2) + 0.34 * fb(q * 8, v * 1.1) + 0.12 * no(u * 9, v * 9); }
+      const make = (clean) => { const [c, x] = canvas(w, h), d = x.createImageData(w, h); for (let y = 0; y < h; y++) for (let i = 0; i < w; i++) { const o = y * w + i, a = H[o], b = H[y * w + Math.min(w - 1, i + 1)], e = H[Math.max(0, y - 1) * w + i], sun = clamp(0.42 + (a - b) * 4.2 + (a - e) * 2.2, 0.04, 1.25), deep = smooth(0.12, 0.62, a), li = smooth(0.46, 0.56, fb(i / 34 + 7, y / 34)) * (no(i / 2.2, y / 2.2) > 0.8 ? 0.35 : 1); const col = clean ? [lerp(112, 226, deep) + 26 * li, lerp(100, 215, deep) + 26 * li, lerp(86, 192, deep) + 22 * li] : [lerp(16, 92, deep), lerp(14, 76, deep), lerp(12, 65, deep)]; for (let k = 0; k < 3; k++) d.data[o * 4 + k] = col[k] * (0.28 + 0.95 * sun) * (0.35 + 0.65 * deep); d.data[o * 4 + 3] = 255; } x.putImageData(d, 0, 0); return c; }; R.wood = [make(false), make(true)]; }
+  };
+
+  const clock = (t) => (K.calm ? 0 : t);
+
+  const W_B = (S) => (S.portrait ? Math.max(S.w * 0.15, S.h * 0.0515) : Math.max(Math.min(S.h * 0.111, S.w * 0.0625), S.h * 0.103, S.w * 0.0515));
+
+  const headDark = (W, S) => { const V = W.view, k = Math.max(V.pale, S.portrait || S.panel ? V.split : 0), low = lerp(S.portrait ? 1.6 : 2.4, S.portrait ? 3.4 : 4.6, V.pale); return [lerp(0, (S.safe.y + (V.pale - 1) * S.rem + 0.1 * S.rem) / S.h, k), lerp(0.17, (S.safe.y + low * S.rem) / S.h, k), lerp(0.26, 0.05, k)]; };
+  const light = (W, S, t) => ({ uLeaf: R.leaf, uView: [S.w, S.h], uTime: clock(t), uDay: W.view.day, uTall: S.portrait ? 1 : 0, uTop: Math.max(W.view.pale, W.view.split), uBare: S.portrait || S.panel ? 0 : 1, uHead: headDark(W, S), uLit: R.lit, uScale: [TEX / W.B / R.size[0], TEX / W.B / R.size[1]] });
+
+  const front = (S, k) => lerp(S.w + 1.4 * S.rem, S.portrait ? 0.35 * S.rem : S.safe.x - 1.2 * S.rem, k), sheetY = (S) => [S.safe.y - 0.12 * S.rem, S.portrait ? S.h + 2 * S.rem : S.safe.y + S.safe.h + 0.15 * S.rem];
+  const pairBox = (S, i) => { const r = S.rem, p = S.portrait, x0 = p ? 0.35 * r : S.safe.x - 1.1 * r, x1 = p ? S.w - 0.35 * r : S.w - 1.1 * r, g = p || S.h < 560 ? 0.9 * r : 2.6 * r, w = (x1 - x0 - g) / 2; return { x: x0 + i * (w + g), w }; };
+  const sheets = (W, S) => { const V = W.view, [y0, y1] = sheetY(S), none = [0, 0, 0, 0], out = [none, none, none]; if (V.sweep > 0.001) out[0] = [front(S, V.sweep), y0, S.w + 3 * S.rem, y1]; if (V.pair > 0.001) for (const i of [0, 1]) { const b = pairBox(S, i), e = smooth(i * 0.18, 0.82 + i * 0.18, V.pair), x = lerp(S.w + 1.4 * S.rem, b.x, e); out[1 + i] = [x, y0, x + b.w, y1]; } return out; };
+  const TILT = [-0.0045, 0.0035, -0.004], bend = (k) => 4 * k * (1 - k);
+  const drawBark = (W, S, G, t) => { const V = W.view, list = sheets(W, S); if (R.gl) { G.draw(R.bark, {}, { ...light(W, S, t), uSoot: R.soot, uPaleT: R.pale, uPale: [V.pale, V.split], uCard: [].concat(...list), uTilt: TILT, uRem: S.rem, uCurl: Math.max(bend(V.sweep), bend(V.pair)) }, false); return; }
+    const c = S.ctx, bare = !S.portrait && !S.panel, k = Math.max(S.w, S.h) / 640, put = (im, a) => { c.globalAlpha = a; c.drawImage(im, 0, 0, 640 * k, 640 * k); }; put(R.wood[0], 1); if (V.pale > 0) put(R.wood[1], V.pale); c.globalAlpha = 1; if (V.split > 0) { c.save(); c.globalAlpha = clamp(V.split); c.beginPath(); c.moveTo(S.w * 1.1, 0); for (let i = 0; i <= 160; i++) c.lineTo(S.w * (S.panel && !S.portrait ? 0.64 : 0.5) + (Math.sin(i * 0.05) * 1.6 + Math.sin(i * 0.19 + 1) * 0.8 + Math.sin(i * 0.61) * 0.35 + Math.sin(i * 1.7) * 0.18) * S.w * 0.009, S.h * i / 160); c.lineTo(S.w * 1.1, S.h); c.clip(); c.drawImage(R.wood[1], 0, 0, 640 * k, 640 * k); c.restore(); } let g = c.createLinearGradient(0, 0, S.w, 0); if (!S.portrait) { const a = bare ? 0.35 : 1; g.addColorStop(0, `rgba(8,6,5,${0.93 * a})`); g.addColorStop(0.36, `rgba(8,6,5,${0.72 * a})`); g.addColorStop(0.6, 'rgba(8,6,5,.04)'); g.addColorStop(1, 'rgba(8,6,5,.12)'); c.fillStyle = g; c.fillRect(0, 0, S.w, S.h); } g = c.createLinearGradient(0, 0, 0, S.h); const top = Math.max(V.pale, V.split) * (bare ? 0 : 1), hy = (S.safe.y + 1.6 * S.rem) / S.h; g.addColorStop(0, `rgba(8,6,5,${0.7 + 0.2 * top})`); g.addColorStop(hy, `rgba(8,6,5,${0.12 + 0.62 * top})`); g.addColorStop(hy + 0.07, 'rgba(8,6,5,0)'); g.addColorStop(0.86, 'rgba(8,6,5,0)'); g.addColorStop(1, 'rgba(8,6,5,.6)'); c.fillStyle = g; c.fillRect(0, 0, S.w, S.h);
+    list.forEach((b, i) => { if (b[2] - b[0] < 2) return; c.save(); c.translate(b[0], b[1]); c.rotate(TILT[i]); c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = S.rem * 0.6 * S.dpr; c.shadowOffsetX = -0.4 * S.rem * S.dpr; c.shadowOffsetY = 0.3 * S.rem * S.dpr; c.drawImage(paper(C.card), 0, 0, b[2] - b[0], b[3] - b[1]); c.restore(); }); if (V.day < 1) { c.fillStyle = 'rgba(8,6,8,' + (1 - V.day) * 0.9 + ')'; c.fillRect(0, 0, S.w, S.h); } };
+
+  let onCard = 1;
+  const stamp = (c, v, x, y, w, a = 0, lift = 0, flap = 1, px = 1, op = 1) => { if (w < 1 || op <= 0) return; const q = w * 1.2, im = q * px > 150 ? R.img[0] : q * px > 72 ? R.img[1] : R.img[2], n = im.width / 8, cx = v % 8, cy = 3 - Math.floor(v / 8), o = w * (0.03 + 0.12 * lift); c.save(); c.translate(x + DIR[0] * o, y + DIR[1] * o); c.rotate(-a); c.scale(flap, 1); c.globalAlpha = lerp(0.60, 0.36, lift) * op; c.drawImage(R.shade, cx * 64, cy * 64, 64, 64, -q / 2, -q / 2, q, q); c.restore(); c.save(); c.translate(x, y); c.rotate(-a); c.scale(flap, 1); c.globalAlpha = op; c.drawImage(im, cx * n, cy * n, n, n, -q / 2, -q / 2, q, q); if (!R.gl && v < 16 && onCard > 0) { c.globalCompositeOperation = 'screen'; c.globalAlpha = op * 0.55 * onCard; c.drawImage(im, cx * n, cy * n, n, n, -q / 2, -q / 2, q, q); } c.restore(); };
+  const skin = (m) => m.v + (m.dark ? 16 : 0);
+  const drawMoth = (W, S, G, t, s) => { const w = s.w * (1 + 0.10 * s.lift), v = skin(s.m); if (w < 1) return; if (!R.gl || (W.flat && s.flat > 0.97)) { onCard = s.flat; stamp(S.ctx, v, s.x, s.y, w, s.a, s.lift, s.flap, S.dpr, s.op); onCard = 1; return; }
+    const r = w * (0.66 + 0.30 * s.lift), x = Math.round(s.x - r), y = Math.round(s.y - r), b = R.big, k = b && w > 130 ? b.ids.indexOf(v) : -1; G.draw(R.moth, { x, y, w: 2 * r, h: 2 * r }, { ...light(W, S, t), uCol: k < 0 ? R.col : b.col, uNor: k < 0 ? R.nor : b.nor, uGrid: k < 0 ? [8, 4] : [2, 2], uCell: k < 0 ? [v % 8, Math.floor(v / 8)] : [k % 2, Math.floor(k / 2)], uPos: [s.x, s.y], uOrg: [x, y], uDir: DIR, uRot: [Math.cos(s.a), Math.sin(s.a), s.flap, 0], uW: w, uLift: s.lift, uFlat: s.flat }); };
+
+  const SP = { list: [], map: {}, at: null };
+  const pose = (s) => ({ x: s.x, y: s.y, w: s.w, a: s.a, lift: s.lift, op: s.op });
+  const arrange = (moths, at, { sec = 1, wait = () => 0, from = null, out = 'fly', slide = false } = {}) => { const keep = {}; SP.at = at; moths.forEach((m, i) => { keep[m.id] = 1; let s = SP.map[m.id]; if (!s || s.out) { const p = at(m, i), f = from ? from(m, i) : null; s = SP.map[m.id] = { m, op: 1, ...p, w: 0, ...(f || {}), flat: K.W.flat ? 1 : 0 }; SP.list.push(s); } s.i = i; s.f = pose(s); s.t = -T(wait(m, i)); s.sec = T(sec); s.out = null; s.slide = slide; }); SP.list.forEach((s) => { if (!keep[s.m.id] && !s.out) leave(s, out); }); };
+  const leave = (s, how, delay) => { s.out = how; s.f = pose(s); s.t = -T(delay === undefined ? (s.m.u * 0.35) : delay); s.sec = T(how === 'fly' ? 1.1 : how === 'end' ? 0.32 : 0.2); };
+  const moveMoths = (W, S, dt) => { for (let i = SP.list.length; i--;) { const s = SP.list[i]; s.t += dt; const p = clamp(s.t / s.sec), f = s.f; let q; s.flap = 1;
+    if (s.out === 'fly') { const e = K.ease.in(p); q = { x: f.x + e * S.w * (0.25 + 0.2 * s.m.w), y: f.y - e * (S.h * 0.9 + 60) - Math.sin(p * 9) * f.w * 0.12, w: f.w * (1 + 0.3 * p), a: f.a + K.near(-0.7, f.a) * smooth(0, 0.5, p), lift: Math.max(f.lift, p * 1.2), op: f.op }; } else if (s.out === 'end') q = { ...f, w: f.w * (1 - K.ease.in(p)) }; else if (s.out) { const e = K.ease.in(p); q = { x: f.x + e * W.M * 1.6, y: f.y - e * W.M * 1.1, w: f.w * (1 - 0.75 * e), a: f.a - e * 0.8, lift: e, op: f.op }; }
+    else { const k = SP.at(s.m, s.i), e = K.ease.io(p), o = k.op === undefined ? 1 : k.op; q = p >= 1 ? { ...k, op: o } : { x: lerp(f.x, k.x, e), y: lerp(f.y, k.y, e), w: lerp(f.w, k.w, e), a: f.a + K.near(k.a, f.a) * e, lift: lerp(f.lift, k.lift, e) + (!s.slide && Math.hypot(k.x - f.x, k.y - f.y) > W.M * 0.8 ? Math.sin(p * Math.PI) * 0.5 : 0), op: lerp(f.op, o, e) }; const d = (k.flat || 0) - s.flat; s.flat += K.calm ? d : clamp(d, -dt / 0.6, dt / 0.6); }
+    if (!s.slide && s.out !== 'end' && p > 0 && p < 1 && Math.hypot(q.x - f.x, q.y - f.y) > 4) s.flap = 0.42 + 0.58 * Math.abs(Math.cos(s.t * 26 + s.m.u * 6)); s.x = q.x; s.y = q.y; s.w = q.w; s.a = q.a; s.lift = q.lift; s.op = q.op; if (s.out && p >= 1) { SP.list.splice(i, 1); if (SP.map[s.m.id] === s) delete SP.map[s.m.id]; } } };
+
+  const HOLD = { 0: 19, 1: 21.2, 5: 23.2, 6: 23.4 }, field = (S) => { const y = S.safe.y + (S.portrait ? 2.1 : 2.7) * S.rem, up = HOLD[K.test.i], b = S.portrait && up ? S.h - Math.min(up * S.rem, S.h * (S.h > 700 ? 0.56 : 0.62)) - 0.5 * S.rem : S.safe.y + S.safe.h - 0.6 * S.rem; return { x: S.safe.x, y, w: S.safe.w, h: b - y }; }, size = (b) => Math.sqrt(b.w * b.h / 30) * 0.72;
+  const spread = (seeds, b) => { const M = size(b), d = M * 1.24, p = seeds.map((s) => ({ x: b.x + s.x * b.w, y: b.y + s.y * b.h })); for (let k = 0; k < 160; k++) { for (let i = 0; i < p.length; i++) for (let j = 0; j < i; j++) { const dx = p[i].x - p[j].x || 0.1, dy = p[i].y - p[j].y || 0.1, l = Math.hypot(dx, dy); if (l < d) { const q = (d - l) / l * 0.25; p[i].x += dx * q; p[i].y += dy * q; p[j].x -= dx * q; p[j].y -= dy * q; } } p.forEach((q) => { q.x = clamp(q.x, b.x + M * 0.5, b.x + b.w - M * 0.5); q.y = clamp(q.y, b.y + M * 0.36, b.y + b.h - M * 0.46); }); } return p; };
+
+  const seedFirst = (pop, pos) => { const r = K.rng(pop[0].id * 13 + 7), hub = Array.from({ length: 6 }, (_, i) => ({ x: (i % 3 + 0.2 + 0.6 * r()) / 3, y: (Math.floor(i / 3) + 0.2 + 0.6 * r()) / 2 })); pop.forEach((m, i) => { const g = { x: (i % 6 + 0.15 + 0.7 * m.u) / 6, y: (Math.floor(i / 6) + 0.15 + 0.7 * m.w) / 5 }, h = hub.reduce((a, b) => (Math.hypot(b.x - g.x, b.y - g.y) < Math.hypot(a.x - g.x, a.y - g.y) ? b : a)); pos[m.id] = { x: lerp(g.x, h.x, 0.40), y: lerp(g.y, h.y, 0.40) }; }); };
+  const seedKids = (kids, pos) => kids.forEach((m) => { const o = pos[m.ma.id], a = m.u * K.TAU, r = 0.07 + 0.08 * m.w; pos[m.id] = { x: clamp(o.x + Math.cos(a) * r), y: clamp(o.y + Math.sin(a) * r) }; });
+  let memo = {}; const spots = (pop, pos, b) => { const k = pop[0].id + '|' + pop.length + '|' + [b.x, b.y, b.w, b.h].map((v) => Math.round(v)).join(); if (!memo[k]) { if (Object.keys(memo).length > 60) memo = {}; const p = spread(pop.map((m) => pos[m.id]), b), o = memo[k] = {}; pop.forEach((m, i) => { o[m.id] = p[i]; }); } return memo[k]; };
+  const onBark = (pop, pos, lift) => (m) => { const S = K.S, b = field(S), p = spots(pop, pos, b)[m.id], up = lift === undefined ? rise(p, S) : lift; return { x: p.x, y: p.y, w: size(b) * m.size, a: m.rot, lift: up, flat: up }; };
+  const rise = (p, S) => { const V = K.W.view; if (V.sweep <= 0) return 0; const x = front(S, V.sweep); return smooth(x + 0.2 * S.rem, x + 2.6 * S.rem, p.x); };
+
+  const GENS = 5, EX = Moths.EXAMPLE.seed; let seed = 30;
+  const newRec = (sd) => { const r = Moths.rng(sd), pop = Moths.first(r), rec = { sd, r, pos: {}, gens: [{ pop, eaten: [], by: '' }], example: false }; seedFirst(pop, rec.pos); return rec; };
+  const alive = (g) => g.pop.filter((m) => g.eaten.indexOf(m) < 0), darks = (pop) => pop.filter((m) => m.dark).length, now = (rec) => rec.gens[rec.gens.length - 1];
+  const nextGen = (rec) => { const kids = Moths.breed(alive(now(rec)), rec.r); seedKids(kids, rec.pos); rec.gens.push({ pop: kids, eaten: [], by: '' }); return kids; };
+  const birdEats = (rec, bark = 'soot') => { const g = now(rec); g.eaten = Moths.hunt(g.pop, bark, rec.r); g.by = 'bird'; };
+  const example = () => { const rec = newRec(EX); rec.example = true; for (let i = 0; ; i++) { birdEats(rec); if (i === GENS - 1) return rec; nextGen(rec); } };
+
+  const twin = (rec) => ({ ...rec, r: Moths.rng(rec.sd * 97 + rec.gens.length), pos: { ...rec.pos }, gens: rec.gens.map((g) => ({ ...g })) });
+  const ready = (W) => { if (W.show) return W.show; W.why = ''; if (W.rec && (W.rec.gens[0].by || W.rec.gens[0].eaten.length)) { const rec = twin(W.rec); while (true) { const g = now(rec); if (!g.by) { if (g.eaten.length) g.by = 'you'; else birdEats(rec); } if (rec.gens.length >= GENS) break; nextGen(rec); } const a = darks(rec.gens[0].pop), b = darks(rec.gens[GENS - 1].pop), z = Moths.picky(rec.gens.slice(0, GENS - 1));
+      if (b - a >= 6 && z > 1.65) return (W.show = rec); W.why = z < -1.65 && a > b ? `You ate mostly dark moths, so they went from ${a} down to ${b}. It works the same way. Here is an example.` : b - a >= 6 ? 'You weren’t really picking by color, so this group turned darker by luck. Here is an example.' : `Your group barely changed: dark moths went from ${a} to ${b}. Here is an example.`; } else W.why = 'You skipped the hunt, so here is an example.'; return (W.show = example()); };
+
+  const SEC = 12, IDLE = 8;
+  const whoosh = (hit) => { if (document.body.classList.contains('still')) return; const a = K.audio(); if (!a) return; const x = a.ctx, n = Math.floor(x.sampleRate * 0.3), b = x.createBuffer(1, n, x.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(Math.sin(Math.PI * i / n), 2) * (hit ? 1 : 0.35); const s = x.createBufferSource(), f = x.createBiquadFilter(), g = x.createGain(); s.buffer = b; f.type = 'bandpass'; f.frequency.value = hit ? 620 : 240; f.Q.value = 0.8; g.gain.value = 0.55; s.connect(f); f.connect(g); g.connect(a.out); s.start(); if (!hit) K.tone(150, 0.06, { type: 'triangle', gain: 0.16, to: 90 }); };
+  const snatch = (W, s) => { leave(s, 'snatch', 0.17); W.wing = { x: s.x, y: s.y, t: 0 }; const r = K.rng(s.m.id); for (let i = 0; i < 6; i++) W.dust.push({ x: s.x + (r() - 0.5) * s.w * 0.4, y: s.y + (r() - 0.5) * s.w * 0.25, vx: (r() - 0.35) * 26, vy: 12 + r() * 26, a: r() * 3, t: -0.16 - r() * 0.1, dark: s.m.dark, r: s.w * (0.018 + r() * 0.02) }); whoosh(true); };
+  const startHunt = (W, g, auto, done) => { W.hunt = { g, t: g.part || 0, idle: 0, auto, going: false, got: g.eaten.slice(), line: [], cool: 0, calm: 0, done }; W.eye = null; if (document.body.classList.contains('kb') && W.keys) W.keys.b.focus(); };
+  const take = (W, s) => { const h = W.hunt; h.got.push(s.m); h.cool = 0.07; h.calm = 0.35; snatch(W, s); if (h.got.length >= Moths.FULL) endHunt(W); };
+  const endHunt = (W) => { const h = W.hunt; while (h.line.length && h.got.length < Moths.FULL) { const s = h.line.shift(); if (!s.out) { h.got.push(s.m); snatch(W, s); } } W.hunt = null; h.g.eaten = h.got; h.g.by = 'you'; h.g.sec = Math.max(1, Math.round(Math.min(SEC, h.t))); K.later(0.45, () => h.done(h)); };
+
+  const peck = (x, y, W) => { const h = W.hunt; if (!h) return; let best = null, near = 1; for (const s of SP.list) { if (s.out || h.line.indexOf(s) >= 0) continue; const dx = x - s.x, dy = y - s.y, ca = Math.cos(s.a), sa = Math.sin(s.a), u = dx * ca - dy * sa, v = dx * sa + dy * ca, q = Math.hypot(u / Math.max(23, s.w * 0.52), v / Math.max(21, s.w * 0.34)); if (q < near) { near = q; best = s; } }
+    h.going = true; if (best) { if (h.cool <= 0) take(W, best); else if (h.line.length < 2) h.line.push(best); return; } if (h.cool > 0 || h.calm > 0) return; h.cool = 0.55; W.marks.push({ x, y, t: 0, a: Math.sin(x * 7 + y) * 0.5 }); whoosh(false); };
+  const hunting = (W, dt) => { const h = W.hunt; if (!h) return; h.cool -= dt; h.calm -= dt; if (h.going) h.t += dt; else if (h.auto && (h.idle += dt) > IDLE) h.going = true; while (W.hunt === h && h.cool <= 0 && h.line.length) { const s = h.line.shift(); if (!s.out) take(W, s); } if (W.hunt === h && h.t >= SEC) endHunt(W); };
+
+  const birdHunt = (W, rec, bark, done, gap = 0.17) => { birdEats(rec, bark); const g = now(rec); g.eaten.forEach((m, i) => K.later(0.1 + i * gap, () => { const s = SP.map[m.id]; if (s && !s.out) snatch(W, s); })); K.later(0.6 + g.eaten.length * gap, done); };
+
+  const grow = (W, rec, then, quick = 1) => { const g = now(rec), old = alive(g), a0 = onBark(g.pop, rec.pos), kids = nextGen(rec), a1 = onBark(kids, rec.pos); const by = (m) => { const p = a0(m.ma), q = a1(m), l = Math.hypot(q.x - p.x, q.y - p.y) || 1; return { x: p.x + (q.x - p.x) / l * p.w * 0.62, y: p.y + (q.y - p.y) / l * p.w * 0.55, w: q.w * 0.78, a: q.a, lift: 0.25 }; };
+    arrange(old.concat(kids), (m) => (m.gen === g.pop[0].gen ? a0(m) : by(m)), { sec: 0.7 * quick, wait: (m) => m.u * 0.35 * quick, from: (m) => ({ x: a0(m.ma).x, y: a0(m.ma).y, w: 0 }) });
+    K.later(1.15 * quick, () => { K.to(W.view, { day: 0.26 }, T(0.55 * quick), () => K.to(W.view, { day: 1 }, T(0.7 * quick))); arrange(kids, a1, { sec: 1.05 * quick, wait: (m) => m.u * 0.12 }); }); K.later(2.5 * quick, then); };
+
+  const rush = (W, rec, bark, then) => { birdEats(rec, bark); const g = now(rec), a0 = onBark(g.pop, rec.pos); g.eaten.forEach((m, i) => { const s = SP.map[m.id]; if (!s || s.out) return; if (i) leave(s, 'snatch', 0.12 + i * 0.02); else snatch(W, s); }); K.later(0.42, () => { const kids = nextGen(rec); arrange(kids, onBark(kids, rec.pos), { sec: 0.42, wait: (m) => m.u * 0.08, from: (m) => ({ x: a0(m.ma).x, y: a0(m.ma).y, w: 0 }), out: 'end', slide: true }); }); K.later(0.96, then); };
+
+  const birdShade = (() => { const [c, x] = canvas(512, 512); x.shadowColor = '#000'; x.shadowBlur = 13; x.shadowOffsetX = 2000; x.translate(256 - 2000, 256); x.beginPath(); x.moveTo(0, -78); x.quadraticCurveTo(16, -60, 22, -34); x.bezierCurveTo(70, -72, 130, -84, 216, -40); x.quadraticCurveTo(196, -28, 206, -8); x.quadraticCurveTo(176, -12, 178, 12); x.quadraticCurveTo(146, 0, 142, 24); x.quadraticCurveTo(96, 6, 26, 34); x.quadraticCurveTo(18, 70, 38, 112); x.lineTo(-38, 112); x.quadraticCurveTo(-18, 70, -26, 34); x.quadraticCurveTo(-96, 6, -142, 24); x.quadraticCurveTo(-146, 0, -178, 12); x.quadraticCurveTo(-176, -12, -206, -8); x.quadraticCurveTo(-196, -28, -216, -40); x.bezierCurveTo(-130, -84, -70, -72, -22, -34); x.quadraticCurveTo(-16, -60, 0, -78); x.fill(); return c; })();
+  const WING = 0.65, effects = (W, S) => { const c = S.ctx, w = W.wing; for (const k of W.marks) { const a = Math.min(1, (5 - k.t) * 0.5), r = Math.max(7, W.M * 0.12); c.save(); c.translate(k.x, k.y); c.rotate(k.a); c.globalAlpha = a; c.fillStyle = 'rgba(12,8,6,.85)'; c.beginPath(); c.ellipse(-r * 0.12, r * 0.14, r * 0.52, r * 1.15, 0, 0, 7); c.fill(); c.fillStyle = '#8d6a48'; c.beginPath(); c.moveTo(0, -r); c.quadraticCurveTo(r * 0.6, -r * 0.2, r * 0.2, r); c.quadraticCurveTo(-r * 0.4, r * 0.3, 0, -r); c.fill(); c.restore(); }
+    for (const d of W.dust) { if (d.t < 0) continue; c.globalAlpha = (1 - d.t / 1.1) * 0.9; c.fillStyle = d.dark ? '#3a302a' : '#d8d0bf'; c.beginPath(); c.ellipse(d.x + d.vx * d.t, d.y + d.vy * d.t + 14 * d.t * d.t, Math.max(1, d.r * 1.6), Math.max(0.7, d.r * 0.8), d.a + d.t * 5, 0, 7); c.fill(); } c.globalAlpha = 1;
+
+    if (w) { const p = clamp(w.t / WING), L = Math.min(S.h, S.w * 1.3) * 0.38, e = p * 2 - 1, k = 0.35 * e + 0.95 * e * e * e, z = L * 1.7; c.save(); c.translate(w.x + k * L, w.y - k * L * 0.8); c.rotate(0.92); c.scale(0.825 + 0.175 * Math.cos(p * 13), 1); c.globalAlpha = 0.94 * Math.sin(Math.PI * p); c.drawImage(birdShade, -z / 2, -z / 2, z, z); c.restore(); } };
+
+  const STEP = 0.95;
+  const tight = (S) => S.portrait && S.h < 700;
+  const order = (rec) => { if (rec.ord) return rec.ord; const o = rec.ord = {}; let col = {}; rec.gens.forEach((g, k) => { const key = (m) => (k ? (col[m.ma.id] + col[m.pa.id]) / 2 : m.u * 30), list = g.pop.slice().sort((a, b) => key(a) - key(b)), c = {}; list.forEach((m, i) => { c[m.id] = i; o[m.id] = { g: k, i, eaten: g.eaten.indexOf(m) }; }); g.list = list; col = c; }); rec.all = [].concat(...rec.gens.map((g) => g.list)); rec.kids = {}; rec.all.forEach((m) => { if (m.ma) [m.ma, m.pa].forEach((p) => { (rec.kids[p.id] = rec.kids[p.id] || []).push(m); }); }); return o; };
+  let plan = null; const tree = (W, S) => { const s = S.safe, r = S.rem, rec = W.show, p = W.pick, key = [s.x, s.y, s.w, s.h].map((v) => Math.round(v * 4)).join() + '|' + (p ? p.id : 0) + '|' + rec.all[0].id; if (plan && plan.key === key) return plan;
+    const x0 = s.x + (tight(S) ? 6.3 : S.portrait ? 4.1 : 4.9) * r, x1 = s.x + s.w, w = x1 - x0, cx = x0 + w / 2, y0 = s.y + 2.1 * r, H = s.y + s.h - y0 - (S.portrait ? 0 : 0.4 * r), g = p ? p.gen - 1 : -9, ws = rec.gens.map((_, k) => (!p ? 1 : k === g ? 1.5 : k === g - 1 ? 1.1 : k === g + 1 ? 1.15 : S.portrait ? 0.74 : 0.62)), sum = ws.reduce((a, b) => a + b, 0), at = {}, bands = []; let y = y0;
+    const fill = (list, a, b, t, u, ro, k, op) => { const n = Math.ceil(list.length / ro), dx = (b - a) / n, wd = Math.min(dx * 0.92, (u - t) / ro / 0.54) * k, dy = Math.min((u - t) / ro, wd * 0.64), mid = (t + u) / 2; list.forEach((m, i) => { at[m.id] = { x: a + dx * (Math.floor(i / ro) + 0.5), y: mid + (i % ro - (ro - 1) / 2) * dy, w: wd, op }; }); };
+    ws.forEach((v, k) => { const h = v / sum * H, b = { y, h }; bands.push(b); y += h; const all = rec.gens[k].list; if (!p) return fill(all, x0, x1, b.y + h * 0.05, b.y + h * 0.95, 3, 1, 1); const kin = k === g ? [p] : k === g - 1 ? [p.ma, p.pa] : k === g + 1 ? rec.kids[p.id] || [] : [], rest = all.filter((m) => kin.indexOf(m) < 0), n = kin.length;
+      if (k === g) { const mw = Math.min(h * 0.80, w * 0.2), d = mw * 1.32, core = (d + mw * 1.2) / 2, half = Math.ceil(rest.length / 2); at[p.id] = { x: cx - d / 2, y: b.y + h * 0.42, w: mw, op: 1 }; bands.twin = { x: cx + d / 2, y: b.y + h * 0.42, w: mw }; fill(rest.slice(0, half), x0, cx - core, b.y + h * 0.12, b.y + h * 0.88, 3, 0.92, 0.3); fill(rest.slice(half), cx + core, x1, b.y + h * 0.12, b.y + h * 0.88, 3, 0.92, 0.3); }
+      else if (n) { const up = k < g, mw = Math.min(h * 0.80, w * 0.13, w / n * 0.95), dx = Math.min(w / n, mw * 1.5); kin.forEach((m, i) => { at[m.id] = { x: cx + (i - (n - 1) / 2) * dx, y: b.y + h * (up ? 0.72 : 0.32), w: mw, op: 1 }; }); fill(rest, x0, x1, b.y + h * (up ? 0.02 : 0.62), b.y + h * (up ? 0.40 : 0.98), 2, 0.92, 0.3); }
+      else fill(rest, x0, x1, b.y + h * 0.08, b.y + h * 0.92, 3, 0.8, 0.3); }); return (plan = { key, at, bands, x0, x1, cx }); };
+
+  const gone = (W, m) => { const o = W.show.ord[m.id]; return o.eaten < 0 ? 0 : clamp((W.rep - o.g * STEP - 1.15 - o.eaten * 0.03) * 5); };
+  const rowAt = (W) => (m) => { const k = tree(W, K.S).at[m.id], o = W.show.ord[m.id], sc = W.scan, near = sc.on ? clamp(1.6 - Math.abs(sc.n - o.g * 30 - o.i)) : 0, kin = W.pick && (m === W.pick || W.kin[m.id]); return { x: k.x, y: k.y - near * k.w * 0.12, w: k.w * (1 + 0.22 * near), a: 0, lift: kin ? 0.45 : 0.1 + 0.8 * near, flat: 1, op: k.op * (kin ? 1 : lerp(1, 0.55, gone(W, m) * (1 - near))) }; };
+  const choose = (W, m) => { W.pick = m; W.rep = Math.max(W.rep, GENS * STEP + 3); K.stop(W.foc); W.foc.v = 0; if (m) { W.kin = {}; [m.ma, m.pa].concat(W.show.kids[m.id] || []).forEach((k) => { if (k) W.kin[k.id] = 1; }); W.hits[W.show.ord[m.id].eaten < 0 ? 'live' : 'dead'] = 1; K.to(W.foc, { v: 1 }, T(0.9)); } arrange(W.show.all, rowAt(W), { sec: 0.65, slide: true }); };
+  const thread = (c, x1, y1, x2, y2) => { const d = (y2 - y1) * 0.55; c.moveTo(x1, y1); c.bezierCurveTo(x1, y1 + d, x2, y2 - d, x2, y2); };
+  const slash = (c, m, x, y, wd, a) => { if (a <= 0) return; const w = wd * 0.56, j = (m.u - 0.5) * 0.18; c.save(); c.translate(x, y); c.globalAlpha = a * 0.85; c.lineCap = 'round'; c.strokeStyle = C.ink; c.lineWidth = Math.max(1.3, wd * 0.024); c.beginPath(); c.moveTo(-w, w * (0.44 + j)); c.quadraticCurveTo(0, -w * j, w, -w * (0.44 - j)); c.stroke(); c.restore(); };
+
+  const kinLines = (W, S) => { const c = S.ctx, r = S.rem, q = tree(W, S), p = W.pick, me = SP.map[p.id], f = W.foc.v, e = smooth(0.45, 1, f); if (!me) return; const tw = q.bands.twin, x2 = lerp(me.x, tw.x, K.ease.out(f)); c.save(); c.lineCap = 'round'; c.strokeStyle = C.rust; c.globalAlpha = e; c.lineWidth = Math.max(1.8, r * 0.085); c.beginPath(); for (const k of [p.ma, p.pa]) { const s = k && SP.map[k.id]; if (s) thread(c, s.x, s.y + s.w * 0.25, me.x, me.y - me.w * 0.17); } const y1 = tw.y + tw.w * 0.30 + (S.portrait ? 1.25 : 1.3) * r; for (const k of W.show.kids[p.id] || []) { const s = SP.map[k.id]; if (s) thread(c, tw.x, y1, s.x, s.y - s.w * 0.17); } c.stroke();
+
+    const a = me.x + me.w * 0.55, b = x2 - me.w * 0.55, y = me.y + me.w * 0.02; if (b - a > 3) { c.strokeStyle = C.ink; c.globalAlpha = e * 0.8; c.lineWidth = Math.max(1.3, r * 0.05); c.beginPath(); c.moveTo(a, y); c.lineTo(b, y); c.moveTo(b - me.w * 0.055, y - me.w * 0.04); c.lineTo(b, y); c.lineTo(b - me.w * 0.055, y + me.w * 0.04); c.stroke(); } c.restore(); };
+  const drawTree = (W, S, G, t) => { const c = S.ctx, p = W.pick, kin = (s) => p && (s.m === p || W.kin[s.m.id]), list = SP.list.slice().sort((a, b) => a.lift - b.lift), one = (s) => { drawMoth(W, S, G, t, s); if (!s.out && s.m !== p && W.show.ord[s.m.id]) slash(c, s.m, s.x, s.y, s.w, gone(W, s.m) * (kin(s) || !p ? 1 : 0.35) * clamp(s.w / 8)); }; list.forEach((s) => { if (!kin(s)) one(s); }); if (p) { kinLines(W, S); list.forEach((s) => { if (kin(s)) one(s); }); const me = SP.map[p.id], tw = tree(W, S).bands.twin, e = K.ease.out(W.foc.v); if (me && e > 0.02) { const x = lerp(me.x, tw.x, e); stamp(c, skin(p), x, me.y, me.w * 1.045, 0, 0.45, 1, S.dpr, clamp(e * 3)); slash(c, p, x, me.y, me.w, gone(W, p) * smooth(0.6, 1, W.foc.v)); } }
+    const k = Math.round(W.scan.n); if (W.scan.on && k >= 0 && k < 150) { const m = W.show.all[k], q = scanBox(S); for (const x of q.x) stamp(c, skin(m), x, q.y, q.w, 0, 0.3, 1, S.dpr); } };
+  const scanBox = (S) => { const s = S.safe, r = S.rem, w = (S.portrait ? 2.5 : 3.1) * r, x = s.x + s.w - w * 0.62; return { w, y: s.y + 0.85 * r, x: [x - w * 1.08, x] }; };
+
+  const chart = (S) => { const s = S.safe, r = S.rem, l = 3.1 * r, n = 10, y0 = s.y + 2.3 * r, y1 = s.y + s.h - (S.portrait ? 1.5 : 1.6) * r, pitch = (s.w - l - 2.9 * r) / n; return { n, y0, y1, h: y1 - y0, pitch, x: (g) => s.x + l + pitch * (g + 0.5), y: (v) => y1 - v * (y1 - y0) }; };
+
+  const line = (c, q, v, p, col, lw) => { if (p <= 0) return; const n = (v.length - 1) * p, top = v.length - 1, inc = (i) => v[i + 1] - v[i], m = (i) => { const a = i ? inc(i - 1) : inc(0), b = i < top ? inc(i) : inc(top - 1); return a * b > 0 ? 2 * a * b / (a + b) : 0; }; c.strokeStyle = col; c.lineWidth = lw; c.lineJoin = 'round'; c.beginPath(); for (let u = 0; ; u = Math.min(n, u + (lw > 2 ? 0.1 : 0.2))) { const k = Math.min(v.length - 2, Math.floor(u)), f = u - k, g = f * f * (3 - 2 * f), y = lerp(v[k], v[k + 1], g) + f * (1 - f) * ((1 - f) * m(k) - f * m(k + 1)); c.lineTo(q.x(u), q.y(clamp(y))); if (u >= n) break; } c.stroke(); };
+  const mean = (set) => set[0].share.map((_, g) => set.reduce((n, x) => n + x.share[g], 0) / set.length);
+  const drawChart = (W, S) => { const c = S.ctx, q = chart(S), h = W.ch, r = S.rem, a = smooth(0.5, 1, W.view.sweep); c.save(); c.globalAlpha = a; c.strokeStyle = C.ink; c.lineWidth = Math.max(1.2, r * 0.05); c.lineCap = 'round'; c.beginPath(); c.moveTo(q.x(0) - q.pitch * 0.5, q.y0 - r * 0.3); c.lineTo(q.x(0) - q.pitch * 0.5, q.y1); c.lineTo(q.x(9) + q.pitch * 0.5, q.y1); c.stroke(); c.globalAlpha = 0.22 * a; c.beginPath(); for (const v of [0.5, 1]) { c.moveTo(q.x(0) - q.pitch * 0.5, q.y(v)); c.lineTo(q.x(9) + q.pitch * 0.45, q.y(v)); } c.stroke();
+    if (h.col > 0.01) { c.globalAlpha = a; const cell = q.h / 30, w = Math.min(q.pitch * 0.92, cell * 1.85); h.one.pops.forEach((pop, g) => { const k = clamp(h.shown - g); if (k <= 0) return; const list = pop.slice().sort((x, y) => (y.dark - x.dark) || x.id - y.id); list.forEach((m, i) => { const pp = clamp(k * 1.8 - i / 38); if (pp > 0) stamp(c, skin(m), q.x(g), q.y1 - (i + 0.5) * cell, w * K.ease.out(pp) * h.col, 0, 0, 1, S.dpr, a); }); }); c.globalAlpha = a * h.col; line(c, q, h.one.share, clamp((h.shown - 1) / 9), C.bone, Math.max(4.5, r * 0.20)); line(c, q, h.one.share, clamp((h.shown - 1) / 9), C.ink, Math.max(2.2, r * 0.10)); }
+
+    const o = { color: C.ink, size: S.portrait ? '.85rem' : '' }; for (const [set, col, id, name] of [[h.blind, C.ink, 'lb', 'at random'], [h.see, C.rust, 'ls', 'by sight']]) { for (const x of set) { c.globalAlpha = a * (col === C.ink ? 0.20 : 0.26); line(c, q, x.share, clamp((h.t - x.at) / 1.3), col, Math.max(1.3, r * 0.055)); } if (set.length === 40) { const v = set.mean = set.mean || mean(set), p = clamp((h.t - set[39].at - 0.5) / 1.2); c.globalAlpha = a; line(c, q, v, p, col, Math.max(3.4, r * 0.15)); K.tag(id, name, q.x(9) + r * 0.45, q.y(v[9]), { ...o, op: a * smooth(0.85, 1, p), ax: 0, color: col }); } }
+    c.restore(); o.op = a; K.tag('y1', '100%', S.safe.x + 2.7 * r, q.y(1), { ...o, ax: 1 }); K.tag('y0', '0%', S.safe.x + 2.7 * r, q.y(0), { ...o, ax: 1, ay: 0.7 }); K.tag('yt', 'Share of dark moths', S.safe.x + 0.2 * r, q.y0 - r * 1.35, { ...o, ax: 0 }); K.tag('x1', 'Gen 1', q.x(0), q.y1 + r * 0.85, o); K.tag('x10', 'Gen 10', q.x(9), q.y1 + r * 0.85, { ...o, ax: S.portrait ? 0.75 : 0.6 }); };
+
+  const grid = (b, n, ratio, max) => { let best = { w: 0 }; for (let k = 1; k <= n; k++) { const ro = Math.ceil(n / k), w = Math.min(b.w / k, b.h / ro / ratio); if (w > best.w) best = { w, k, ro }; } const w = Math.min(best.w, max || 1e9), dx = Math.min(b.w / best.k, w * 1.5), dy = Math.min(b.h / best.ro, w * ratio * 1.3), x0 = b.x + (b.w - dx * best.k) / 2, y0 = b.y + (b.h - dy * best.ro) / 2; return (i) => { const ro = Math.floor(i / best.k), last = ro === best.ro - 1 ? n - ro * best.k : best.k; return { k: best.k, x: x0 + dx * (i % best.k + 0.5 + (best.k - last) / 2), y: y0 + dy * (ro + 0.42), w: w * 0.88 }; }; };
+  const famTop = (S) => ({ x: S.safe.x, y: S.safe.y + 1.8 * S.rem, w: S.safe.w, h: S.safe.h * 0.30 }), famLow = (S) => { const s = S.safe, y = s.y + s.h * 0.30 + 4.1 * S.rem; return { x: s.x, y, w: s.w, h: s.y + s.h - y - (S.portrait ? 0 : 0.6 * S.rem) }; };
+
+  const kinship = (f) => { if (f.kin && f.kin.of === f.kids) return f.kin; let pale = f.kids.filter((m) => !m.dark), front = f.old.filter((m) => pale.some((k) => k.ma === m || k.pa === m)); const avg = (list, all) => list.reduce((n, m) => n + all.indexOf(m), 0) / Math.max(1, list.length); for (let i = 0; i < 6; i++) { const p0 = pale.slice(), f0 = front.slice(), kf = new Map(f0.map((m) => [m.id, avg(p0.filter((k) => k.ma === m || k.pa === m), p0)])); front = f0.sort((a, b) => kf.get(a.id) - kf.get(b.id)); const kp = new Map(p0.map((k) => [k.id, avg([k.ma, k.pa], front)])); pale = p0.sort((a, b) => kp.get(a.id) - kp.get(b.id)); }
+    const back = f.old.filter((m) => front.indexOf(m) < 0); return (f.kin = { of: f.kids, pale, front, back }); };
+  const slots = (f, k) => { const q = kinship(f); if (q.k === k) return q.at; const out = f.kids.filter((m) => m.dark), n = Math.max(q.pale.length, k), at = {}; q.pale.forEach((m, i) => out.splice(Math.round((i + 0.5) * n / q.pale.length - 0.5), 0, m)); out.forEach((m, i) => { at[m.id] = i; }); q.k = k; return (q.at = at); };
+  const elder = (f, m, S) => { const t = famTop(S), q = kinship(f), n = f.old.length, S1 = S.w * 0.10, put = (list, b, max) => grid(b, list.length, 0.92, max)(list.indexOf(m)); if (!q.front.length) return { ...put(f.old, t, S1), op: 1 }; const h = t.h * 0.44, w = Math.min(t.w / q.front.length, h / 0.92, S1), i = q.front.indexOf(m); return i >= 0 ? { x: t.x + t.w / 2 + (i - (q.front.length - 1) / 2) * Math.min(t.w / q.front.length, w * 1.5), y: t.y + t.h - h * 0.58, w: w * 0.88, op: 1 } : { ...put(q.back, { ...t, h: t.h - h }, w * (n <= 10 ? 1 : 0.8)), op: n <= 10 ? 1 : 0.5 }; };
+  const famAt = (W) => (m) => { const S = K.S, f = W.fam; if (f.stage === 0) return { ...onBark(f.old, f.pos)(m), lift: 0.7, flat: 1 }; const low = grid(famLow(S), 30, 0.92, S.w * 0.085), i = f.kids.length ? slots(f, low(0).k)[m.id] : undefined; if (i === undefined) return { ...elder(f, m, S), a: 0, lift: 0.35, flat: 1 }; const q = low(i); return { ...q, w: q.w * (m.dark ? 1 : 1.12), a: 0, lift: m.dark ? 0.35 : 0.9, flat: 1 }; };
+  const geneSize = (S, s) => Math.max(S.portrait ? 13 : 0.62 * S.rem, Math.min(s.w * 0.30, S.rem * 0.95));
+  const drawFam = (W, S) => { const c = S.ctx, f = W.fam, r = S.rem; if (f.stage < 2) return; c.save(); c.lineCap = 'round'; c.strokeStyle = C.rust; c.globalAlpha = 0.9 * f.show; c.lineWidth = Math.max(1.5, r * 0.07); c.beginPath(); for (const m of f.kids) { const k = SP.map[m.id]; if (!m.dark && k) for (const p of [m.ma, m.pa]) { const s = SP.map[p.id]; if (s && !s.out) thread(c, s.x, s.y + s.w * 0.27 + geneSize(S, s) * 1.15 * f.eye, k.x, k.y - k.w * 0.20); } } c.stroke(); c.restore(); };
+  const drawGenes = (W, S) => { const c = S.ctx, f = W.fam; if (f.stage < 1 || f.eye < 0.01) return; c.save(); c.textAlign = 'center'; c.textBaseline = 'middle'; for (const s of SP.list) { if (s.out || (tight(S) && s.op < 0.8)) continue; const z = geneSize(S, s), y = s.y + s.w * 0.27 + z * 0.55, a = [s.m.a, s.m.b].sort((x, k) => k - x); c.font = `${z}px Charter, "Bitstream Charter", Cambria, Georgia, "Noto Serif", serif`; c.globalAlpha = f.eye * clamp(s.w / 20) * lerp(s.op, 1, 0.5); a.forEach((g, i) => { c.fillStyle = g ? C.ink : C.rust; c.fillText(g ? 'S' : 's', s.x + (i - 0.5) * z * 0.62, y); }); } c.restore(); };
+
+  const PAGE = '#e4dac2', COVER = '#2d2a24';
+  const deal = (() => { const r = K.rng(8), a = Array.from({ length: 100 }, (_, i) => i); for (let i = 100; i-- > 1;) { const j = Math.floor(r() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; })();
+  const board = (c, x, y, w, h, n, px, col = C.card) => { const g = Math.min(w, h) * 0.035; c.save(); c.shadowColor = 'rgba(40,28,16,.45)'; c.shadowBlur = 4 * px; c.shadowOffsetX = -1.5 * px; c.shadowOffsetY = 2 * px; c.drawImage(paper(col), x, y, w, h); c.restore(); const dx = (w - 2 * g) / 10, dy = (h - 2 * g) / 10, m = Math.min(dx * 0.94, dy * 1.7); for (let i = 0; i < 100; i++) stamp(c, (i * 7) % 16 + (deal[i] < n ? 16 : 0), x + g + dx * (i % 10 + 0.5), y + g + dy * (Math.floor(i / 10) + 0.5), m, 0, 0, 1, px); };
+  const slim = (S) => S.portrait || S.h < 560 || S.safe.w < 760;
+  const bookGeo = (S) => { const s = S.safe, r = S.rem, tall = slim(S), x = s.x - 0.2 * r, w = s.w + 0.4 * r, y = s.y, h = s.h + (tall ? 0.4 * r : -0.3 * r), z = tall ? (S.portrait || S.h < 560 ? 13.5 : 18) : Math.max(21, r * 0.68), pg = w / 2, pad = tall ? 0.6 * r : 1.1 * r, gut = tall ? 0.6 * r : 1.05 * r, bw = pg - pad - gut, head = z * 2.0, ch = (h - pad * 1.3 - head) / 2, yr = z * 2.0; return { x, y, w, h, z, pg, pad, gut, bw, bh: ch - yr - z * 0.35, col: (i) => x + i * pg + (i ? gut : pad), row: (j) => y + pad * 0.6 + head + j * ch + yr, head: y + pad * 0.6 + z * 1.15 }; };
+  const YEARS = (tall) => (tall ? [['1848', 'first dark one'], ['1895', 'about 98% dark'], ['2001', '12% dark']] : [['1848', 'First dark moth caught here'], ['1895', 'About 98 in 100 are dark'], ['2001', '12 in 100 are dark']]);
+  const pen = (c, g, t, x, y, k = 1, al = 'left', col = C.ink) => { c.font = `${g.z * k}px Charter, "Bitstream Charter", Cambria, Georgia, "Noto Serif", serif`; c.textAlign = al; c.textBaseline = 'alphabetic'; c.fillStyle = col; c.fillText(t, x, y); return c.measureText(t).width; };
+  const dated = (c, g, i, j, a, b, col) => { const y = g.row(j) - g.z * 0.55, w = pen(c, g, a, g.col(i), y, 1.5); pen(c, g, b, g.col(i) + w + g.z * 0.5, y, 1, 'left', col); };
+  let bookCache = null; const book = (S) => { const g = bookGeo(S), key = [g.x, g.w, g.h, S.dpr, R.img ? 1 : 0].map((v) => Math.round(v * 10)).join(); if (bookCache && bookCache.key === key) return bookCache; const d = S.dpr, m = 34, [cv, c] = canvas(Math.round((g.w + 2 * m) * d), Math.round((g.h + 2 * m) * d)), tall = slim(S), e = tall ? 4 : 8, mid = g.x + g.pg; c.setTransform(d, 0, 0, d, (m - g.x) * d, (m - g.y) * d); c.lineJoin = 'round';
+
+    c.save(); c.shadowColor = 'rgba(0,0,0,.65)'; c.shadowBlur = 20 * d; c.shadowOffsetX = -9 * d; c.shadowOffsetY = 9 * d; c.fillStyle = COVER; c.fillRect(g.x - e, g.y - e * 0.6, g.w + 2 * e, g.h + e * 1.5); c.restore();
+    for (let k = 3; k >= 0; k--) for (const s of [0, 1]) { const o = k * (tall ? 0.9 : 1.6), x = s ? mid : g.x - o; c.save(); c.shadowColor = 'rgba(50,36,20,.5)'; c.shadowBlur = 2 * d; c.shadowOffsetY = d; c.beginPath(); c.moveTo(x, g.y + (s ? 0 : 1.5)); c.lineTo(x + g.pg + o, g.y + (s ? 1.5 : 0) + k * 0.4); c.lineTo(x + g.pg + o - (s ? 0.5 : 0), g.y + g.h + k); c.lineTo(x + (s ? 0 : 1), g.y + g.h + k); c.closePath(); c.fillStyle = K.mix(PAGE, '#8a7550', 0.10 + k * 0.05); c.fill(); if (!k) { c.shadowColor = 'transparent'; c.clip(); if (s) c.drawImage(paper(PAGE), x, g.y - 2, g.pg + 4, g.h + 6); else { c.translate(mid, 0); c.scale(-1, 1); c.drawImage(paper(PAGE), 0, g.y - 2, g.pg + 4, g.h + 6); } } c.restore(); }
+
+    const sw = tall ? 13 : 30; for (const s of [-1, 1]) { const f = c.createLinearGradient(mid, 0, mid + s * sw * (s < 0 ? 1 : 1.5), 0); f.addColorStop(0, 'rgba(58,40,22,.62)'); f.addColorStop(0.3, 'rgba(58,40,22,.24)'); f.addColorStop(1, 'rgba(58,40,22,0)'); c.fillStyle = f; c.fillRect(s < 0 ? mid - sw : mid, g.y, sw * 1.5 * (s < 0 ? 2 / 3 : 1), g.h); } c.strokeStyle = 'rgba(40,26,14,.7)'; c.lineWidth = 1; c.beginPath(); c.moveTo(mid, g.y); c.lineTo(mid, g.y + g.h); c.stroke();
+
+    c.save(); c.shadowColor = 'rgba(30,18,8,.55)'; c.shadowBlur = 3 * d; c.shadowOffsetX = -2 * d; c.shadowOffsetY = 2 * d; c.strokeStyle = '#8f3a1c'; c.lineWidth = tall ? 1.6 : 3; c.lineCap = 'round'; c.beginPath(); c.moveTo(mid + 1, g.y - 1); c.bezierCurveTo(mid + (tall ? 5 : 14), g.y + g.h * 0.4, mid - (tall ? 3 : 8), g.y + g.h * 0.7, mid + (tall ? 4 : 10), g.y + g.h + e * 2.2); c.stroke(); c.restore();
+    pen(c, g, tall ? 'Manchester, sooty' : 'Manchester, trees black with soot', g.col(0), g.head, 1.1); pen(c, g, tall ? 'Cambridge, clean air' : 'Cambridge, the air is clean again', g.col(1), g.head, 1.1); c.strokeStyle = 'rgba(60,46,34,.4)'; c.lineWidth = 1; for (const i of [0, 1]) { c.beginPath(); c.moveTo(g.col(i), g.head + g.z * 0.5); c.lineTo(g.col(i) + g.bw, g.head + g.z * 0.42); c.stroke(); }
+    const Y = YEARS(tall); dated(c, g, 0, 0, ...Y[0]); dated(c, g, 0, 1, ...Y[1]); dated(c, g, 1, 0, ...Y[2]); board(c, g.col(0), g.row(1), g.bw, g.bh, Moths.REAL.manchester[1], d); board(c, g.col(1), g.row(0), g.bw, g.bh, Moths.REAL.cambridge[0][1], d); board(c, g.col(1), g.row(1), g.bw, g.bh, Moths.REAL.cambridge[1][1], d);
+
+    const cx = g.col(0) + g.bw / 2, cy = g.row(0) + g.bh / 2, mw = Math.min(g.bw * 0.56, g.bh * 1.05), pw = mw * 1.28, ph = Math.min(g.bh * 0.96, mw * 0.84); c.save(); c.translate(cx, cy); c.rotate(-0.025); c.shadowColor = 'rgba(40,28,16,.5)'; c.shadowBlur = 5 * d; c.shadowOffsetX = -2 * d; c.shadowOffsetY = 3 * d; c.drawImage(paper(C.card), -pw / 2, -ph / 2, pw, ph); c.shadowColor = 'transparent'; stamp(c, 21, 0, mw * 0.03, mw, 0.02, 0.22, 1, d); const k = mw / 200; c.lineCap = 'round'; c.strokeStyle = 'rgba(12,8,5,.5)'; c.lineWidth = 2.2 * k; c.beginPath(); c.moveTo(-1 * k, -11 * k); c.lineTo(-17 * k, 3 * k); c.stroke(); c.strokeStyle = '#cfcabd'; c.lineWidth = 1.8 * k; c.beginPath(); c.moveTo(0, -12 * k); c.lineTo(7 * k, -30 * k); c.stroke(); const pin = c.createRadialGradient(9 * k, -34 * k, 0.5 * k, 7 * k, -31 * k, 6.5 * k); pin.addColorStop(0, '#e9a27f'); pin.addColorStop(0.4, '#a4441a'); pin.addColorStop(1, '#5b200a'); c.fillStyle = pin; c.beginPath(); c.arc(7 * k, -31 * k, 6 * k, 0, 7); c.fill(); c.restore();
+    return (bookCache = { key, cv, g, m }); };
+
+  const drawBook = (W, S) => { const V = W.view; if (V.page <= 0.002) return; const b = book(S), g = b.g, c = S.ctx, e = 1 - V.page, z = g.z, k = W.bk, d = S.dpr, tall = slim(S); c.save(); c.translate(0, e * S.h); c.rotate(e * 0.05); c.drawImage(b.cv, g.x - b.m, g.y - b.m, g.w + 2 * b.m, g.h + 2 * b.m);
+    const x = g.col(1), y = g.row(1), up = clamp(k.fold), n = Math.round(k.n); dated(c, g, 1, 1, '2007', k.open ? (up > 0.75 ? (tall ? '1% dark' : 'Only 1 in 100 is dark') : '') : !k.set ? (tall ? 'How many?' : 'How many in 100 are dark?') : tall ? `You say ${n}%` : `You say ${n}`, k.open ? C.ink : C.rust);
+    if (up < 1) { const s = Math.cos(up * Math.PI / 2), o = z * 0.18; c.save(); c.beginPath(); c.rect(x - z, y - z, g.bw + 2 * z, g.bh + 2 * z); c.clip(); c.translate(x - o, y - o); c.scale(1 + 0.04 * Math.sin(up * Math.PI), Math.max(0.02, s)); board(c, 0, 0, g.bw + 2 * o, g.bh + 2 * o, n, d, '#c3b698'); c.fillStyle = `rgba(40,26,12,${0.05 + 0.45 * up})`; c.fillRect(0, 0, g.bw + 2 * o, g.bh + 2 * o); c.restore(); } c.restore(); };
+
+  let shutCache = null; const shutBook = (S, h) => { const d = S.dpr, key = Math.round(h * d); if (shutCache && shutCache.key === key) return shutCache.cv; const w = h * 0.72, m = h * 0.14, [cv, c] = canvas(Math.round((w + 2 * m) * d), Math.round((h + 2 * m) * d)), r = K.rng(5), q = h * 0.028, round = (x, y, ww, hh, a, b) => { c.beginPath(); c.moveTo(x + a, y); c.lineTo(x + ww - b, y); c.quadraticCurveTo(x + ww, y, x + ww, y + b); c.lineTo(x + ww, y + hh - b); c.quadraticCurveTo(x + ww, y + hh, x + ww - b, y + hh); c.lineTo(x + a, y + hh); c.quadraticCurveTo(x, y + hh, x, y + hh - a); c.lineTo(x, y + a); c.quadraticCurveTo(x, y, x + a, y); }; c.setTransform(d, 0, 0, d, m * d, m * d);
+    c.save(); c.shadowColor = 'rgba(0,0,0,.75)'; c.shadowBlur = h * 0.05 * d; c.shadowOffsetX = -h * 0.035 * d; c.shadowOffsetY = h * 0.035 * d; c.fillStyle = '#1b1814'; round(-q * 0.5, q * 0.7, w, h, q * 0.5, q); c.fill(); c.restore(); c.fillStyle = '#cabd9f'; c.fillRect(0, h - q * 0.1, w - q * 0.6, q * 0.55); c.strokeStyle = 'rgba(80,60,36,.5)'; c.lineWidth = 0.6; for (let i = 0; i < 4; i++) { c.beginPath(); c.moveTo(0, h + q * (0.02 + i * 0.12)); c.lineTo(w - q * 0.6, h + q * (0.02 + i * 0.12)); c.stroke(); }
+    const f = c.createLinearGradient(w, 0, 0, h); f.addColorStop(0, '#4b463b'); f.addColorStop(0.55, '#353129'); f.addColorStop(1, '#262219'); c.save(); round(0, 0, w, h, q * 0.5, q); c.fillStyle = f; c.fill(); c.clip(); const st = Math.max(2, h / 190); for (let y = 0; y < h; y += st) for (let x = 0; x < w; x += st) { c.fillStyle = r() < 0.5 ? `rgba(255,244,220,${0.015 + r() * 0.05})` : `rgba(0,0,0,${0.03 + r() * 0.12})`; c.fillRect(x, y, st * 0.8, st * (r() < 0.5 ? 0.45 : 0.9)); }
+    const sp = c.createLinearGradient(0, 0, w * 0.13, 0); sp.addColorStop(0, 'rgba(0,0,0,.45)'); sp.addColorStop(0.45, 'rgba(255,240,210,.10)'); sp.addColorStop(0.8, 'rgba(0,0,0,.42)'); sp.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = sp; c.fillRect(0, 0, w * 0.13, h); c.strokeStyle = 'rgba(255,238,205,.22)'; c.lineWidth = Math.max(1, h * 0.003); c.beginPath(); c.moveTo(q, 1); c.lineTo(w - q, 1); c.quadraticCurveTo(w - 1, 1, w - 1, q); c.lineTo(w - 1, h - q); c.stroke(); c.restore();
+    c.save(); c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 4 * d; c.shadowOffsetX = -2 * d; c.shadowOffsetY = 2 * d; c.drawImage(paper(PAGE), w * 0.27, h * 0.17, w * 0.46, h * 0.15); c.restore(); c.font = `${h * 0.052}px Charter, "Bitstream Charter", Cambria, Georgia, "Noto Serif", serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = C.ink; c.fillText('MOTHS', w * 0.5, h * 0.247);
+    c.save(); c.shadowColor = 'rgba(0,0,0,.7)'; c.shadowBlur = 5 * d; c.shadowOffsetX = -3 * d; c.shadowOffsetY = d; const bx = w * 0.855, bw = w * 0.036, bg = c.createLinearGradient(bx, 0, bx + bw, 0); bg.addColorStop(0, '#5a2210'); bg.addColorStop(0.7, '#8f3a1c'); bg.addColorStop(1, '#6d2a13'); c.fillStyle = bg; c.fillRect(bx, -1, bw, h + q * 0.4); c.restore(); shutCache = { key, cv }; return cv; };
+  const drawShut = (W, S) => { const v = W.view.shut; if (v <= 0.002) return; const s = S.safe, p = S.portrait, h = p ? Math.min(s.h * 0.86, S.w * 0.72) : S.h < 560 ? s.h * 0.9 : S.h * 0.52, cv = shutBook(S, Math.round(h)), w = h, x = p ? S.w * 0.52 : s.x + s.w * 0.60, y = p ? s.y + s.h * 0.52 : S.h * 0.55, c = S.ctx, e = 1 - v; c.save(); c.translate(x + e * S.w * 0.18, y + e * S.h * 0.95); c.rotate(0.17 + e * 0.5); c.drawImage(cv, -w * 0.5, -h * 0.64, w, h * 1.28); c.restore(); };
+
+  const GUESS = ['They turned dark so as not to be eaten', 'Bark stained them and they passed it on', 'Black bark made their genes mutate to dark', 'Some were always dark and had more young'];
+  const LEFT = ['A few', 'Ten to twenty', 'More than twenty'], BASE = { day: 1, pale: 0, split: 0, sweep: 0, pair: 0, page: 0, shut: 0 }, CARD = { sweep: 1 };
+  const look = (W, o, sec = 1.5) => { K.stop(W.view); K.to(W.view, { ...BASE, ...o }, T(sec)); };
+
+  const show = (e, on) => { if (e.hidden === !on) return; e.hidden = !on; if (on && e.querySelector('button')) { e.style.pointerEvents = 'none'; K.later(0.6, () => { e.style.pointerEvents = ''; }); } };
+  const tick = (ui, fn) => { ui.live(() => { fn(); return ''; }).hidden = true; };
+  const act = (ui, list, main) => { const b = ui.buttons(list); if (main) b[0].classList.add('main'); return b[0].parentNode; };
+  const land = (m) => { const S = K.S; return { x: S.w * (0.7 + 0.5 * m.u), y: -S.h * (0.1 + 0.3 * m.w), w: K.W.M * 1.3, a: -0.7, lift: 1.2 }; };
+  const whose = (W) => { const n = W.show.gens.filter((g) => g.by === 'you').length; return W.show.example ? '' : n === GENS ? 'These are the 5 generations you hunted. ' : !n ? 'Another bird hunted all 5 of these generations. ' : `You hunted ${n} of these 5 generations, another bird the rest. `; };
+  const pct = (v) => Math.round(v * 100) + '%';
+  const pairAt = (W) => (m) => { const S = K.S, i = m.gen === 1 ? 0 : 1, q = pairBox(S, i), r = S.rem, y = S.safe.y + 2.0 * r, b = { x: q.x + 0.35 * r, y, w: q.w - 0.7 * r, h: S.safe.y + S.safe.h - y - 0.3 * r }, p = spots(W.show.gens[i ? GENS - 1 : 0].pop, W.show.pos, b)[m.id]; return { x: p.x, y: p.y, w: size(b) * m.size, a: m.rot, lift: 0.4, flat: 1 }; };
+  const castAt = (m, i) => { const S = K.S, s = S.safe, tall = S.portrait, bare = !tall && !S.panel, X = tall ? [0.25, 0.30, 0.76, 0.80] : bare ? [0.15, 0.37, 0.63, 0.86] : [0.505, 0.560, 0.79, 0.86], Y = bare ? [0.30, 0.70, 0.29, 0.71] : [0.27, 0.74, 0.28, 0.72]; return { x: S.w * X[i], y: bare ? S.h * Y[i] : s.y + s.h * Y[i], w: bare ? Math.min(S.w * 0.215, S.h * 0.38) : Math.min(K.W.B * (tall ? 2.7 : 2.05), s.h * 0.52), a: [0.5, -0.35, 0.25, -0.6][i], lift: 0 }; };
+
+  const guess = (ui, id, options, onPick) => { const bs = options.map((o, i) => K.h('button.pick', { type: 'button', onclick: () => { K.sfx.pick(); K.mem(id, i); mark(i); onPick(i); } }, o)), mark = (i) => bs.forEach((b, j) => { b.classList.toggle('on', i === j); b.setAttribute('aria-pressed', i === j); }), box = K.h('div', { role: 'group' }, ...bs); ui.el.append(box); if (K.mem(id) != null) mark(K.mem(id)); return box; };
+
+  const scenes = [
+    { h: 'You are a hungry bird', p: 'Dawn. 30 moths are resting on this tree trunk.<br>Tap one to eat it.', min: 2,
+      say: 'Ask one student to come up and eat while everyone else just watches, with no hints. Above all, nobody should say “go for the white ones”. The time limit is part of the model: a bird can’t search all morning either. It is not a race. Afterwards ask: how did you choose? Most will say “I didn’t. I tapped whichever one I saw.” Write that sentence in a corner of the board. You will need it on page 5.',
+      prep: (W) => { if (!W.next || W.next.gens[0].by) W.next = newRec(seed++); },
+      leave: (W) => { const h = W.hunt; if (h && h.got.length) { h.g.eaten = h.got; h.g.by = 'you'; h.g.sec = Math.max(1, Math.round(h.t)); W.rec = W.next; W.show = null; } },
+      enter: (W, from) => { const g = W.next.gens[0]; arrange(g.pop, onBark(g.pop, W.next.pos), { sec: from < 0 ? 0 : 1.3, wait: (m) => m.u * 0.5, from: from < 0 ? null : land }); W.begin(); },
+      ui: (ui, W) => { const tip = ui.p(`You have ${SEC} seconds, starting with your first bite.`, 'sub'), msg = ui.p(''), again = act(ui, [{ text: 'Start over', on: () => { W.next = newRec(seed++); const g = W.next.gens[0]; arrange(g.pop, onBark(g.pop, W.next.pos), { sec: 1.2, wait: (m) => m.u * 0.4, from: land }); show(msg, false); show(again, false); show(tip, true); W.begin(); } }]); show(msg, false); show(again, false);
+        W.begin = () => { const rec = W.next; startHunt(W, rec.gens[0], false, (h) => { W.rec = rec; W.show = null; const n = h.got.length; msg.innerHTML = !n ? 'Time’s up. You didn’t catch a single one.' : `${n >= Moths.FULL ? `You ate ${n}. You are full.` : `You ate ${n}.`} The ones you missed lay their eggs tonight.`; show(tip, false); show(msg, true); show(again, true); K.done(); }); }; } },
+
+    { h: 'Keep eating. What happens?', min: 4,
+      say: 'There are 5 generations. After each one, first ask: were they easy to find this time? Most classes find it harder and harder. Let students say in their own words how it got harder, and don’t explain yet. Quick students eat their fill every time, so look at how many seconds they needed. If the class gets tired, press “Let another bird eat”. Before the reveal, make the whole class commit to a number. If you turn the page by accident, just come back and carry on.',
+      prep: (W) => { if (!W.rec) { W.rec = newRec(seed++); birdEats(W.rec); W.show = null; } W.busy = false; W.lift = W.rec.seen ? 'shut' : 'ask'; },
+      leave: (W) => { const h = W.hunt; if (h) { h.g.eaten = h.got; h.g.part = h.t; if (h.got.length) W.show = null; } },
+      enter: (W) => { const g = now(W.rec); arrange(alive(g), onBark(g.pop, W.rec.pos), { sec: 1.2, wait: (m) => m.u * 0.4, from: land }); if (!g.by) { W.busy = true; startHunt(W, g, true, () => { W.busy = false; }); } },
+      ui: (ui, W) => { const over = () => W.rec.gens.length >= GENS && now(W.rec).by && !W.busy, rule = ui.p('Moths that were not eaten lay eggs at night, then die.<br>The next generation settles close by.'), sum = ui.live(() => { const G = W.rec.gens, you = G.filter((g) => g.by === 'you'), bird = G.filter((g) => g.by === 'bird'), n = (a) => a.map((g) => g.eaten.length).join(', '); return (G[0].by === 'bird' && G.length === 1 ? 'You sat out generation 1, so another bird ate instead. ' : '') + (you.length ? `<span class="c">You ate: ${n(you)}.</span> <span class="c">Seconds taken: ${you.map((g) => g.sec).join(', ')}.</span> ` : '') + (bird.length && G.length > 1 ? `<span class="c">Another bird ate: ${n(bird)}.</span>` : ''); }); sum.className = 'sub';
+        const step = (bird) => { if (W.busy) return; W.busy = true; W.show = null; grow(W, W.rec, () => { const g = now(W.rec); if (bird) birdHunt(W, W.rec, 'soot', () => { W.busy = false; if (W.rec.gens.length < GENS) step(true); }); else startHunt(W, g, true, () => { W.busy = false; }); }, bird ? 0.75 : 1); };
+        const row = act(ui, [{ text: 'Next generation', on: () => step(false) }, { text: 'Let another bird eat', on: () => step(true) }], true);
+        const ask = ui.p('Gut feeling: how many moths are left on the tree now?'), picks = act(ui, LEFT.map((t, i) => ({ text: t, on: () => { W.felt = i; raise(true); } }))), msg = ui.live(() => { const l = W.lift, say = W.felt === undefined ? '' : `You said “${LEFT[W.felt].toLowerCase()}”. `; return l === 'ask' ? '' : l === 'up' && !W.rec.seen ? `${say}Let’s count.` : `${say}Count them: <b>${alive(now(W.rec)).length}</b>. Every generation has 30. These are all the ones nobody caught.`; }), again = act(ui, [{ text: 'Put them back on the bark', on: () => raise(W.lift !== 'open') }]);
+
+        const raise = (on) => { if (W.lift === 'up' || W.lift === 'down') return; W.lift = on ? 'up' : 'down'; K.to(W.view, { sweep: on ? 1 : 0 }, T(on ? 3.4 : 2)); K.later(on ? 3.6 : 2.1, () => { if (on && !W.rec.seen) { W.rec.seen = true; K.sfx.ok(); K.done(); } W.lift = on ? 'open' : 'shut'; }); };
+        tick(ui, () => { const o = over(), l = W.lift; show(rule, !o); show(row, !o && !W.busy && !W.hunt); show(ask, o && l === 'ask'); show(picks, o && l === 'ask'); show(msg, o && l !== 'ask'); again.firstChild.textContent = l === 'open' ? 'Put them back on the bark' : 'Lift them off again'; show(again, o && (l === 'open' || l === 'shut')); }); } },
+
+    { h: 'Why did they get harder to find?', flat: true, view: { pair: 1 }, min: 2,
+      say: 'First make sure everyone sees what happened: generation 1 is mostly pale, generation 5 is mostly dark. Then everyone picks one answer and spends a minute telling a neighbor why. Count hands for all four and write the numbers in a corner of the board. The first three are all very common ideas. Don’t say who is right yet.',
+      prep: (W) => ready(W),
+      enter: (W) => { const g = W.show.gens; arrange(g[0].pop.concat(g[GENS - 1].pop), pairAt(W), { sec: 1.4, wait: (m) => m.u * 0.5, from: land }); },
+      ui: (ui, W) => { if (W.why) ui.p(W.why, 'sub'); ui.p((W.why ? '' : 'Left: generation 1. Right: generation 5.<br>') + 'What happened in between? Take a guess.'); ui.guess('how', GUESS); } },
+
+    { h: 'Did any moth change color?', flat: true, view: CARD, min: 4,
+      say: 'This is the page that matters most. Invite students who guessed “turned dark” or “stained” to come up and play detective. Let them tap any moth they like until they are convinced. Tapping an empty spot goes back to all 150. Point out two things: every moth keeps the same color from the day it emerges to its last day, and where a moth is crossed out, its line stops. Finish with “Check all 150 moths”, because the conclusion only appears after that. Someone may say that peppered moth caterpillars change color to match twigs. That is true, but those are caterpillars, and the change does not touch their genes. Once an adult’s wings have formed, its color is fixed.',
+      prep: (W) => { ready(W); order(W.show); W.scan = { on: false, n: -9, done: false }; W.rep = 0; W.hits = {}; W.kin = {}; W.foc = { v: 0 }; plan = null; },
+      enter: (W) => { const o = W.show.ord, at = rowAt(W); SP.list.forEach((s) => { if (s.m.gen > 1 && !s.out) leave(s, 'fly'); }); arrange(W.show.all, at, { sec: 1.0, wait: (m) => (m.gen - 1) * STEP + o[m.id].i * 0.012, from: (m) => { if (!m.ma) return land(m); const p = at(m.ma); return { x: p.x, y: p.y, w: 0 }; } }); W.tap = (x, y) => { if (W.scan.on) return; let b = null, d = 1; for (const s of SP.list) { const q = Math.hypot(x - s.x, y - s.y) / Math.max(S_TAP, s.w * 0.62); if (!s.out && s.t >= s.sec && q < d) { d = q; b = s.m; } } if (b) K.sfx.pick(); if (b || W.pick) choose(W, b && b !== W.pick ? b : null); }; },
+      ui: (ui, W) => { ui.p((W.why ? 'These are the 5 generations from the example.<br>' : whose(W)) + 'Crossed out means eaten.'); ui.tasks([{ text: 'Tap a crossed-out moth. Any young?', test: () => W.hits.dead, hold: 0 }, { text: 'Tap a survivor. Meet its family', test: () => W.hits.live, hold: 0 }, { text: 'Check all 150', test: () => W.scan.done, hold: 0 }]);
+        const info = ui.live(() => { const m = W.pick; if (W.scan.on) return 'Going through them one by one: the day each emerged, and the day it died.'; if (!m) return W.scan.done ? 'Not one. What changed is <b>how many were dark and how many were pale</b>, from one generation to the next.' : 'Tap a moth to see its whole life.'; const o = W.show.ord[m.id], c = m.dark ? 'dark' : 'pale', n = (W.show.kids[m.id] || []).length; return `Generation ${m.gen}: ${c} when it emerged, ${c} when it died. ` + (o.eaten >= 0 ? 'It was eaten and left no young.' : m.gen === GENS ? 'It was not eaten.' : n ? `It was not eaten and left ${n} offspring.` : 'It was not eaten, but left no young.'); }); info.className = 'two';
+        const b = act(ui, [{ text: 'Check all 150 moths', on: () => { if (W.pick) choose(W, null); W.rep = Math.max(W.rep, GENS * STEP + 3); const sc = W.scan; sc.on = true; sc.n = -8; K.to(sc, { n: 154 }, T(7.5), () => { sc.on = false; sc.done = true; }, K.ease.lin); } }], true); tick(ui, () => show(b, !W.scan.on && !W.scan.done)); } },
+
+    { h: 'What if the bird ate blindfolded?', flat: true, view: CARD, min: 3,
+      say: 'Guess first, then press. Just as many are eaten in each generation, only without looking at color. Will dark moths still take over? A single run often drifts up or down too, which is misleading, so run dozens of groups before you judge. Each thin line is one group and the thick line is the average of 40. Careful students may notice that the average of the random groups jumps from 30% to about 36% after one generation. That is because there are too few Ss moths at the start, and one round of random mating evens it out. After that it wanders by luck. The bird has nothing to do with it. Finally, bring back “I didn’t choose” from page 1: you were not choosing on purpose, so why did it turn out differently from eating blindfolded?',
+      prep: (W) => { W.ch = { one: null, shown: 0, run: false, col: 1, blind: [], see: [], nb: 0, ns: 0, t: 0, pairs: [] }; W.ch.one = duel(W, 0)[0]; },
+      enter: () => arrange([], () => ({})),
+      ui: (ui, W) => { const p = ui.p('A fresh group. This bird eats just as many as one that hunts by sight, but it ignores color and takes whatever it bumps into. Will dark moths still take over?'), msg = ui.live(() => { const h = W.ch, up = (a) => a.filter((x) => x.share[9] > x.share[0]).length, dn = (a) => a.filter((x) => x.share[9] < x.share[0]).length, eq = 40 - up(h.blind) - dn(h.blind); if (h.see.length === 40) return `Hunted by sight, dark moths increased in <b>${up(h.see)}</b> of 40 groups. Hunted at random, some go up and some go down. That is luck.`; if (h.ns) return 'The brick-red lines are hunted by sight.'; if (h.blind.length === 40) return `In 40 groups, dark moths went up in ${up(h.blind)} and down in ${dn(h.blind)}${eq ? `, with no change in ${eq}` : ''}. The thick line is the average.`; if (h.nb) return 'Each line is one group of moths.'; if (h.shown >= 10) { const n = Math.round(h.one.share[9] * 30); return `In this group, dark moths went from 9 to ${n} in 10 generations. One group on its own proves nothing.`; } return h.run ? 'Each column is one generation. The dark ones are stacked at the bottom.' : ''; });
+        const b = [act(ui, [{ text: 'Eat at random, 10 generations', on: () => { show(p, false); W.ch.run = true; } }], true), act(ui, [{ text: 'Same again with 40 groups', on: () => { K.to(W.ch, { col: 0 }, T(0.7)); W.ch.nb = 40; } }], true), act(ui, [{ text: 'Now 40 groups hunted by sight', on: () => { W.ch.ns = 40; } }], true)], end = ui.p('Some differences are inherited. If one of them helps those who have it survive and leave more young, it becomes more common over the generations. That is <b class="w">natural selection</b>.'); let told = false;
+        tick(ui, () => { const h = W.ch, rest = (a) => a.length === 40 && h.t - a[39].at > 1.6, k = !h.run ? 0 : !h.nb ? (h.shown >= 10 ? 1 : 9) : !h.ns ? (rest(h.blind) ? 2 : 9) : 9; b.forEach((e, i) => show(e, i === k)); const fin = rest(h.see); show(end, fin); if (fin && !told) { told = true; K.done(); } }); } },
+
+    { h: 'What if you eat every pale one?', flat: true, view: CARD, min: 3,
+      say: 'Have students say “yes” or “no” before you press. When two dark moths turn out to have pale young, stop and ask someone to write out the parents using S and s. The point: the bird only sees color, and the recessive s hides inside Ss, so one round of eating cannot clear it out. The last line is about allele frequency. If your class has not met that yet, skip it. A common version of this activity in Chinese classes adds 10% to the dark moths and removes 10% of the pale ones each year, which gives S as 22.9%, 26.0% and 29.3% in years 2, 3 and 4. The random draws here will not match those numbers.',
+      prep: (W) => { const r = Moths.rng(41), pos = {}, pop = Moths.first(r); seedFirst(pop, pos); W.fam = { r, pos, old: pop, kids: [], stage: 0, eye: 0, show: 0, gen: 1, look: false }; },
+      enter: (W) => arrange(W.fam.old, famAt(W), { sec: 1.2, wait: (m) => m.u * 0.5, from: land }),
+      ui: (ui, W) => { const p = ui.p('A fresh group. This time, eat <b>every last</b> pale moth. Will there be pale moths in the next generation?'), box = guess(ui, 'gone', ['No, pale is gone for good', 'Yes, they will turn up again'], () => show(go, true)), go = act(ui, [{ text: 'Eat them all, then look', on: () => famStep(W) }], true); if (K.mem('gone') == null) show(go, false); let first = false;
+        const msg = ui.live(() => { const f = W.fam, n = f.kids.filter((m) => !m.dark).length; return f.stage < 2 ? '' : n ? `<b>${n}</b> pale ${n === 1 ? 'moth has' : 'moths have'} turned up again. Yet all of their parents were dark.` : f.kids.every((m) => m.a + m.b === 2) ? 'Not one pale moth this time. Look at the genes: there is no s left, so no pale moth can ever be born here again.' : 'By luck, there are no pale moths this time. Look at their genes. Is s still there?'; });
+        const row = act(ui, [{ text: 'See the genes', on: () => { const f = W.fam; f.look = !f.look; K.to(f, { eye: f.look ? 1 : 0 }, T(0.6)); }, active: () => W.fam.look }, { text: 'Eat the pale ones again', on: () => famStep(W) }]), why = ui.live(() => (Moths.freq(W.fam.kids) === 1 ? 'Now they are all SS. The hidden s is gone too.' : 'Dark moths come in two kinds: SS and Ss. The bird can see color. It can’t see the <b>s</b> hidden inside.')), ext = ui.live(() => { const k = W.fam.kids; return k.length ? `Going further: ${pct(Moths.share(k))} of this generation is dark, but of all its S and s alleles, only ${pct(Moths.freq(k))} are S. That is called the allele frequency of S.` : ''; }); ext.className = 'sub'; const eye = row.querySelector('button');
+        tick(ui, () => { const f = W.fam, on = f.stage >= 2; if (on && f.eye > 0.9 && !first) { first = true; K.done(); } eye.classList.toggle('main', !first && !f.look); show(p, !f.stage); show(box, !f.stage); if (f.stage) show(go, false); show(msg, on && !f.look); show(row, on); show(why, on && f.look); show(ext, on && f.look && Moths.freq(f.kids) < 1); }); } },
+
+    { h: 'The bark turns pale again', view: {}, min: 3,
+      say: 'Stress this: in the real world it took decades for the bark to turn pale. Here it is sped up. When the bark changes, don’t tap yet. Let students say what they see. The “winners” from before are now the easiest breakfast on the tree, so adaptation is relative. That point is already made here, whether or not you go on hunting. There are only a few pale moths at first, so the comeback is slow for several generations. You can let another bird hunt for 10 generations in a row. In some groups s is so rare that 10 generations are not enough. The page will say so and offer a new group. If s has been lost completely, there really is no way back: selection can only pick from differences that exist. It can’t make new ones.',
+      prep: (W) => { ready(W); W.back = null; W.busy = false; homeward(W); },
+      enter: (W) => { const g = now(W.back); arrange(g.pop, onBark(g.pop, W.back.pos), { sec: 1.4, wait: (m) => m.u * 0.5, from: land }); },
+      ui: (ui, W) => { const p = ui.p('Later, people burned less coal, the air cleared and the lichen grew back. In the real world this took <b>decades</b>.'), eg = W.why ? ui.p(W.why, 'sub') : null, go = act(ui, [{ text: 'Let the bark turn pale', on: () => { W.back.pale = true; K.to(W.view, { pale: 1 }, T(4.5), () => { W.back.lit = true; K.done(); }); } }], true);
+        const noS = () => Moths.freq(now(W.back).pop) === 1, end = ui.p('The ones that were hardest to find now stand out at a glance. On black bark, dark is good camouflage. On pale bark, it makes you a target. Adaptation is <b class="w">relative</b>.'), msg = ui.live(() => { const b = W.back, a = b.gens.map((g) => 30 - darks(g.pop)), n = a.length, s = 1 - Moths.freq(now(b).pop); if (!b.lit || n < 2) return ''; return (b.ate && !W.busy ? b.ate : '') + `Pale moths: ${n > 5 ? `${a[0]}, then <b>${a[n - 1]}</b> after ${n - 1} generations` : a.join(', ')}. ` + (W.busy || noS() ? '' : b.up() ? 'Pale is on the rise again.' : s < 0.2 ? 'There is very little s left. It takes two of them together to make one pale moth.' : n < 8 ? `That is only ${n === 2 ? 'one generation' : 'a few generations'}. Keep eating and see.` : ''); }), lost = ui.p('This group has no s left at all. Without that difference, no amount of eating will bring pale back. Selection can only pick from <b>differences that already exist</b>.');
+        const step = (n) => { if (W.busy) return; W.busy = true; const b = W.back; b.ate = ''; if (n) { const loop = (k) => { if (!k || noS()) { W.busy = false; b.tried = true; return; } rush(W, b, 'clean', () => loop(k - 1)); }; loop(n); } else startHunt(W, now(b), true, (h) => { const d = h.got.filter((m) => m.dark).length; b.ate = h.got.length ? `You ate ${h.got.length}: ${d === h.got.length ? 'all dark' : d ? `${d} dark, ${h.got.length - d} pale` : 'all pale'}. ` : 'You didn’t catch any. '; grow(W, b, () => { W.busy = false; }); }); };
+        const row = act(ui, [{ text: 'Hunt one generation', on: () => step(0) }, { text: 'Let another bird hunt 10', on: () => step(10) }, { text: 'New group', on: () => { if (W.busy) return; homeward(W, example()); W.back.pale = W.back.lit = W.back.wait = true; const g = now(W.back); arrange(g.pop, onBark(g.pop, W.back.pos), { sec: 1.2, wait: (m) => m.u * 0.4, from: land }); K.later(1.6, () => { W.back.wait = false; }); } }], true), [one, ten, swap] = row.querySelectorAll('button');
+        tick(ui, () => { const b = W.back, l = b.lit, no = l && noS() && !W.busy; show(p, !l); if (eg) show(eg, !b.pale); show(go, !b.pale); show(end, l); show(msg, l && b.gens.length > 1 && !no); const stuck = b.tried && !b.up(); one.hidden = no || stuck; ten.hidden = no; swap.hidden = !no && !stuck; swap.textContent = no ? 'New group that still has s' : 'New group'; show(row, l && !W.busy && !b.wait); show(lost, no); }); } },
+
+    { h: 'This really happened', view: { page: 1 }, min: 2,
+      say: 'Every number on this page has a source. Open “About this lesson” to see them. Have students guess before you reveal: as you drag the slider, the paper covering the 2007 square changes with it. You could then ask: if this goes on, what happens a few years later? What does that prediction depend on? (The bark stays clean, birds keep eating, and no dark moths fly in from elsewhere.) 29 and 21 are not far apart, but the same gap day after day and year after year adds up fast. The side-by-side photos in textbooks were staged as illustrations. That does not make them fraud. Majerus ran a new, much larger experiment over six years with 4,864 moths, and the conclusion held: more of the moths that stood out were taken.',
+      prep: (W) => { W.bk = { n: 12, set: false, open: false, fold: 0 }; }, enter: () => arrange([], () => ({})),
+      ui: (ui, W) => { const p = ui.p('This is the <b class="w">peppered moth</b>. In the notebook, 12% were still dark in Cambridge in 2001. What about six years later? Drag to guess, then turn over the paper.'), sl = ui.slider({ label: 'Dark moths per 100 in 2007', min: 0, max: 30, step: 1, value: 12, fmt: (v) => v + '', on: (v) => { W.bk.n = v; W.bk.set = true; } }), b = act(ui, [{ text: 'Show the record', on: () => { const g = Math.round(W.bk.n), k = W.bk; if (k.open) return; k.open = true; sl.input.disabled = true; K.to(k, { fold: 1 }, T(1.0), null, K.ease.lin); K.later(T(1.15), () => { [p, sl.input.parentNode, b].forEach((e) => show(e, false)); K.sfx.ok(); K.done(); ui.p(!k.set ? 'Only <b>1</b> in 100.' : g === 1 ? 'Only 1 in 100. You got it.' : `Only <b>1</b> in 100. You guessed ${g}.`); ui.p('Also in Cambridge, Michael Majerus released 4,864 moths over six years. Of every 100, 29 dark ones but only 21 pale ones were gone by mid-morning, presumed eaten. He watched birds take about a quarter of them.'); }); } }], true); } },
+
+    { h: 'Close the notebook and think', view: { day: 0.5, shut: 1 }, min: 4,
+      say: 'There are no moths to tap here. Students have to use what they just worked out. For question 1, first ask: were there resistant bacteria before the drug was used? For question 2, have students write their own sentence on paper before looking at the options. “It stretched, and the young inherited that” makes the same mistake as “it got stained, and passed it on”. Scientists still argue about why giraffes really have long necks. Here we are only fixing the logic of the sentence.',
+      enter: () => arrange([], () => ({})),
+      ui: (ui) => ui.quizzes([
+        { q: 'After long use of an antibiotic, resistant bacteria become common. Why?', options: [
+          { t: 'Bacteria trained themselves to survive it', why: 'Bacteria don’t change because they need to. The ones that can’t take the drug die on the spot.' },
+          { t: 'A few were already resistant and multiplied', ok: true, why: 'Like the bird, the drug only sorts. Resistant ones were there already, and now they make up a bigger share.' },
+          { t: 'It steered mutations toward resistance', why: 'Mutations happen by chance. They don’t aim anywhere. The drug did not make any of the bacteria resistant.' }] },
+        { q: 'Fix this sentence: “Giraffes’ necks got longer and longer so that they could reach high leaves.”', options: [
+          { t: 'They stretched, got longer and passed it on', why: 'Of 150 moths, not one changed during its life. A length gained by practice is not written into the genes a parent passes on.' },
+          { t: 'High leaves gave them a long-neck mutation', why: 'Leaves are like bark: they can’t rewrite genes. However black the bark was, pale moths kept being born.' },
+          { t: 'Some had longer necks and left more young', ok: true, why: 'First there are differences, then there is sorting. It is about which kind became more common over generations, not about any one giraffe growing longer.' }] }]) },
+
+    { h: 'Tell it to someone', view: { split: 1 }, min: 3, free: true,
+      say: 'Ask students to explain the whole thing without the words “in order to”, “try” or “learn”. Then go back to the votes in the corner of the board. The paper game works with old newspaper: give 10 seconds a round, and after three rounds the white pieces will have clearly dwindled.',
+      enter: (W) => { if (!W.cast) { const r = K.rng(77); W.cast = [[1, 0], [0, 0], [0, 0], [1, 1]].map(([a, b]) => Moths.moth(0, a, b, null, null, r)); } bakeBig(W.cast.map(skin)); arrange(W.cast, castAt, { sec: 1.6, wait: (m, i) => i * 0.25, from: land }); },
+      ui: (ui) => { const g = K.mem('how'); ui.p('No moth ever changed color. What changed was the mix: <b>the ones that stood out were eaten first and left fewer young</b>.'); if (g != null) ui.p(g === 3 ? 'That was your guess from the start. Now you have the evidence.' : `Your first guess was “${GUESS[g]}”. What would you say now?`, 'sub'); ui.p('Play it with someone: cut 20 small pieces of newspaper and 20 of white paper. Scatter them on a sheet of newspaper and pick up 20 against the clock. For each piece left, add another just like it. Then scatter them again.'); } },
+  ];
+
+  const S_TAP = 22;
+
+  const duel = (W, i) => { const c = W.ch.pairs; if (!c[i]) { const see = Moths.run(300 + i, 10, 'soot'); c[i] = [Moths.run(300 + i, 10, null, see.ate), see]; } return c[i]; };
+  const famStep = (W) => { const f = W.fam; if (f.lock) return; f.lock = true; f.look = false; K.to(f, { eye: 0, show: 0 }, 0.2); const pop = f.stage ? f.kids : f.old, pale = pop.filter((m) => !m.dark), left = pop.filter((m) => m.dark); pale.forEach((m, i) => K.later(0.05 + i * 0.05, () => { const s = SP.map[m.id]; if (s && !s.out) snatch(W, s); }));
+    K.later(0.7 + pale.length * 0.05, () => { f.old = left; f.kids = []; f.stage = 1; f.gen++; arrange(left, famAt(W), { sec: 1.0, wait: (m) => m.u * 0.2, slide: true }); }); K.later(2.0 + pale.length * 0.05, () => { f.kids = Moths.breed(left, f.r); f.stage = 2; const at = famAt(W), low = slots(f, grid(famLow(K.S), 30, 0.92, K.S.w * 0.085)(0).k); arrange(f.old.concat(f.kids), at, { sec: 0.9, slide: true, wait: (m) => (m.gen === f.old[0].gen ? 0 : low[m.id] * 0.03), from: (m) => { const p = at(m.ma || m); return { x: p.x, y: p.y, w: 0 }; } }); K.later(1.9, () => { K.to(f, { show: 1 }, T(0.7)); f.lock = false; }); }); };
+  const homeward = (W, from) => { const s = from || W.show, r = Moths.rng(Moths.EXAMPLE.back + (from ? 0 : W.trips++)), kids = Moths.breed(alive(now(s)), r); W.back = { r, pos: { ...s.pos }, gens: [{ pop: kids, eaten: [], by: '' }], eg: s.example, pale: false, lit: false, up: () => { const g = W.back.gens; return g.length > 1 && darks(g[0].pop) - darks(now(W.back).pop) >= 4; } }; seedKids(kids, W.back.pos); };
+
+  const words = (W, S) => { const i = K.test.i, V = W.view, box = document.getElementById('tags'), lit = Math.max(V.sweep, V.pair) > 0.5; if (box.className !== (lit ? 'card' : 'bark')) box.className = lit ? 'card' : 'bark'; const s = S.safe, r = S.rem, y = s.y + 0.55 * r, h = W.hunt, big = S.portrait ? '.95rem' : '';
+    if (i < 2 || i === 6) { const rec = i === 6 ? W.back : i ? W.rec : W.next, g = now(rec), sec = h ? Math.max(0, Math.ceil(SEC - h.t)) : 0, x1 = s.x + s.w - 0.3 * r;
+      if (i === 1 && V.sweep > 0.02) { const z = S.portrait ? 1.15 : S.h < 560 ? 1.2 : 1.55; K.tag('n', `${SP.list.filter((q) => !q.out && q.lift > 0.5).length} left`, x1, y + (S.portrait ? 0.35 : 0.6) * r, { ax: 1, color: C.ink, op: smooth(x1 - 5 * z * r, x1 - 8 * z * r, front(S, V.sweep)), size: z + 'rem' }); }
+      else { const wait = h && !h.going; K.tag('g', i === 6 ? (W.back.lit ? `Pale bark, generation ${rec.gens.length}${W.back.eg ? ' (example)' : ''}` : '') : `Generation ${rec.gens.length}`, s.x + 0.3 * r, y, { ax: 0, size: big, op: V.day }); K.tag('t', h ? (wait ? (i ? 'Tap the bark to start' : 'Tap a moth') : `${sec} s left`) : '', x1, y, { ax: 1, size: big, color: sec < 4 && h && !wait ? C.amber : '' }); if (h && !wait) { const c = S.ctx, p = 1 - h.t / SEC, t = Math.max(3, r * 0.11), yy = y + 0.85 * r; c.fillStyle = 'rgba(10,7,5,.72)'; c.fillRect(s.x + 0.3 * r - 1.5, yy - 1.5, s.w - 0.6 * r + 3, t + 3); c.fillStyle = C.amber; c.fillRect(s.x + 0.3 * r, yy, (s.w - 0.6 * r) * p, t); } } }
+    const o = { color: C.ink, op: smooth(0.6, 1, V.sweep), size: S.portrait ? '.85rem' : '' };
+    if (i === 2) [0, GENS - 1].forEach((k, j) => { const b = sheets(W, S)[1 + j]; K.tag('h' + j, `Gen ${k + 1}: ${darks(W.show.gens[k].pop)} dark`, b[0] + (b[2] - b[0]) / 2, s.y + (S.portrait ? 0.9 : 1.0) * r, { color: C.ink, op: smooth(0.8, 1, V.pair), size: slim(S) ? '.95rem' : '1.25rem' }); });
+    if (i === 3) { const q = tree(W, S); q.bands.forEach((b, k) => { const op = o.op * clamp((W.rep - k * STEP) * 2), yy = b.y + b.h / 2, d = darks(W.show.gens[k].pop); if (tight(S)) { K.tag('a' + k, `Gen ${k + 1}: ${d} dark`, s.x, yy, { ...o, ax: 0, op }); return; } K.tag('a' + k, `Gen ${k + 1}`, s.x + 0.2 * r, yy - 0.60 * r, { ...o, ax: 0, op }); K.tag('b' + k, `${d} dark`, s.x + 0.2 * r, yy + 0.60 * r, { ...o, ax: 0, op: op * 0.85 }); });
+      if (W.pick && W.foc.v > 0.5) { const me = SP.map[W.pick.id], t = q.bands.twin, yy = t.y + t.w * 0.30 + 0.55 * r, op = smooth(0.6, 1, W.foc.v), last = W.show.ord[W.pick.id].eaten < 0 ? 'Died' : 'Eaten'; if (me) K.tag('c0', 'Emerged', q.at[W.pick.id].x, yy, { ...o, op }); K.tag('c1', last, t.x, yy, { ...o, op }); }
+      const n = Math.round(clamp(W.scan.n + 1, 0, 150)); if (W.scan.on || W.scan.done) K.tag('sc', `Checked ${W.scan.done ? 150 : n}. Changed color: 0`, s.x + 0.2 * r, y + 0.3 * r, { ...o, ax: 0, color: C.rust, size: S.portrait ? '.95rem' : '1.2rem' }); }
+    if (i === 5 && W.fam.stage >= 2) { const q = { ...o, ax: 0, op: o.op * W.fam.show }; K.tag('f0', 'Parents', s.x + 0.2 * r, y + 0.1 * r, q); K.tag('f1', 'Young', s.x + 0.2 * r, s.y + s.h * 0.30 + (S.portrait ? 3.3 : 3.0) * r, q); } };
+
+  const keyboard = (W) => { const mid = (S) => { const f = field(S); return { x: f.x + f.w / 2, y: f.y + f.h / 2 }; }; const pecker = K.handle({ label: 'Bird’s eye: arrow keys move it, Enter pecks', r: 26, on: () => { pecker.used = true; return !!W.hunt; }, at: (_, S) => W.eye || (W.eye = mid(S)), move() {}, key: (dx, dy, _, S) => { const f = field(S), e = W.eye || mid(S); W.eye = { x: clamp(e.x + dx * W.M * 0.4, f.x, f.x + f.w), y: clamp(e.y + dy * W.M * 0.4, f.y, f.y + f.h) }; } });
+    const finger = K.handle({ label: 'Arrow keys move between moths, Enter shows a moth’s life', r: 26, on: () => { finger.used = true; return K.test.i === 3 && !W.scan.on; }, at: (_, S) => { const s = SP.map[W.spot] || (W.show && SP.map[W.show.all[0].id]) || { x: S.w / 2, y: S.h / 2 }; return { x: s.x, y: s.y }; }, move() {}, key: (dx, dy) => { const a = SP.map[W.spot] || SP.map[W.show.all[0].id]; if (!a) return; let b = null, d = 1e9; for (const s of SP.list) { const u = (s.x - a.x) * dx + (s.y - a.y) * dy, v = Math.abs((s.x - a.x) * dy) + Math.abs((s.y - a.y) * dx); if (s.out || u < 3) continue; if (u + v * 2.2 < d) { d = u + v * 2.2; b = s; } } if (b) W.spot = b.m.id; } });
+    [pecker, finger].forEach((h) => h.b.classList.add('eye')); pecker.b.addEventListener('click', () => { if (W.hunt && W.eye) peck(W.eye.x, W.eye.y, W); }); finger.b.addEventListener('click', () => { const m = (SP.map[W.spot] || SP.map[W.show.all[0].id] || {}).m; if (m && !W.scan.on) { K.sfx.pick(); choose(W, m === W.pick ? null : m); } }); W.keys = pecker; };
+
+  const wipe = (W) => { W.rec = W.show = W.next = null; W.why = ''; W.felt = undefined; const i = K.test.i; K.test.go(i ? 0 : 1); W.rec = W.show = null; K.test.go(i); };
+
+  K.lesson({
+    setup: () => { const W = { M: 100, B: 100, dbg: () => SP.list, view: { ...BASE }, marks: [], dust: [], wing: null, hunt: null, scan: { on: false, n: -9 }, foc: { v: 0 }, rec: null, next: null, show: null, why: '', trips: 0, begin: () => {} }; keyboard(W); return W; },
+    gl: (G, W, S) => { W.B = W_B(S); if (G) initGL(G, S); else init2D(); },
+    resize: (W, S) => { if (R.gl && R.tall !== S.portrait) bakeBark(R.G, S); },
+    update: (W, dt) => { const S = K.S; W.M = size(field(S)); W.B = W_B(S); moveMoths(W, S, dt); hunting(W, dt); if (W.wing) { W.wing.t += dt; if (W.wing.t > WING) W.wing = null; } W.marks.forEach((m) => { m.t += dt; }); W.marks = W.marks.filter((m) => m.t < 5); W.dust.forEach((d) => { d.t += dt; }); W.dust = W.dust.filter((d) => d.t < 1.1); W.rep = (W.rep || 0) + dt;
+      const c = W.ch; if (c && K.test.i === 4) { c.t += dt; c.shown = Math.min(c.run ? 10 : 1, c.shown + dt * (K.calm ? 1e3 : c.run ? 3.4 : 0.8)); if (c.blind.length < c.nb) c.blind.push({ share: duel(W, c.blind.length + 1)[0].share, at: c.t }); if (c.see.length < c.ns) c.see.push({ share: duel(W, c.see.length + 1)[1].share, at: c.t }); } },
+    draw: (W, S, G, t) => { const i = K.test.i; drawBark(W, S, G, t); if (i === 4) drawChart(W, S); if (i === 5) drawFam(W, S); if (i === 3) drawTree(W, S, G, t); else SP.list.slice().sort((a, b) => a.lift - b.lift).forEach((s) => drawMoth(W, S, G, t, s)); if (i === 5) drawGenes(W, S); drawBook(W, S); drawShut(W, S); effects(W, S); words(W, S); },
+    scenes: scenes.map((s) => ({ ...s, ui: (ui, W) => { W.hunt = null; W.tap = null; W.pick = null; W.marks = []; W.wing = null; W.flat = !!s.flat; if (s.prep) s.prep(W); if (s.ui) s.ui(ui, W); }, enter: (W, from) => { look(W, s.view || {}, from < 0 ? 0.01 : 1.5); s.enter(W, from); } })),
+  });
+  K.S.canvas.addEventListener('pointerdown', (e) => { const W = K.W; if (W.hunt) peck(e.clientX, e.clientY, W); else if (W.tap) W.tap(e.clientX, e.clientY); });
+  document.getElementById('note').addEventListener('click', (e) => { if (e.target.tagName === 'BUTTON') wipe(K.W); });
+  window.addEventListener('webglcontextlost', () => { R.gl = false; }, true);
+})();
+</script>
+</body>
+</html>

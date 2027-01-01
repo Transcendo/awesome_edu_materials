@@ -1,0 +1,59 @@
+# 底座的英文。开头带 @ 的是 kit/shell.html 里的字
+< @翻页
+> Pages
+< @这节课没有运行起来。请把文件存到电脑，用 Chrome 或 Edge 打开；手机上请直接点开网页链接，不要在微信里预览文件。
+> This lesson did not start. Save the file and open it in Chrome, Edge, Firefox or Safari. On a phone, open the web link in your browser instead of previewing the file inside another app.
+
+< 拖动
+> Drag
+# 第二次答错时，提示那一句会去掉。英文里的提示都用 Think again 开头
+< 再想想[^。]*。
+> Think again[^.?!]*[.?!]\s*
+< ，再想想[^。]*。
+> , think again[^.?!]*[.?!]
+< 。
+> .
+< 第 ${i + 1} 题，共 ${list.length} 题
+> Question ${i + 1} of ${list.length}
+< 下一题
+> Next question
+< 复制
+> Copy
+< 已复制
+> Copied
+< 这里不能复制
+> Can’t copy here
+< 再来一遍
+> Start again
+< 继续
+> Continue
+< 教师备注 ${cur + 1} / ${L.scenes.length}
+> Teacher notes ${cur + 1} / ${L.scenes.length}
+< 这一页没有备注。
+> No notes for this page.
+< 约 ${s.min || 1} 分钟。键盘：T 收起备注，B 黑屏，F 全屏。
+> About ${s.min || 1} min. Keys: T hides notes, B blacks out the screen, F goes full screen.
+< 关于这节课
+> About this lesson
+< <p>${A.fit || ''}</p>${A.simplified ? '<p>为了看得清，这节课做了这些简化：</p>' + li(A.simplified) : ''}${A.sources ? '<p>依据：</p>' + li(A.sources) : ''}<p>免费开源课件，由 AI 辅助编写，非官方，未经出版社授权或认可。${A.net || '不联网，不收集任何信息。'}猜过的答案只留在这个标签页里，关掉就没了。</p>
+> <p>${A.fit || ''}</p>${A.simplified ? '<p>What we simplified so that you can see it clearly:</p>' + li(A.simplified) : ''}${A.sources ? '<p>Sources:</p>' + li(A.sources) : ''}<p>Free and open source. Made by people and AI together, and translated from Chinese by AI. Unofficial, and not authorized or endorsed by any publisher. ${A.net || 'It makes no network calls and collects nothing. '}Your guesses stay in this tab and disappear when you close it.</p>
+< 已清除
+> Cleared
+< 清除刚才的记录
+> Clear my answers
+< 声音
+> Sound
+< ${icon('<path d="M14.5 5l-7 7 7 7"/>')}<span>教学楼</span>
+> ${icon('<path d="M14.5 5l-7 7 7 7"/>')}<span>All lessons</span>
+< 教师备注
+> Teacher notes
+< 全屏
+> Full screen
+< 上一页
+> Previous page
+< 第 ${i + 1} 页
+> Page ${i + 1}
+< 月
+> A
+< 下一站：${n.title}
+> Next: ${n.title}

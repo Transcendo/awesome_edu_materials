@@ -42,6 +42,7 @@
   },
   "en": {
     "title": "Throw an apple until it becomes a moon",
-    "question": "The space station is only 400 km up. So why doesn't an apple fall there?"
+    "question": "The space station is only 400 km up. So why doesn't an apple drop to the floor there?",
+    "order": 3
   }
 }

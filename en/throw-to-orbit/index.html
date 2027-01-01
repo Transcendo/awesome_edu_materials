@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="renderer" content="webkit">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Throw an apple until it becomes a moon</title>
+<meta name="description" content="The space station is only 400 km up. So why doesn’t an apple drop to the floor there?">
+<meta property="og:title" content="Throw an apple until it becomes a moon">
+<meta property="og:description" content="The space station is only 400 km up. So why doesn’t an apple drop to the floor there?">
+<meta property="og:image" content="https://transcendo.github.io/awesome_edu_materials/lessons/throw-to-orbit/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23232a57'/%3E%3Crect x='6' y='7' width='20' height='16' fill='%23ffd99a'/%3E%3Cpath d='M16 7v16M6 12h20' stroke='%23232a57' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+
+:root {
+--bg: #0c1226; --ink: #f4f1e6; --ink2: #b9c0d4; --line: rgba(255, 255, 255, .2);
+--accent: #ffd66b; --on-accent: #1b1a14; --sheet: #121a33; --ok: #8fe0a4;
+--kai: 'KeKai', 'LXGW WenKai GB', 'Kaiti SC', 'STKaiti', 'KaiTi', serif;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { font-size: 16px; font-size: clamp(16px, min(1.85vw, 3.3vh), 80px); background: var(--bg); }
+html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
+body { position: fixed; top: 0; right: 0; bottom: 0; left: 0; color: var(--ink); background: var(--bg); font: 1rem/1.7 var(--kai); -webkit-text-size-adjust: 100%; -webkit-user-select: none; user-select: none; }
+button, input { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+:focus { outline: none; }
+.kb :focus { outline: .16rem solid var(--accent); outline-offset: .2rem; }
+#stage, #stage canvas, #handles { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+#stage canvas { display: block; touch-action: none; }
+#handles { pointer-events: none; overflow: hidden; }
+#handles button { position: absolute; top: 0; left: 0; border-radius: 50%; pointer-events: auto; touch-action: none; cursor: grab; }
+#handles button:active { cursor: grabbing; }
+#handles button::after { content: ''; position: absolute; top: 0; right: 0; bottom: 0; left: 0; border-radius: 50%; border: .14rem solid var(--accent); opacity: 0; }
+#handles button.hint::after { animation: hint 1.8s ease-out infinite; }
+@keyframes hint { 0% { transform: scale(.8); opacity: 0; } 30% { opacity: .95; } 100% { transform: scale(1.35); opacity: 0; } }
+#bar { position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center; padding: max(.9rem, env(safe-area-inset-top)) 1.6rem 0; pointer-events: none; }
+#bar > * { pointer-events: auto; }
+#bar .name { font-size: .8rem; color: var(--ink2); margin-right: auto; text-decoration: none; }
+#bar a.name { display: flex; align-items: center; min-height: 44px; margin-left: -.35rem; padding-right: .6rem; } #bar a.name svg { width: 1.2rem; height: 1.2rem; } #bar a.name:hover { color: var(--ink); }
+h1 { text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; } #panel p { text-wrap: pretty; }
+#bar button { width: 2.2rem; height: 2.2rem; min-width: 44px; min-height: 44px; display: grid; place-items: center; color: var(--ink2); border-radius: 50%; }
+#bar button:hover { color: var(--ink); }
+#bar svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+#panel { position: absolute; left: 1.6rem; top: 3.4rem; bottom: 4.6rem; width: 21rem; max-width: 40vw; display: flex; flex-direction: column; justify-content: center; }
+#panel .in { max-height: 100%; overflow-y: auto; scrollbar-width: none; padding: .3rem .4rem .3rem 0; }
+#panel .in::-webkit-scrollbar { display: none; }
+#panel .in.more { -webkit-mask-image: linear-gradient(#000 calc(100% - 3rem), transparent); mask-image: linear-gradient(#000 calc(100% - 3rem), transparent); }
+h1 { font-size: 1.95rem; line-height: 1.28; font-weight: 400; margin: 0 0 .8rem; letter-spacing: .01em; }
+#panel p { margin: 0 0 .7rem; font-size: 1.04rem; line-height: 1.6; }
+#panel p.sub { color: var(--ink2); font-size: .84rem; line-height: 1.55; }
+#panel b, #panel strong { font-weight: 400; color: var(--accent); }
+.rise > * { animation: rise .55s cubic-bezier(.2, .7, .2, 1) backwards; }
+.rise > :nth-child(2) { animation-delay: .07s; } .rise > :nth-child(3) { animation-delay: .14s; } .rise > :nth-child(4) { animation-delay: .21s; } .rise > :nth-child(n+5) { animation-delay: .28s; }
+@keyframes rise { from { opacity: 0; transform: translateY(-.45rem); } }
+.side-right #panel { left: auto; right: 1.6rem; }
+.side-bottom #panel { right: 1.6rem; top: auto; width: auto; max-width: none; height: 10.6rem; justify-content: flex-start; }
+.side-bottom #panel .in > h1, .side-bottom #panel .in > h1 + p { float: left; clear: left; width: 45%; } .side-bottom #panel .in > * { margin-left: 50%; } .side-bottom #panel .in > h1, .side-bottom #panel .in > h1 + p { margin-left: 0; }
+.side-bottom #panel .in > .lf { float: left; clear: left; width: 45%; margin-left: 0; }
+#nav { position: absolute; left: 1.6rem; right: 1.6rem; bottom: max(1.2rem, env(safe-area-inset-bottom)); display: flex; align-items: center; pointer-events: none; }
+#nav > * { pointer-events: auto; }
+#nav .dots { display: flex; margin-left: .7rem; }
+#nav .dots button { width: 1.15rem; height: 2.4rem; min-height: 44px; display: grid; place-items: center; }
+#nav .dots i { width: .4rem; height: .4rem; border-radius: 50%; background: var(--ink2); opacity: .45; transition: transform .25s, opacity .25s; }
+#nav .dots .on i { opacity: 1; background: var(--accent); transform: scale(1.6); }
+#nav .dots .seen i { opacity: .9; }
+.go { height: 2.4rem; min-height: 46px; padding: 0 1.35rem; border-radius: 1.5rem; border: .1rem solid var(--line); display: inline-flex; align-items: center; justify-content: center; transition: background .25s, color .25s, border-color .25s, transform .15s; white-space: nowrap; }
+.stop { text-decoration: none; color: inherit; max-width: 100%; white-space: normal; height: auto; line-height: 1.3; padding-top: .3rem; padding-bottom: .3rem; }
+.go:hover { border-color: var(--ink2); }
+.go:active { transform: scale(.96); }
+.go.main { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+#nav .prev { padding: 0; width: 2.4rem; min-width: 46px; }
+#nav .prev[disabled] { opacity: .25; }
+.row { display: flex; flex-wrap: wrap; margin: .2rem -.5rem .7rem 0; }
+.row > * { margin: 0 .5rem .5rem 0; }
+.go.on { background: var(--ink); color: var(--bg); border-color: transparent; }
+.pick { position: relative; display: block; width: 100%; text-align: left; padding: .5rem .85rem; margin: 0 0 .45rem; min-height: 46px; border-radius: .7rem; border: .08rem solid var(--line); line-height: 1.4; font-size: 1rem; transition: background .2s, border-color .2s, color .2s; }
+.pick:hover { border-color: var(--ink2); }
+.pick.on { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+.sl { display: block; margin: .3rem 0 .9rem; }
+.sl span { display: flex; justify-content: space-between; align-items: baseline; }
+.sl output { font-size: 1.25rem; color: var(--accent); white-space: nowrap; margin-left: 1rem; }
+input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 2.75rem; min-height: 44px; margin: 0; background: transparent; cursor: pointer; touch-action: none; }
+input[type=range]::-webkit-slider-runnable-track { height: .34rem; border-radius: 1rem; background: linear-gradient(var(--accent), var(--accent)) 0 0 / var(--v, 0%) 100% no-repeat, var(--line); }
+input[type=range]::-moz-range-track { height: .34rem; border-radius: 1rem; background: linear-gradient(var(--accent), var(--accent)) 0 0 / var(--v, 0%) 100% no-repeat, var(--line); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--accent); margin-top: -.68rem; border: 0; }
+input[type=range]::-moz-range-thumb { width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--accent); border: 0; }
+.tasks { list-style: none; margin: .2rem 0 .8rem; padding: 0; }
+.tasks li { display: flex; padding: .3rem 0; font-size: 1rem; line-height: 1.5; }
+.tasks li::before { content: ''; flex: none; width: 1.25rem; height: 1.25rem; margin: .16rem .7rem 0 0; border-radius: 50%; border: .12rem solid var(--ink2); transition: background .3s, border-color .3s; }
+.tasks li.ok { color: var(--ink); }
+.tasks li.ok::before { border-color: var(--ok); background: var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.4 3.4L15 7' fill='none' stroke='%23122' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat; }
+.eq { font-size: 1.5rem; line-height: 1.6; margin: .2rem 0 .8rem; }
+.eq .fr { display: inline-block; vertical-align: middle; text-align: center; line-height: 1.25; margin: 0 .25em; }
+.eq .fr > span { display: block; padding: 0 .3em; }
+.eq .fr > span + span { border-top: .08em solid currentColor; }
+.eq i { font-style: normal; color: var(--accent); }
+.big { font-size: 2.6rem; line-height: 1.2; color: var(--accent); }
+.pick.yes { background: var(--ok); color: #14231a; border-color: transparent; }
+.pick.no { border-color: var(--ink2); color: var(--ink2); text-decoration: line-through; text-decoration-thickness: .06em; }
+.why { border-left: .16rem solid var(--ink2); padding-left: .7rem; } .why.yes { border-color: var(--ok); }
+#boot { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 2rem; opacity: 0; animation: late .4s 3s forwards; } #boot b { font-weight: 400; font-size: 1.6rem; } #boot p { color: var(--ink2); max-width: 24rem; }
+@keyframes late { to { opacity: 1; } }
+#tags { position: absolute; top: 0; left: 0; pointer-events: none; }
+#tags span { position: absolute; top: 0; left: 0; white-space: nowrap; font-size: .85rem; line-height: 1.35; text-align: center; transition: opacity .15s; }
+#note { position: absolute; right: 1.6rem; top: 3.2rem; width: 22rem; max-width: calc(100vw - 3.2rem); max-height: calc(100% - 10rem); overflow: auto; padding: 1.2rem 1.4rem; border-radius: 1rem; background: #fffdf5; color: #23211b; font-size: .8rem; line-height: 1.65; }
+#note h2 { margin: 0 0 .4rem; font-size: 1rem; font-weight: 400; } #note p { margin: 0 0 .6rem; } #note small { display: block; color: #6d675a; font-size: .7rem; margin-bottom: .5rem; } #note details { border-top: 1px solid #ddd6c3; padding-top: .5rem; } #note summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; } #note li { margin-bottom: .3rem; } #note ul { padding-left: 1.2em; margin: 0 0 .6rem; } #note button { min-height: 44px; text-decoration: underline; }
+#black { position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: #000; }
+[hidden] { display: none !important; }
+@media (orientation: portrait), (max-aspect-ratio: 1/1) {
+html { font-size: clamp(16px, min(4.55vw, 2.15vh), 38px); }
+#bar .name { font-size: .85rem; } #bar button { width: 44px; height: 44px; } #bar svg { width: 1.3rem; height: 1.3rem; } #note { font-size: .92rem; } #note small { font-size: .8rem; }
+#bar { padding-left: 1rem; padding-right: .5rem; }
+#panel { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-width: none; max-height: 56%; background: var(--sheet); border-radius: 1.4rem 1.4rem 0 0; padding: 1.15rem 1.15rem 4.9rem; justify-content: flex-start; }
+h1 { font-size: 1.5rem; margin-bottom: .45rem; }
+#panel p { font-size: 1rem; line-height: 1.62; margin-bottom: .6rem; } #panel p.sub { font-size: .9rem; }
+.pick { font-size: 1rem; padding: .55rem .9rem; margin-bottom: .45rem; } .tasks li { font-size: 1rem; padding: .28rem 0; }
+#nav { left: 1.15rem; right: 1.15rem; bottom: max(.9rem, env(safe-area-inset-bottom)); }
+#nav .dots { flex: 0 1 auto; min-width: 0; margin-left: .4rem; } #nav .dots button { width: .92rem; flex: 0 1 auto; min-width: 0; } #nav .go.next { padding: 0 .9rem; }
+#nav .dots i { width: .36rem; height: .36rem; }
+.eq { font-size: 1.3rem; } .big { font-size: 2rem; }
+#note { left: 1rem; right: 1rem; width: auto; max-width: none; }
+}
+@media (orientation: portrait) and (max-height: 700px) {
+#panel { max-height: 62%; padding: .9rem 1rem 4.2rem; } h1 { font-size: 1.32rem; margin-bottom: .3rem; }
+.tasks li:not(.ok) ~ li:not(.ok), .tasks li.ok:not(:last-child) { display: none; }
+#panel p, .pick, .tasks li { line-height: 1.5; } #panel p { margin-bottom: .45rem; } .pick { padding: .42rem .8rem; margin-bottom: .35rem; min-height: 44px; } .row { margin-bottom: .2rem; }
+}
+@media (orientation: landscape) and (max-height: 480px) {
+html { font-size: 15.5px; }
+#bar { padding-top: max(.2rem, env(safe-area-inset-top)); } #bar .name { font-size: .92rem; } #panel { left: max(1.2rem, env(safe-area-inset-left)); top: 2.5rem; bottom: 3.7rem; width: 45vw; max-width: 45vw; }
+h1 { font-size: 1.36rem; margin-bottom: .35rem; } #panel p { font-size: 1rem; line-height: 1.42; margin-bottom: .4rem; } #panel p.sub { font-size: .92rem; line-height: 1.42; }
+.pick { padding: .3rem .8rem; margin-bottom: .3rem; min-height: 44px; line-height: 1.3; } .tasks { margin: .1rem 0 .3rem; } .tasks li { padding: .12rem 0; line-height: 1.4; } .row { margin-bottom: 0; } .sl { margin: 0 0 .2rem; } .eq { margin: 0 0 .3rem; font-size: 1.3rem; } .big { font-size: 1.8rem; }
+#nav { bottom: max(.5rem, env(safe-area-inset-bottom)); left: max(1.2rem, env(safe-area-inset-left)); } #tags span { font-size: .92rem; }
+}
+@media (prefers-reduced-motion: reduce) { .rise > *, #handles button.hint::after { animation: none; } #handles button.hint::after { opacity: .9; } }
+.still *, .still *::after { animation: none !important; transition: none !important; }
+:root { --kai: Charter, "Bitstream Charter", Cambria, Georgia, "Noto Serif", serif; }
+h1 { font-size: 1.72rem; line-height: 1.16; letter-spacing: 0; margin-bottom: .6rem; }
+#panel, #note { overflow-wrap: break-word; }
+#panel p { font-size: .98rem; line-height: 1.45; margin-bottom: .55rem; }
+#panel p.sub { font-size: .84rem; line-height: 1.42; }
+.pick { font-size: .94rem; line-height: 1.28; padding: .42rem .8rem; margin-bottom: .36rem; }
+.tasks li { font-size: .95rem; line-height: 1.36; padding: .24rem 0; }
+@media (orientation: portrait) { h1 { font-size: 1.4rem; margin-bottom: .35rem; } #panel p { font-size: .96rem; line-height: 1.42; margin-bottom: .45rem; } #panel p.sub { font-size: .87rem; } .pick { font-size: .95rem; padding: .42rem .8rem; margin-bottom: .32rem; } .tasks li { font-size: .96rem; padding: .2rem 0; } }
+@media (orientation: landscape) and (max-height: 500px) { h1 { font-size: 1.25rem; margin-bottom: .25rem; } #panel p { font-size: .95rem; line-height: 1.32; margin-bottom: .3rem; } #panel p.sub { font-size: .88rem; line-height: 1.3; } .pick { font-size: .92rem; padding: .2rem .7rem; margin-bottom: .25rem; line-height: 1.2; } .tasks li { font-size: .94rem; line-height: 1.28; padding: .1rem 0; } }
+#bar .name { line-height: 1.25; }
+:root { --bg: #05070d; --ink: #f3ead8; --ink2: #b4bccb; --accent: #f0b660; --on-accent: #21170a; --sheet: #0c121e; --ok: #a9cf9a; --line: rgba(243, 234, 216, .24); }
+#panel h1, #panel p, #panel .tasks li, #panel .sl { text-shadow: 0 0 .5em rgba(4, 6, 12, .85); }
+#panel .sl { margin: .1rem 0 .3rem; }
+#panel .row { margin-bottom: .1rem; }
+#panel .tasks { margin: .1rem 0 .3rem; }
+#tags span { text-shadow: 0 0 .35em rgba(4, 6, 12, .95), 0 0 .12em rgba(4, 6, 12, .9); }
+#panel .pick { background: rgba(6, 9, 16, .42); }
+#panel .pick.on { background: var(--accent); }
+#panel .pick.yes { background: var(--ok); }
+@media (orientation: landscape) { #panel input[type=range] { height: 1.7rem; } }
+#nav .go:not(.main) { background: rgba(6, 9, 16, .5); }
+@media (orientation: portrait), (max-aspect-ratio: 1/1), (max-height: 500px) { #panel .sl { margin: 0; } #panel .row { margin-bottom: 0; } #panel .tasks { margin: 0 0 .1rem; } #panel .tasks li { padding: .14rem 0; line-height: 1.4; } #panel p { margin-bottom: .35rem; } }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="tags"></div>
+<div id="handles"></div>
+<main id="panel"></main>
+<header id="bar"></header>
+<nav id="nav" aria-label="Pages"></nav>
+<aside id="note" hidden></aside>
+<div id="black" hidden></div>
+<div id="boot"><b>Throw an apple until it becomes a moon</b><p>This lesson did not start. Save the file and open it in Chrome, Edge, Firefox or Safari. On a phone, open the web link in your browser instead of previewing the file inside another app.</p></div>
+<script>
+/* Built from kit/kit.js, kit/parts/land.js, kit/parts/planet.js, lessons/throw-to-orbit/model.js, lessons/throw-to-orbit/lesson.js with lessons/throw-to-orbit/en.txt. Source: https://github.com/Transcendo/awesome_edu_materials */
+window.LESSON = {"id":"throw-to-orbit","title":"Throw an apple until it becomes a moon","about":{"fit":"For high school physics (ages 15 to 17), after projectile motion and uniform circular motion, either to open or to round off the unit on gravitation and spaceflight. It was written for the Chinese Physics Compulsory 2 course, and the link to that curriculum is our own reading. The lesson does not derive the formulas.","simplified":["The mountain is imaginary. The highest real peak is only about 8.8 km tall, too small to see at this scale. The mountain, the person and the apples are all drawn much larger than life, and the whole lesson ignores air resistance.","7.9 and 11.2 assume the launch point is 6,371 km from the Earth’s center, which means starting at ground level. To give slower apples somewhere to land, the picture lowers the ground by 4%, as if you stood on a summit 255 km tall. So the landing distances are only rough. Thrown from real ground, the apple would land much closer.","For the paths that come back down, the height above the ground is exaggerated. The shapes of the orbits are computed with inverse-square gravity, but they start from a summit that is drawn too tall. That is why the 7.9 km/s loop looks high above the ground. In reality it would almost skim the surface.","On the page “Only the first second”, the vertical direction is stretched several hundred to a thousand times more than the horizontal (it depends on the shape of your screen), so that you can see the ground curve. The numbers shown are all real.","The animation runs several hundred to over a thousand times faster than real time, and faster still the farther the apple goes. You can’t compare speeds by eye. Go by the times in the text.","The Moon’s orbit is drawn as a perfect circle, 60 Earth radii from the Earth’s center, with only the Earth’s gravity. The real distance varies between about 360,000 and 410,000 km, and one lap takes about 27.3 days.","On the page “All the way up to the Moon”, the Earth is drawn at the size it would really appear from that distance. The sizes of the apple and the Moon are only illustrations.","The elevator is imaginary, and so is its bottomless shaft. Real elevators have several safety systems, and their cables do not let go like this.","The height and speed of a space station change over time. Here we use 400 km and 7.7 km/s. There is still a trace of air up there, so the station has to raise its orbit now and then.","In the picture for question 2, the difference in speed between the lower and the higher orbit is larger than in reality, so you can see which one gets ahead."],"sources":["Masses, radii and distance of the Earth and Moon: NASA Earth Fact Sheet and Moon Fact Sheet.","Throwing faster and faster from a mountain: Newton, A Treatise of the System of the World. Comparing the apple and the Moon: Newton, Principia, Book III, Proposition 4.","Space station at about 400 km, one lap in about 92 minutes: public information from China’s crewed space program.","The orbits are computed with inverse-square gravity, then checked against conservation of energy and a second, step-by-step method.","Coastlines: Natural Earth, public domain, without national borders."]}};
+(function () {
+  'use strict';
+  const K = (window.K = { noGL: /[?&#]nogl/.test(location.href) }), $ = (s) => document.querySelector(s);
+
+  K.TAU = Math.PI * 2;
+  K.clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v);
+  K.lerp = (a, b, t) => a + (b - a) * t;
+  K.smooth = (a, b, v) => { const t = K.clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+  K.ease = { io: (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2), out: (t) => 1 - Math.pow(1 - t, 3), in: (t) => t * t * t, lin: (t) => t };
+  K.wrap = (a, m = K.TAU) => ((a % m) + m) % m;
+  K.near = (a, b, m = K.TAU) => { const d = K.wrap(a - b, m); return d > m / 2 ? d - m : d; };
+  K.rng = (seed = 1) => { let s = seed >>> 0; return () => { s = (s + 0x6d2b79f5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+  K.hex = (h) => [1, 3, 5].map((i) => parseInt(h.substr(i, 2), 16));
+  K.mix = (a, b, t) => { const p = K.hex(a), q = K.hex(b); return `rgb(${p.map((v, i) => Math.round(K.lerp(v, q[i], t))).join(',')})`; };
+  K.rgba = (h, a) => `rgba(${K.hex(h).join(',')},${a})`;
+  K.h = (sel, attr, ...kids) => { const [tag, ...cls] = sel.split('.'), e = document.createElement(tag || 'div'); if (cls.length) e.className = cls.join(' '); for (const k in attr || {}) { const v = attr[k]; if (k === 'html') e.innerHTML = v; else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), v); else if (v === true) e.setAttribute(k, ''); else if (v !== false && v != null) e.setAttribute(k, v); } kids.forEach((c) => c != null && e.append(c)); return e; };
+  K.frac = (a, b) => `<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+
+  const tweens = [];
+  K.to = (o, to, sec = 1, done, ease = K.ease.io) => { for (const k in to) for (let i = tweens.length; i--;) if (tweens[i].o === o && k in tweens[i].to) delete tweens[i].to[k]; const t = { o, to: { ...to }, from: {}, t: 0, sec: calm ? Math.min(sec, 0.01) : sec, done, ease }; for (const k in to) t.from[k] = o[k]; tweens.push(t); return t; };
+  K.stop = (o) => { for (let i = tweens.length; i--;) if (tweens[i].o === o) tweens.splice(i, 1); };
+
+  let waits = []; K.later = (sec, fn) => { const w = { t: sec, fn }; waits.push(w); return () => { waits = waits.filter((x) => x !== w); }; };
+  const runWaits = (dt) => { const due = waits.filter((w) => (w.t -= dt) <= 0); if (due.length) { waits = waits.filter((w) => w.t > 0); due.forEach((w) => w.fn()); } };
+  const runTweens = (dt) => { const over = []; for (let i = 0; i < tweens.length; i++) { const w = tweens[i]; w.t += dt; const p = K.clamp(w.t / w.sec), e = w.ease(p); for (const k in w.to) w.o[k] = p >= 1 ? w.to[k] : w.from[k] + (w.to[k] - w.from[k]) * e; if (p >= 1) { tweens.splice(i--, 1); if (w.done) over.push(w.done); } } over.forEach((f) => f()); };
+  const calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; K.calm = calm;
+
+  let ac, out, mute = false;
+  try { mute = localStorage.getItem('aem:mute') === '1'; } catch (e) {  }
+  K.audio = () => { if (!ac) { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; ac = new A(); out = ac.createGain(); out.gain.value = mute ? 0 : 0.5; out.connect(ac.destination); } if (ac.state === 'suspended') ac.resume(); return { ctx: ac, out }; };
+  K.tone = (f, dur = 0.18, { type = 'sine', gain = 0.2, to = f, at = 0 } = {}) => { if (testing) return; const a = K.audio(); if (!a) return; const t = ac.currentTime + at, o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, to), t + dur); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(gain, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g); g.connect(out); o.start(t); o.stop(t + dur + 0.03); };
+  K.sfx = { tap: () => K.tone(520, 0.07, { gain: 0.1, to: 640 }), pick: () => { K.tone(440, 0.12, { gain: 0.13 }); K.tone(660, 0.16, { gain: 0.1, at: 0.06 }); }, ok: () => [523, 659, 784].forEach((f, i) => K.tone(f, 0.3, { type: 'triangle', gain: 0.15, at: i * 0.09 })), page: () => K.tone(300, 0.1, { type: 'triangle', gain: 0.06, to: 380 }) };
+
+  const S = (K.S = { w: 0, h: 0, dpr: 1, q: 1, portrait: false, safe: {} });
+  const cv = document.createElement('canvas'), ctx = cv.getContext('2d'); S.ctx = ctx; S.canvas = cv;
+  let G = null, L, W, cur = -1, clock = 0, testing = false;
+
+  const fit = () => {
+    S.w = Math.max(1, window.innerWidth); S.h = Math.max(1, window.innerHeight); S.portrait = S.h >= S.w;
+    S.dpr = Math.min(window.devicePixelRatio || 1, 2) * S.q; S.rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    cv.width = Math.round(S.w * S.dpr); cv.height = Math.round(S.h * S.dpr); if (G) G.size(S.w, S.h, S.dpr);
+    layout(true); if (L && L.resize) L.resize(W, S);
+  };
+
+  const sideOf = () => { if (S.portrait || !L || cur < 0) return ''; const v = L.scenes[cur].side || L.side || 'left'; return v === 'bottom' && S.h <= 480 ? 'left' : v; };
+  const layout = (snap) => { const side = sideOf(), B = document.body.classList; ['right', 'bottom'].forEach((v) => B.toggle('side-' + v, side === v)); const p = $('#panel').getBoundingClientRect(), r = S.rem, bare = L && cur >= 0 && L.scenes[cur].bare;
+    const to = S.portrait ? { x: r, y: 3.4 * r, w: S.w - 2 * r, h: Math.max(80, (bare ? S.h - 5 * r : p.top) - 4.4 * r) } : bare ? { x: 2 * r, y: 3.6 * r, w: S.w - 4 * r, h: S.h - 7.6 * r } : side === 'right' ? { x: 2 * r, y: 3.6 * r, w: p.left - 3.6 * r, h: S.h - 7.6 * r } : side === 'bottom' ? { x: 2 * r, y: 3.6 * r, w: S.w - 4 * r, h: p.top - 4.4 * r } : { x: p.right + 1.6 * r, y: 3.6 * r, w: S.w - p.right - 3.4 * r, h: S.h - 7.6 * r };
+    S.panel = bare || S.portrait ? null : side === 'right' ? { x: p.left - r, y: 0, w: S.w - p.left + r, h: S.h } : side === 'bottom' ? { x: 0, y: p.top - 0.6 * r, w: S.w, h: S.h - p.top + 0.6 * r } : { x: 0, y: 0, w: p.right + r, h: S.h }; K.stop(S.safe); if (snap || calm) Object.assign(S.safe, to); else K.to(S.safe, to, 0.6); };
+
+  const makeGL = () => {
+    const c = document.createElement('canvas'), o = { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance' }, gl = c.getContext('webgl', o); if (!gl) return null;
+    $('#stage').insertBefore(c, cv); const cap = 2.4e6; let sc = 1, H = 1;
+    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    const VS = 'attribute vec2 a;uniform vec4 uRect;varying vec2 uv;void main(){uv=a;gl_Position=vec4(uRect.xy+a*uRect.zw,0.,1.);}';
+    const HEAD = '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec2 uv;uniform vec2 uRes;uniform float uTime;\n' + K.glsl;
+    const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS) && !gl.isContextLost()) throw new Error(gl.getShaderInfoLog(x)); return x; };
+    const g = {
+      gl, size(w, h, d) { sc = Math.min(d, Math.sqrt(cap / (w * h))); H = h; c.width = Math.round(w * sc); c.height = Math.round(h * sc); g.w = w; g.h = h; g.scale = sc; },
+      prog(frag) { const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, HEAD + frag)); gl.bindAttribLocation(p, 0, 'a'); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS) && !gl.isContextLost()) throw new Error(gl.getProgramInfoLog(p)); const u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS) || 0; for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(p, i), k = a.name.replace('[0]', ''); u[k] = { l: gl.getUniformLocation(p, a.name), t: a.type }; } return { p, u }; },
+      set(P, vals) { gl.useProgram(P.p); let unit = 0; for (const k in vals) { const u = P.u[k], v = vals[k]; if (!u) continue; if (u.t === gl.SAMPLER_2D) { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, v); gl.uniform1i(u.l, unit++); } else if (u.t === gl.FLOAT) v.length ? gl.uniform1fv(u.l, v) : gl.uniform1f(u.l, v); else if (u.t === gl.FLOAT_VEC2) gl.uniform2fv(u.l, v); else if (u.t === gl.FLOAT_VEC3) gl.uniform3fv(u.l, v); else if (u.t === gl.FLOAT_VEC4) gl.uniform4fv(u.l, v); else if (u.t === gl.FLOAT_MAT3) gl.uniformMatrix3fv(u.l, false, v); else gl.uniform1i(u.l, v); } },
+
+      draw(P, r, vals, blend = true) { const x = r.x === undefined ? { x: 0, y: 0, w: g.w, h: g.h } : r; blend ? gl.enable(gl.BLEND) : gl.disable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); g.set(P, { uTime: clock, ...vals, uRes: [x.w, x.h], uRect: [(x.x / g.w) * 2 - 1, 1 - ((x.y + x.h) / g.h) * 2, (x.w / g.w) * 2, (x.h / g.h) * 2] }); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); },
+
+      bake(frag, w, h, vals, raw) { const P = g.prog(frag), t = g.tex(null, w, h, false), f = gl.createFramebuffer(), n = 8; gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); gl.viewport(0, 0, w, h); gl.disable(gl.BLEND); g.set(P, { ...vals, uRes: [w, h], uRect: [-1, -1, 2, 2] }); gl.enable(gl.SCISSOR_TEST); for (let i = 0; i < n; i++) { gl.scissor(0, (h / n) * i, w, h / n); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.flush(); } gl.disable(gl.SCISSOR_TEST); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.deleteFramebuffer(f); gl.bindTexture(gl.TEXTURE_2D, t); if (raw) { gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST); } else { gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); } return t; },
+      tex(data, w, h, mip = true) { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); if (data && data.nodeName) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, data); else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, data); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, w ? gl.REPEAT : gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mip && w ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); if (mip && w) gl.generateMipmap(gl.TEXTURE_2D); return t; },
+      begin() { gl.viewport(0, 0, c.width, c.height); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT); },
+    };
+    c.addEventListener('webglcontextlost', (e) => { e.preventDefault(); G = null; c.remove(); L.gl(null, W, S); });
+    c.addEventListener('webglcontextrestored', () => startGL());
+    return g;
+  };
+
+  K.glsl = 'float hash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}float hash(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}float noise(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);}float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*noise(p);p=p*2.03+17.1;a*=.5;}return s;}float fbm(vec3 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*noise(p);p=p*2.03+17.1;a*=.5;}return s;}\n';
+
+  const startGL = () => { if (!L.gl) return; try { G = K.noGL ? null : makeGL(); if (G) G.size(S.w, S.h, S.dpr); L.gl(G, W, S); } catch (e) { console.error(e); const c = G && G.gl.canvas; G = null; if (c) c.remove(); L.gl(null, W, S); } };
+
+  const handles = [];
+
+  K.handle = (o) => { const b = K.h('button', { type: 'button', 'aria-label': o.label || 'Drag' }); $('#handles').append(b); const h = { ...o, b, used: false, grab: null };
+    const drop = () => { if (!h.grab) return; h.grab = null; if (o.end) o.end(W); };
+    b.addEventListener('pointerdown', (e) => { K.audio(); const p = o.at(W, S); h.grab = { id: e.pointerId, dx: p.x - e.clientX, dy: p.y - e.clientY }; try { b.setPointerCapture(e.pointerId); } catch (_) {  } h.used = true; b.classList.remove('hint'); if (o.start) o.start(W); e.preventDefault(); });
+    b.addEventListener('pointermove', (e) => { if (h.grab && e.pointerId === h.grab.id) o.move(e.clientX + h.grab.dx, e.clientY + h.grab.dy, W, S); });
+    b.addEventListener('pointerup', drop); b.addEventListener('pointercancel', drop); b.addEventListener('lostpointercapture', drop);
+    b.addEventListener('keydown', (e) => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (d && o.key) { o.key(d[0], d[1], W, S); h.used = true; b.classList.remove('hint'); e.preventDefault(); e.stopPropagation(); } });
+    handles.push(h); return h; };
+  const placeHandles = () => { for (const h of handles) { const on = !h.on || h.on(W); h.b.hidden = !on; if (!on) continue; const p = h.at(W, S), r = Math.max(24, typeof h.r === 'function' ? h.r(W, S) : h.r || 24); h.b.style.width = h.b.style.height = 2 * r + 'px'; h.b.style.transform = `translate(${p.x - r}px,${p.y - r}px)`; h.b.classList.toggle('hint', !h.used); } };
+
+  const tags = {}; K.tag = (id, text, x, y, { op = 1, ax = 0.5, ay = 0.5, color = '', size = '' } = {}) => { let t = tags[id]; if (!t) { t = tags[id] = { e: K.h('span'), s: '' }; $('#tags').append(t.e); } if (t.s !== text) { t.e.textContent = text; t.s = text; } t.f = clock; t.e.style.opacity = op; t.e.style.color = color; t.e.style.fontSize = size; t.e.style.transform = `translate(${x}px,${y}px) translate(${-ax * 100}%,${-ay * 100}%)`; };
+  const sweepTags = () => { for (const k in tags) if (tags[k].f !== clock) tags[k].e.style.opacity = 0; };
+
+  const ui = { el: null };
+
+  const more = () => { const e = ui.root; if (e) e.classList.toggle('more', Math.max(0, ...[...e.children].filter((c) => c.offsetHeight).map((c) => c.getBoundingClientRect().bottom)) - e.getBoundingClientRect().bottom > 6); }, reveal = (e) => requestAnimationFrame(() => { const r = ui.root; if (!r || !r.contains(e)) return; const d = e.getBoundingClientRect().bottom - r.getBoundingClientRect().bottom; if (d > 0) r.scrollTop += d + 4; more(); }); ui.reveal = reveal;
+  const put = (e) => { ui.el.append(e); return e; };
+  ui.p = (html, cls = '') => put(K.h('p' + (cls ? '.' + cls : ''), { html }));
+  ui.eq = (html) => put(K.h('div.eq', { html }));
+
+  ui.guess = (id, options, onPick) => { const box = put(K.h('div', { role: 'group' })), bs = options.map((o, i) => K.h('button.pick', { type: 'button', onclick: () => { K.sfx.pick(); mem(id, i); mark(i); done(); if (onPick) onPick(i, W); } }, o)), mark = (i) => bs.forEach((b, j) => { b.classList.toggle('on', i === j); b.setAttribute('aria-pressed', i === j); }); bs.forEach((b) => box.append(b)); const m = mem(id); if (m != null) { mark(m); done(true); } return box; };
+
+  ui.quiz = (q, options, onOver, last = true) => { put(K.h('p', { html: q })); const box = put(K.h('div', { role: 'group' })), why = put(K.h('p.sub.why', { hidden: true, 'aria-live': 'polite' })); let miss = 0, over = false; if (last) quizzes++;
+    const show = (html, yes) => { why.hidden = false; why.className = 'sub why' + (yes ? ' yes' : ''); why.innerHTML = html; reveal(why); }, end = () => { over = true; bs.forEach((b) => { if (!b.classList.contains('yes')) b.hidden = true; }); if (onOver) onOver(W); if (last && !--quizzes) done(); };
+    const bs = options.map((o, i) => K.h('button.pick', { type: 'button', onclick: () => { if (over || bs[i].classList.contains('no')) return; if (o.ok) { bs[i].classList.add('yes'); K.sfx.ok(); end(); show(o.why, true); return; } miss++; bs[i].classList.add('no'); K.sfx.tap(); if (miss < 2) return show(o.why); const r = options.findIndex((x) => x.ok); bs[r].classList.add('yes'); end(); show(o.why.replace(/, think again[^.?!]*[.?!]/g, '.').replace(/Think again[^.?!]*[.?!]\s*/g, '') + '<br>' + options[r].why, true); } }, o.t)); bs.forEach((b) => box.append(b)); return box; };
+
+  ui.quizzes = (list) => { const host = ui.el, box = put(K.h('div')); quizzes++; const ask = (i) => { const o = list[i]; box.innerHTML = ''; ui.el = box; if (o.before) o.before(W); if (list.length > 1) ui.p(`Question ${i + 1} of ${list.length}`, 'sub'); ui.quiz(o.q, o.options, () => { if (o.after) o.after(W); if (i === list.length - 1) { if (!--quizzes) done(); return; } ui.el = box; const b = ui.buttons([{ text: 'Next question', on: () => ask(i + 1) }])[0]; b.classList.add('main'); reveal(b); ui.el = host; }, false); ui.el = host; }; ask(0); };
+  ui.slider = ({ label, min = 0, max = 1, step = 0.01, value, get, fmt = (v) => v, on }) => { const out = K.h('output'), r = K.h('input', { type: 'range', min, max, step, 'aria-label': label }), show = () => { out.textContent = fmt(+r.value); r.style.setProperty('--v', ((r.value - min) / (max - min)) * 100 + '%'); }, set = (v) => { r.value = v; show(); }; r.addEventListener('input', () => { K.audio(); show(); on(+r.value, W); }); r.addEventListener('pointerup', () => r.blur()); set(value !== undefined ? value : get(W)); if (get) live.push(() => { if (document.activeElement !== r || !r.matches(':active')) { const v = get(W); if (Math.abs(v - r.value) > step / 2) set(v); } }); put(K.h('label.sl', null, K.h('span', null, label, out), r)); return { set, input: r }; };
+  ui.buttons = (list) => { const box = put(K.h('div.row')); return list.map((o) => { const b = K.h('button.go', { type: 'button', onclick: () => { K.sfx.tap(); o.on(W); } }, o.text); if (o.active) live.push(() => { const a = !!o.active(W); b.classList.toggle('on', a); b.setAttribute('aria-pressed', a); }); box.append(b); return b; }); };
+
+  ui.tasks = (list, onAll) => { const ul = put(K.h('ul.tasks')), li = list.map((t) => { const e = K.h('li', null, t.text); ul.append(e); return e; }), ok = list.map(() => false); live.push((dt) => list.forEach((t, i) => { if (ok[i]) return; t.held = t.test(W) ? (t.held || 0) + dt : 0; if (t.held > (t.hold === undefined ? 0.35 : t.hold)) { ok[i] = true; li[i].classList.add('ok'); if (t.after) li[i].textContent = t.after; K.sfx.ok(); if (t.done) t.done(W); if (ok.every(Boolean)) { done(); if (onAll) onAll(W); } } })); return { ok }; };
+  ui.live = (fn) => { const e = put(K.h('p')); let last; live.push(() => { const s = fn(W); if (s !== last) { e.innerHTML = s; last = s; } }); return e; };
+  ui.copy = (text, label = 'Copy') => { const b = K.h('button.go', { type: 'button', onclick: () => { K.sfx.tap(); const ok = () => { b.textContent = 'Copied'; setTimeout(() => (b.textContent = label), 1600); }, old = () => { const t = K.h('textarea', { style: 'position:fixed;top:0;left:0;opacity:0' }); t.value = text; document.body.append(t); t.select(); try { document.execCommand('copy') ? ok() : (b.textContent = 'Can’t copy here'); } catch (e) { b.textContent = 'Can’t copy here'; } t.remove(); }; if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, old); else old(); } }, label); put(K.h('div.row', null, b)); return b; };
+
+  ui.nextStop = () => { const n = (window.LESSON || {}).next; if (n && !(fromHome && fromHome[1] === 'room')) put(K.h('div.row', null, K.h('a.go.stop', { href: `../${n.id}/index.html${fromHome ? '#home' : ''}` }, `Next: ${n.title}`))); };
+  K.ui = ui;
+
+  const store = {}; const mem = (k, v) => { const key = `aem:${L.id}:${k}`; if (v === undefined) { if (k in store) return store[k]; try { const s = sessionStorage.getItem(key); return s == null ? null : JSON.parse(s); } catch (e) { return null; } } store[k] = v; try { sessionStorage.setItem(key, JSON.stringify(v)); } catch (e) {  } }; K.mem = mem;
+
+  let tall = 0, press = false, late = false; const watch = window.ResizeObserver ? new ResizeObserver(() => { more(); const h = $('#panel').offsetHeight; if (S.portrait && cur >= 0 && Math.abs(h - tall) > 4 && !testing) { if (press) late = true; else layout(); } tall = h; }) : null;
+  window.addEventListener('pointerdown', (e) => { press = !!(e.target.closest && e.target.closest('#stage,#handles')); }, true); ['pointerup', 'pointercancel'].forEach((n) => window.addEventListener(n, () => { press = false; if (late) { late = false; layout(); } }, true));
+  let live = [], seen = [], finished = false, quizzes = 0, dots = [], next, prev;
+  const done = (quiet) => { if (finished) return; finished = true; next.classList.add('main'); if (!quiet && L.scenes[cur].onDone) L.scenes[cur].onDone(W); };
+  K.done = done;
+  const go = (i) => {
+    i = K.clamp(i, 0, L.scenes.length - 1); if (i === cur) return; const from = cur, old = L.scenes[cur]; if (old && old.leave) old.leave(W);
+    cur = i; waits = []; live = []; finished = false; quizzes = 0; seen[i] = true; const s = L.scenes[i], box = K.h('div.in.rise'); next.classList.remove('main'); handles.forEach((h) => { h.used = false; });
+    box.append(K.h('h1', { html: s.h })); if (s.p) [].concat(s.p).forEach((t) => box.append(K.h('p', { html: t }))); ui.el = ui.root = box; box.addEventListener('scroll', more); if (s.ui) s.ui(ui, W); $('#panel').replaceChildren ? $('#panel').replaceChildren(box) : ($('#panel').innerHTML = '', $('#panel').append(box));
+    $('#panel').hidden = !!s.bare; dots.forEach((d, j) => { d.classList.toggle('on', j === i); d.classList.toggle('seen', !!seen[j]); d.setAttribute('aria-current', j === i ? 'step' : 'false'); }); prev.disabled = i === 0; next.textContent = i === L.scenes.length - 1 ? 'Start again' : s.next || 'Continue'; if (!s.ui || s.free) done(true);
+    layout(from < 0); tall = $('#panel').offsetHeight; more(); if (watch) { watch.disconnect(); watch.observe(box); } try { history.replaceState(null, '', '#' + (K.noGL ? 'nogl&' : '') + (fromHome ? fromHome[1] + '&' : '') + 'p' + (i + 1)); } catch (e) {  } if (s.enter) s.enter(W, from); note(); if (from >= 0) K.sfx.page();
+  };
+
+  const step = (d) => { const s = L.scenes[cur]; if (s.turn && s.turn(d, W)) return; if (d > 0 && cur === L.scenes.length - 1) go(0); else go(cur + d); };
+  K.nextText = (text, main) => { next.textContent = text; next.classList.toggle('main', !!main); };
+  const note = () => { const s = L.scenes[cur], n = $('#note'), A = (window.LESSON || {}).about || {}, li = (a) => '<ul>' + (a || []).map((x) => `<li>${x}</li>`).join('') + '</ul>', open = n.querySelector('details') && n.querySelector('details').open; n.innerHTML = '';
+    n.append(K.h('h2', null, `Teacher notes ${cur + 1} / ${L.scenes.length}`), K.h('p', { html: s.say || 'No notes for this page.' }), K.h('small', null, `About ${s.min || 1} min. Keys: T hides notes, B blacks out the screen, F goes full screen.`));
+    n.append(K.h('details', open ? { open: true } : null, K.h('summary', null, 'About this lesson'), K.h('div', { html: `<p>${A.fit || ''}</p>${A.simplified ? '<p>What we simplified so that you can see it clearly:</p>' + li(A.simplified) : ''}${A.sources ? '<p>Sources:</p>' + li(A.sources) : ''}<p>Free and open source. Made by people and AI together, and translated from Chinese by AI. Unofficial, and not authorized or endorsed by any publisher. ${A.net || 'It makes no network calls and collects nothing. '}Your guesses stay in this tab and disappear when you close it.</p>` }), K.h('button', { type: 'button', onclick: (e) => { for (const k in store) delete store[k]; try { [localStorage, sessionStorage].forEach((s) => Object.keys(s).filter((k) => k.indexOf('aem:') === 0).forEach((k) => s.removeItem(k))); } catch (_) {  } e.target.textContent = 'Cleared'; } }, 'Clear my answers'))); };
+
+  const icon = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`, I = { on: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500zM15.500 9a4 4 0 010 6M18 6.500a7.500 7.500 0 010 11"/>', off: '<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5"/>', full: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', note: '<path d="M5 4h14v16H5zM8.500 9h7M8.500 12.500h7M8.500 16h4"/>' };
+  const fromHome = /[#&](home|room)\b/.exec(location.hash), home = () => fromHome || /\.github\.io$/.test(location.hostname);
+  const chrome = () => {
+    const snd = K.h('button', { type: 'button', 'aria-label': 'Sound', html: icon(mute ? I.off : I.on), onclick: () => { mute = !mute; try { localStorage.setItem('aem:mute', mute ? '1' : '0'); } catch (e) {  } K.audio(); if (out) out.gain.value = mute ? 0 : 0.5; snd.innerHTML = icon(mute ? I.off : I.on); } });
+    const R = document.documentElement, canFull = R.requestFullscreen || R.webkitRequestFullscreen, full = () => { const on = document.fullscreenElement || document.webkitFullscreenElement; (on ? document.exitFullscreen || document.webkitExitFullscreen : canFull).call(on ? document : R); };
+    $('#bar').append(home() ? K.h('a.name', { href: '../index.html', onclick: (e) => { if (fromHome && fromHome[1] === 'room') { e.preventDefault(); window.parent.postMessage('aem:home', '*'); } }, html: `${icon('<path d="M14.5 5l-7 7 7 7"/>')}<span>All lessons</span>` }) : K.h('span.name', null, L.title), K.h('button', { type: 'button', 'aria-label': 'Teacher notes', html: icon(I.note), onclick: () => ($('#note').hidden = !$('#note').hidden) }), snd); if (canFull) $('#bar').append(K.h('button', { type: 'button', 'aria-label': 'Full screen', html: icon(I.full), onclick: full }));
+    prev = K.h('button.go.prev', { type: 'button', 'aria-label': 'Previous page', html: icon('<path d="M14.500 5.500L8 12l6.500 6.500"/>'), onclick: () => step(-1) }); prev.firstChild.setAttribute('style', 'width:1.4rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round'); next = K.h('button.go.next', { type: 'button', onclick: () => step(1) }); dots = L.scenes.map((s, i) => K.h('button', { type: 'button', 'aria-label': `Page ${i + 1}`, onclick: () => go(i) }, K.h('i'))); const d = K.h('div.dots', null, ...dots); $('#nav').append(prev, d, K.h('span', { style: 'flex:1' }), next);
+
+    window.addEventListener('keydown', (e) => { document.body.classList.add('kb'); const k = e.key, t = document.activeElement, busy = t && t !== document.body && (t.tagName === 'INPUT' || t.tagName === 'BUTTON' || t.tagName === 'SUMMARY'), range = t && t.type === 'range'; if (k === 'F5' && (document.fullscreenElement || document.webkitFullscreenElement)) e.preventDefault(); if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+      if (k === 'PageDown' || (!range && (k === 'ArrowRight' || k === 'ArrowDown')) || (!busy && (k === ' ' || k === 'Enter'))) { step(1); e.preventDefault(); } else if (k === 'PageUp' || (!range && (k === 'ArrowLeft' || k === 'ArrowUp'))) { step(-1); e.preventDefault(); } else if (/^[bB.,]$/.test(k)) $('#black').hidden = !$('#black').hidden; else if (/^[fF]$/.test(k) && canFull) full(); else if (/^[tT]$/.test(k)) $('#note').hidden = !$('#note').hidden; });
+    window.addEventListener('contextmenu', (e) => e.preventDefault());
+    window.addEventListener('pointerdown', () => { document.body.classList.remove('kb'); K.audio(); }, true); $('#black').addEventListener('click', () => ($('#black').hidden = true));
+  };
+
+  const update = (dt) => { clock += dt; runTweens(dt); runWaits(dt); if (L.update) L.update(W, dt, clock); live.forEach((f) => f(dt)); };
+  const paint = () => { if (G) G.begin(); ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0); ctx.clearRect(0, 0, S.w, S.h); L.draw(W, S, G, clock); placeHandles(); sweepTags(); };
+  let last = 0, slow = 0; const frame = (now) => { if (testing) return; requestAnimationFrame(frame); try { if (S.w !== Math.max(1, window.innerWidth) || S.h !== Math.max(1, window.innerHeight)) fit(); tick(now); } catch (e) { if (!K.failed) console.error(e); K.failed = true; } };
+  const tick = (now) => { const raw = (now - last) / 1000; last = now; if (raw > 0 && raw < 0.5) { update(Math.min(raw, 0.05)); paint(); slow = K.lerp(slow, raw, 0.05); if (slow > 0.03 && S.q > 0.5 && clock > 3) { S.q *= 0.8; slow = 0; fit(); } } };
+
+  K.lesson = (def) => {
+    L = def; const meta = window.LESSON || {}; L.id = L.id || meta.id; L.title = L.title || meta.title; $('#stage').append(cv); chrome(); W = L.setup ? L.setup(S) || {} : {}; K.W = W;
+    const start = () => { fit(); startGL(); const at = /[#&]p(\d+)/.exec(location.hash); go(at ? at[1] - 1 : 0); window.addEventListener('resize', fit); requestAnimationFrame((t) => { last = t; requestAnimationFrame(frame); }); const bt = $('#boot'); if (bt) bt.remove(); K.ready = true; };
+    (document.fonts && document.fonts.load ? Promise.race([document.fonts.load('20px KeKai', 'A'), new Promise((r) => setTimeout(r, 1500))]) : Promise.resolve()).then(start, start);
+  };
+
+  K.test = { on() { testing = true; document.body.classList.add('still'); }, go, bare(i) { L.scenes[i].bare = true; go(i); }, get i() { return cur; }, get n() { return L.scenes.length; }, get done() { return finished; }, get W() { return W; }, get gl() { return !!G; }, run(sec) { testing = true; for (let t = 0; t < sec; t += 1 / 60) update(1 / 60); layout(true); paint(); }, handles };
+})();
+
+K.land = 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA///jmf//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/////////8AAAAAAAAAAAAOAAAAAAAAAAAAAAAAAAAD//w/////+AAAP/AAAAAAAA+AAAAAAAAAAAAAAAAAIAgP4f/////wAAAeQAAAAAAAADAAAAAAAAAAAAAAAB4IEp+A//////AAAAAAAAAAwAAAP4AAAAAAAAAAAAAAAf4y/4AA////8AAAAAAAADwAAP//4AAPgAAAAAAAAAA+AAOAQAA////gAAAAAAAAYAAP///IAAIAAAAAAAAAAH/+Oj/wAB///8AAAAAAAAHAHF/////8B+AAAAAAcAAAA/8DH/4AD///wAAAAB8AAQA9/////////+AAAAP//j/x/8+Hv8Af///AAAAA/wAAAD3/////////8B4wD/////+GC+cDwA//8AAAAAf//EP/3f////////////4D/////////gP4D//AAAAAD//+b//7////////////35/////////4B9gP/gA/AAAfz+H////////////////AAf///////+cD8Af4ABwAAH+//////////////////4AH////////AADgA/AAAAAD/n//////////////////gA////////4AHwAB8AAAAAP8f///////////////i/gAA/sH/////gAfgAAAAAAAA/4T//////////////8OAAAAOAD/////AB/4AAAAAAIDPB/////////////8ABgAAABoAB/////AH/wAAAAAAwDcf/////////////gAfAAAAAAAD/////gf/gAAAAADgLB/////////////4AB4AAAAAAAH/////z//wAAAAAzA9//////////////gAHAAAAAAAAP/////P//AAAAAGef///////////////8AYAAAAAAAAf///////8AAAAAB7////////////////QAAAAAAAAAB///////sQAAAAAAf///////////////9gAAAAAAAAABf//////DwAAAAAf////////////////0AAAAAAAAAAD//////8CAAAAAA////////////////+QAAAAAAAAAAP//////+AAAAAAB///5n8P/////////wAAAAAAAAAAA//////9gAAAAAAH/n/Afj/////////+EAAAAAAAAAAD//////AAAAAAAf8DP8AfH/////////A4AAAAAAAAAAP/////4AAAAAAA/wHPxx+P////////wAAAAAAAAAAAA/////+AAAAAAAD8CE5//4///////+eAYAAAAAAAAAAD/////4AAAAAAAfwARn//j///////wYBgAAAAAAAAAAH/////AAAAAAAA+ACGf//P///////4wMAAAAAAAAAAAP////8AAAAAAAAn/AAA//////////DDwAAAAAAAAAAAf////gAAAAAAAH/4AAH/////////4B8AAAAAAAAAAAAf///4AAAAAAAA//wAAf/////////wMAAAAAAAAAAAAB////AAAAAAAAH//4+D//////////gAAAAAAAAAAAAAC///8AAAAAAAAf//////////////8AAAAAAAAAAAAAAD/8AYAAAAAAAD//////8////////4AAAAAAAAAAAAAAX/gBgAAAAAAAf////9/5////////AAAAAAAAAAAAAAAv+ACAAAAAAAD/////z/wf//////4AAAAAAAAAAAAAAAf4AAAAAAAAAf/////n/kA//////IAAAAAAAAAAAAAAA/gAAAAAAAAB/////+f/8B/////5AAAAAAAAAAAAAAAB+ABgAAAAAAP/////8//wH/+f/8AAAAAAAAAAAAAAAAH4MBgAAAAAA//////z/+AD/w/8gAAAAAAAAAAAAAAAAPxwA4AAAAAD//////n/4AP8B/mAAAAAAAAAAAAAAAAAP+AAAAAAAAP//////P+AA/gH/ACAAAAAAAAAAAAAAAAP4AAAAAAAA//////8/gAD8AX+AYAAAAAAAAAAAAAAAAD+AAAAAAAD//////78AAHgAP8AgAAAAAAAAAAAAAAAAD4AAAAAAAP//////2AAAeAA/wBAAAAAAAAAAAAAAAAADgAAAAAAA///////gAAB4ACfAAAAAAAAAAAAAAAAAAAGD+AAAAAB///////8AADgAI4AQAAAAAAAAAAAAAAAAAMP/gAAAAD///////wAANAAgAAQAAAAAAAAAAAAAAAAAL//AAAAAH///////AAAEAAAAHAAAAAAAAAAAAAAAAAAH/+AAAAAP//////4AAAQAGAEIAAAAAAAAAAAAAAAAAAf//gAAAAcg/////AAAAADYA4AAAAAAAAAAAAAAAAAAB///AAAAAAAf///8AAAAAGwHAAAAAAAAAAAAAAAAAAAP//8AAAAAAB////AAAAAAPB8AAAAAAAAAAAAAAAAAAB///wAAAAAAH///4AAAAAA4fzAAAAAAAAAAAAAAAAAAH///wAAAAAA////AAAAAABw+AGAAAAAAAAAAAAAAAAAf///wAAAAAB///4AAAAAADj5gNgAAAAAAAAAAAAAAAB////8AAAAAD///AAAAAAAGBmE/wAAAAAAAAAAAAAAAP////8AAAAAP//8AAAAAAAIAQAfwAAAAAAAAAAAAAAAf////4AAAAAf//wAAAAAAAYAAA/gAAAAAAAAAAAAAAB/////gAAAAB///AAAAAAAAeAAD+AAAAAAAAAAAAAAAD////+AAAAAH//8AAAAAAAAAAABMAAAAAAAAAAAAAAAP////wAAAAAP//4AAAAAAAAAAAAAAAAAAAAAAAAAAAAf///+AAAAAA///gAAAAAAAAAAwQAAAAAAAAAAAAAAAA////wAAAAAH//+DAAAAAAAAAPhAAAAAAAAAAAAAAAAD////AAAAAAf//4MAAAAAAAAH8GAAAAAAAAAAAAAAAAH///8AAAAAD///hgAAAAAAAAf5YAAAAAAAAAAAAAAAAH///wAAAAAP//4eAAAAAAAAH//wAAAgAAAAAAAAAAAAP///AAAAAAf/+B4AAAAAAAA///AAAAAAAAAAAAAAAAA///4AAAAAB//4HgAAAAAAAP///AAAAAAAAAAAAAAAAD///gAAAAAD//gcAAAAAAAD///8AAAAAAAAAAAAAAAAP//4AAAAAAP/+BwAAAAAAAf///4AAAAAAAAAAAAAAAA//8AAAAAAA//4HAAAAAAAB////wAAAAAAAAAAAAAAAD//wAAAAAAB/+AAAAAAAAAH////gAAAAAAAAAAAAAAAP//AAAAAAAH/4AAAAAAAAAf///+AAAAAAAAAAAAAAAB//4AAAAAAAP/gAAAAAAAAB////4AAAAAAAAAAAAAAAH//AAAAAAAA/8AAAAAAAAAD////gAAAAAAAAAAAAAAAf/4AAAAAAAB/gAAAAAAAAAP///+AAAAAAAAAAAAAAAB//gAAAAAAAH8AAAAAAAAAA/gP/wAAAAAAAAAAAAAAAH/8AAAAAAAAYAAAAAAAAAADgAv+AAAAAAAAAAAAAAAA/+AAAAAAAAAAAAAAAAAAAAAAAf4AAQAAAAAAAAAAAAD/4AAAAAAAAAAAAAAAAAAAAAAA/gAAgAAAAAAAAAAAAP/AAAAAAAAAAAAAAAAAAAAAAAAQAADgAAAAAAAAAAAA/wAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAH8AAAAAAAAAAAAAAAAAAAAAAAAHAADAAAAAAAAAAAAAPwAAAAAAAAAAAAAAAAAAAAAAAAYAAYAAAAAAAAAAAAB/AAAAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAAAAHwAAAAAAAAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAfgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAeBgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAPgAACAf/h//4AAAAAAAAAAAAAAAAAwAAAAAAAAAAAAf//gH///////4AAAAAAAAAAAAAAAAfgAAAAAAAAAAP///+H/////////4AAAAAAAAAAAAAADvAAAAAAEH///////5///////////wAAAAAAAAABgAAU+AAAAAH/////////////////////gAAAAAAAAAH////4AAAAB/////////////////////8AAAAAv////////8AAAAAf////////////////////+AAAAAH////////8AAAAD//////////////////////wAAAA/////////+AAAwH///////////////////////gAAAQP////////gAAPgd//////////////////////4AAAAAH////////8KDwB///////////////////////AAAAAH//////////4P/////////////////////////AA/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////w==';
+
+K.planet = (G) => {
+  if (!G) return K.planet2d();
+  const D = Math.PI / 180, dir = (lat, lon) => [Math.cos(lat * D) * Math.cos(lon * D), Math.cos(lat * D) * Math.sin(lon * D), Math.sin(lat * D)], RM = 1737.4;
+
+  const MARIA = [[32.8, -15.6, 1145, 1], [28, 17.5, 674, 1], [8.5, 31.4, 800, 1], [17, 59.1, 470, 1.05], [-4, 50, 480, .85], [-13, 52, 420, .8], [-15.2, 35.5, 339, .95], [-21.3, -16.6, 620, .85], [-24.4, -38.6, 420, 1], [-10, -23, 376, .9], [5, -30, 460, .85], [13.2, 4, 242, .8], [2, 0, 250, .6], [44.1, -31.5, 249, 1],
+    [22, -56, 780, .95], [6, -52, 700, .95], [40, -55, 640, .85], [-8, -45, 420, .85], [54, -56, 260, .75], [57, -28, 330, .75], [58, -8, 330, .75], [57, 10, 330, .75], [55, 27, 300, .7], [51, 42, 180, .5], [10.9, -8.8, 260, .85], [56.8, 81.5, 231, .8], [13.3, 86.1, 300, .7], [-1.3, 87.5, 330, .75], [-19.4, -92.8, 294, .8], [-5.2, -68.6, 172, 1.1], [51.6, -9.4, 101, 1.1], [53.9, 57, 123, .8],
+    [27, -37, 420, .8], [0, -28, 330, .75], [18.5, 25, 260, .8], [0, 41, 330, .8], [-6, 36, 210, .7], [31, -72, 420, .75], [-16, -27, 330, .75], [3, 24, 330, .75]];
+
+  const CRATERS = [[-43.3, -11.2, 85, 1], [9.6, -20.1, 96, .9], [8.1, -38, 31, 1], [23.7, -47.4, 40, 1], [-8.9, 61.1, 132, .6], [16.1, 46.8, 28, 1], [-58.4, -14.4, 231, .15], [-9.3, -1.9, 154, .1], [-11.4, 26.4, 110, .6], [-25.1, 60.4, 177, .4], [-32.5, 54.2, 75, .8], [-24.5, -63.7, 40, 1], [14.5, -11.3, 59, .6], [29.7, -4, 81, .3], [-13.4, -2.8, 108, .3], [-18.2, -1.9, 97, .5], [-17.6, -40.1, 110, .3], [-44.4, -55.3, 212, .15], [-50, -6.3, 163, .15], [-49.6, -21.8, 157, .2],
+    [31.8, 29.9, 95, .3], [46.7, 44.4, 87, .4], [46.7, 39.1, 69, .4], [50.2, 17.4, 87, .5], [44.3, 17, 67, .5], [14.5, 9.1, 38, .8], [16.3, 16, 27, .9], [2.8, 17.3, 18, 1], [-13.2, 24, 100, .3], [-18, 23.6, 100, .2], [-41.1, 14, 126, .2], [-33, .7, 129, .15], [-21.5, 33.2, 124, .1], [-70.6, -5.8, 114, .5], [-51.8, -39, 180, .2], [-29.9, 13.5, 65, .4]];
+  const RAYS = [[-43.3, -11.2, 1, 1.9], [9.6, -20.1, .75, .5], [8.1, -38, .6, .36], [23.7, -47.4, .7, .26], [16.1, 46.8, .6, .3], [-24.5, -63.7, .7, .34], [-32.5, 54.2, .55, .34], [-8.9, 61.1, .4, .3]];
+  const flat = (a, f) => a.reduce((s, r) => s.concat(f(r)), []);
+  const HEIGHT = `
+uniform vec4 uMa[40];uniform float uMd[40];uniform vec4 uCr[36];uniform float uCf[36];uniform vec4 uRa[8];uniform float uRs[8];
+vec3 sph(vec2 q){float lo=(q.x-.5)*6.2831853,la=(q.y-.5)*3.1415927;return vec3(cos(la)*cos(lo),cos(la)*sin(lo),sin(la));}
+float bowl(float d,float fresh){float h=d<1.?mix(-.55,-1.,fresh)*(1.-smoothstep(.55,1.,d)):0.;h+=.42*mix(.6,1.,fresh)*exp(-pow((d-1.)/(d<1.?.13:.3),2.));return h;}
+vec2 pits(vec3 p,float s,float keep){vec3 q=p*s,c=floor(q);float h=0.,b=0.;for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++)for(int z=-1;z<=1;z++){vec3 g=c+vec3(x,y,z);float r=hash(g+3.7);if(r>keep)continue;vec3 o=g+vec3(hash(g+11.1),hash(g+23.3),hash(g+41.7));vec3 n=normalize(o);if(abs(length(o)-s)>.6)continue;float R=mix(.16,.46,pow(hash(g+7.9),2.6)),d=length(p-n)*s/R,f=hash(g+57.);if(d<2.2){h+=bowl(d,f)*R;b+=step(.93,f)*(1.-smoothstep(.2,2.2,d));}}return vec2(h,b);}
+void main(){vec3 p=sph(uv);vec3 w=p+.085*(vec3(fbm(p*5.),fbm(p*5.+31.),fbm(p*5.+77.))-.5)+.030*(vec3(fbm(p*19.),fbm(p*19.+31.),fbm(p*19.+77.))-.5);
+float sum=0.,tone=0.;for(int i=0;i<40;i++){float d=length(w-uMa[i].xyz)/uMa[i].w;float k=exp(-2.4*(d*d-1.));sum+=min(k,3.)*uMd[i];tone+=min(k,1.)*(uMd[i]-.8);}
+sum+=(fbm(p*13.+50.)-.5)*.75;float sea=smoothstep(.55,1.60,sum);float land=1.-sea;
+float h=.006*(fbm(p*6.)-.5)*land,b=0.;vec2 a;
+a=pits(p,9.,.8);h+=a.x/9.*.11*mix(.12,1.,land);a=pits(p+0.,19.,.85);h+=a.x/19.*.13*mix(.25,1.,land);b+=a.y*.10;a=pits(p,41.,.8);h+=a.x/41.*.15*mix(.35,1.,land);b+=a.y*.13;a=pits(p,87.,.7);h+=a.x/87.*.16*mix(.5,1.,land);b+=a.y*.12;
+float fr=0.;for(int i=0;i<36;i++){float R=uCr[i].w,d=length(p-uCr[i].xyz)/R;if(d<2.6){h=mix(h,h*.25,1.-smoothstep(.8,1.05,d));h+=bowl(d,uCf[i])*R*.10+(uCf[i]>.25?.05*R*exp(-pow(d/.16,2.)):0.);fr=max(fr,(uCf[i]-.35)*(1.-smoothstep(.7,2.2,d)));}}
+float ray=0.;for(int i=0;i<8;i++){vec3 c=uRa[i].xyz;float L=uRa[i].w,d=length(p-c);if(d<L){vec3 u=normalize(cross(c,vec3(.01,.02,1.))),v=cross(c,u);float an=atan(dot(p,v),dot(p,u));float s=noise(vec2(an*7.+float(i)*9.,2.))*.55+noise(vec2(an*21.+float(i)*5.,7.+d*3.))*.65;s=smoothstep(.66,1.12,s+.10*(1.-d/L));ray=max(ray,uRs[i]*(s*(1.-smoothstep(.15*L,L,d))*(.1+1.1*fbm(p*17.+4.))+.6*exp(-pow(d/(.09+.05*L),2.))));}}
+float al=mix(.665+.20*(fbm(p*4.)-.5)+.13*(fbm(p*27.)-.5),.35+.22*(fbm(p*3.7+9.)-.5)+.10*(fbm(p*21.)-.5)-.07*clamp(tone,0.,1.),sea*.94);
+al+=ray*mix(.13,.20,sea)+b*.8+fr*.10;float H=clamp(h*8.+.5,0.,1.)*255.;gl_FragColor=vec4(clamp(al,0.,1.),floor(H)/255.,fract(H),1.);}`;
+  const NORMAL = `uniform sampler2D uH;float H(vec2 q){vec4 t=texture2D(uH,vec2(fract(q.x),clamp(q.y,.001,.999)));return((t.g*255.+t.b)/255.-.5)/8.;}
+void main(){vec2 e=1./uRes;float la=(uv.y-.5)*3.1415927,c=max(cos(la),.06);float dx=(H(uv+vec2(e.x,0))-H(uv-vec2(e.x,0)))/(2.*e.x*6.2831853*c),dy=(H(uv+vec2(0,e.y))-H(uv-vec2(0,e.y)))/(2.*e.y*3.1415927);gl_FragColor=vec4(texture2D(uH,uv).r,clamp(vec2(dx,dy)*.9+.5,0.,1.),1.);}`;
+  const big = G.gl.getParameter(G.gl.MAX_TEXTURE_SIZE) >= 4096 && (window.devicePixelRatio > 1 || Math.max(G.w, G.h) > 1500), tw = big ? 2048 : 1024, th = tw / 2;
+  let hmap = null, mmap = null; const moonMap = () => { if (mmap) return mmap; hmap = G.bake(HEIGHT, tw, th, { uMa: flat(MARIA, (m) => [...dir(m[0], m[1]), m[2] / 2 / RM]), uMd: MARIA.map((m) => m[3]), uCr: flat(CRATERS, (c) => [...dir(c[0], c[1]), c[2] / 2 / RM]), uCf: CRATERS.map((c) => c[3]), uRa: flat(RAYS, (r) => [...dir(r[0], r[1]), r[3]]), uRs: RAYS.map((r) => r[2]) }, true); mmap = G.bake(NORMAL, tw, th, { uH: hmap }); G.gl.deleteTexture(hmap); return mmap; };
+
+  const BALL = `uniform mat3 uM;uniform vec3 uL;uniform float uA;vec3 V;float cover(){vec2 q=(uv*2.-1.)*PAD;float r=length(q);V=vec3(q,sqrt(max(0.,1.-r*r)));float px=2.*PAD/uRes.x;return 1.-smoothstep(1.-px*1.2,1.+px*.3,r);}\n`;
+  const MOON = G.prog('#define PAD 1.02\n' + BALL + `uniform sampler2D uMap;uniform vec4 uE;uniform vec2 uEk;uniform float uAmb,uOcc,uGain;
+void main(){float a=cover();if(a<=0.)discard;vec3 b=uM*V;float lo=atan(b.y,b.x),la=asin(clamp(b.z,-1.,1.));vec2 q=vec2(lo/6.2831853+.5,la/3.1415927+.5);
+vec4 t=texture2D(uMap,q,-.6);if(abs(b.y)<.012&&b.x<0.)t=texture2D(uMap,q,-8.);vec2 g=(t.gb-.5)/.9;vec3 e=normalize(vec3(-b.y,b.x,0.)+1e-5),n0=cross(b,e);vec3 n=normalize(b-(e*g.x+n0*g.y)*1.35);
+vec3 L=uM*uL;float m0=dot(n,L),g0=dot(b,L),m=max(V.z,.05);float lit=smoothstep(-.02,.05,g0)*max(m0,0.);float I=lit>0.?1.62*lit/(lit+m*.75+.12):0.;I=mix(I,lit*1.25,.25);
+float al=pow(t.r,1.45);vec3 col=mix(vec3(.93,.93,.96),vec3(1.,.955,.86),smoothstep(.2,.6,t.r))*al*I*uGain;col+=al*vec3(.34,.44,.62)*uAmb;
+if(uE.w>0.){vec2 k=(uv*2.-1.)*PAD-uE.xy;k.x*=1.-uEk.x;float d=length(k)/uE.z;float s=(1.-smoothstep(.95,1.06,d))*uE.w;col*=1.-.45*uE.w*(1.-smoothstep(1.,1.5,d));vec3 red=al*I*mix(vec3(1.,.34,.15),vec3(.60,.18,.11),clamp(1.4-d*1.2,0.,1.));col=mix(col,mix(al*I*vec3(.10,.055,.05),red,uEk.y),s);}
+gl_FragColor=vec4(col,uOcc)*a*uA;}`);
+  let land; const landMap = () => { if (land) return land; const s = atob(K.land), d = new Uint8Array(256 * 128 * 4); for (let i = 0; i < 256 * 128; i++) { d[i * 4] = s.charCodeAt(i >> 3) & (128 >> (i & 7)) ? 255 : 0; d[i * 4 + 3] = 255; } const t0 = G.tex(d, 256, 128, false);
+    land = G.bake(`uniform sampler2D uT;void main(){float lo=(uv.x-.5)*6.2831853,la=(uv.y-.5)*3.1415927;vec3 p=vec3(cos(la)*cos(lo),cos(la)*sin(lo),sin(la));vec2 j=vec2(fbm(p*22.)-.5,fbm(p*22.+40.)-.5)*.013;float m=0.;for(int i=-1;i<=1;i++)for(int k=-1;k<=1;k++)m+=texture2D(uT,uv+j+vec2(i,k)*vec2(.0014,.0028)).r;m=smoothstep(.38,.62,m/9.);
+float al=abs(la)*57.2958,dry=smoothstep(8.,17.,al)*(1.-smoothstep(30.,42.,al))*smoothstep(.40,.56,fbm(p*3.1+5.)+.06);vec3 g=mix(vec3(.17,.33,.14),vec3(.27,.36,.18),fbm(p*9.));g=mix(g,vec3(.72,.58,.36),dry);g=mix(g,vec3(.40,.42,.32),smoothstep(50.,66.,al));g*=.8+.45*fbm(p*28.);
+vec3 o=mix(vec3(.02,.13,.30),vec3(.03,.22,.42),fbm(p*4.));vec3 c=mix(o,g,m);float ice=smoothstep(64.,74.,al+9.*(fbm(p*8.)-.5)+(la<0.?6.:0.)*m);ice*=max(m,smoothstep(70.,82.,al+16.*(fbm(p*7.+20.)-.5)));c=mix(c,vec3(.84,.89,.94)*(.90+.2*fbm(p*20.)),ice*.94);gl_FragColor=vec4(c,1.);}`, tw, th, { uT: t0 }); return land; };
+  const EARTH = G.prog('#define PAD 1.14\n' + BALL + `uniform sampler2D uMap;uniform float uCl;void main(){float a=cover();vec2 q=(uv*2.-1.)*PAD;float r=length(q);vec3 n=normalize(vec3(q,sqrt(max(0.,1.-min(r*r,1.)))));float day=smoothstep(-.12,.35,dot(n,uL));vec4 o=vec4(0);
+float px=2.*PAD/uRes.x;float air=exp(-max(r-1.,0.)*26.)*smoothstep(1.-2.5*px,1.-.5*px,r)*smoothstep(-.25,.5,dot(n,uL));o=vec4(vec3(.36,.62,1.)*air*.75,air*.35);
+if(a>0.){vec3 b=uM*V;vec2 t=vec2(atan(b.y,b.x)/6.2831853+.5,asin(clamp(b.z,-1.,1.))/3.1415927+.5);vec3 c=texture2D(uMap,t,abs(b.y)<.012&&b.x<0.?-8.:-.5).rgb;c=mix(c,vec3(.84,.89,.94),smoothstep(.9975,.9992,abs(b.z)));
+vec3 w=b*2.6+vec3(uTime*.006,0,0);w+=.9*vec3(fbm(b*2.2+3.),fbm(b*2.2+13.),fbm(b*2.2+23.));float cl=smoothstep(.50,.72,fbm(w*1.7))*uCl;c=mix(c,vec3(.95,.97,1.),cl*.88);
+float l=max(dot(V,uL),0.);vec3 s=c*(.035+1.25*pow(l,.8))*mix(vec3(1.,.72,.5),vec3(1.),smoothstep(0.,.35,l));float wet=step(c.r,.12)*(1.-cl);vec3 hv=normalize(uL+vec3(0,0,1));s+=wet*pow(max(dot(V,hv),0.),70.)*.45*step(0.,dot(V,uL));s=mix(s,vec3(.38,.62,1.)*(.05+.9*day),pow(1.-V.z,3.2)*.72);
+s=mix(s,vec3(.012,.02,.05)*(1.+c),1.-day);o=mix(o,vec4(s,1.),a);}gl_FragColor=o*uA;}`);
+  const STARS = G.prog(`uniform vec2 uO;uniform vec4 uQ;uniform float uDust,uA;void main(){vec2 qp=vec2(uv.x,1.-uv.y)*uRes;float calmed=uQ.z>0.?(1.-smoothstep(uQ.z*.82,uQ.z*1.08,qp.x)):0.;vec2 p=vec2(uv.x*uRes.x,uv.y*uRes.y)/900.+uO;vec3 c=vec3(.016,.020,.042);float band=exp(-pow((p.y-p.x*.55-.12+.10*(fbm(p*2.)-.5))/.24,2.))*uDust;c+=band*(vec3(.075,.085,.135)*fbm(p*4.+3.)+vec3(.05,.035,.05)*smoothstep(.5,.8,fbm(p*7.)));c*=1.-.55*band*smoothstep(.45,.75,fbm(p*5.+30.));
+for(int i=0;i<3;i++){float s=i==0?70.:i==1?34.:15.;vec2 q=p*s+float(i)*19.,g=floor(q),f=fract(q)-.5;float h=hash(g);if(h>(i==2?.93:.80)-band*.25){vec2 o=(vec2(hash(g+5.),hash(g+9.))-.5)*.7;float d=length(f-o)*900./s;float R=(i==2?1.5:i==1?1.05:.75)*mix(.7,1.2,hash(g+2.));float tw=.78+.22*sin(uTime*(1.+2.*hash(g+4.))+h*90.);float v=(1.-smoothstep(R*.4,R*1.25,d))*tw*(i==2?1.:i==1?.75:.5)*(1.-.88*calmed);c+=v*mix(vec3(.72,.82,1.),vec3(1.,.90,.76),hash(g+6.));}}gl_FragColor=vec4(c,1.)*uA;}`);
+  const SUN = G.prog(`uniform vec2 uC;uniform float uR,uA;void main(){vec2 p=(vec2(uv.x,1.-uv.y)*uRes-uC)/uR;float r=length(p);float px=1.5/uR,m=1.-smoothstep(1.-px,1.+px,r);float mu=sqrt(max(0.,1.-r*r));vec3 b=vec3(p,mu);float gr=fbm(b*16.+vec3(0,0,uTime*.12)),g2=fbm(b*5.-vec3(0,uTime*.05,0));vec3 s=mix(vec3(1.,.55,.16),vec3(1.,.93,.72),pow(mu,.55))*(.90+.22*(gr-.5)+.16*(g2-.5));float halo=exp(-(r-1.)*7.)*step(1.,r)*.38;vec3 h=vec3(1.,.72,.38)*halo;gl_FragColor=(vec4(s,1.)*m+vec4(h,halo*.4)*(1.-m))*uA;}`);
+  const LIGHT = G.prog(`uniform vec3 uB;uniform float uT,uSoft,uA,uLen;void main(){vec2 p=vec2(uv.x,1.-uv.y)*uRes;float x=uB.x-p.x,hw=max(uB.z-uT*x,0.),s=uB.z*.05+max(x,0.)*uSoft;float shade=(1.-smoothstep(hw-1.,hw+s,abs(p.y-uB.y)))*step(0.,x)*step(.01,hw)*(1.-smoothstep(.62,1.,x/uLen));
+float w=mix(.12,1.,smoothstep(0.,uRes.x*.9,p.x));vec3 c=vec3(1.,.74,.42)*.155*w*(.82+.36*fbm(p/220.+vec2(uTime*.03,0.)));gl_FragColor=vec4(c*(1.-shade),shade*.82)*uA;}`);
+  const box = (x, y, r, pad) => ({ x: x - r * pad, y: y - r * pad, w: 2 * r * pad, h: 2 * r * pad });
+  return {
+    stars: (o = {}) => G.draw(STARS, o.rect || {}, { uO: o.shift || [0, 0], uDust: o.dust === undefined ? 1 : o.dust, uQ: K.S.panel ? [0, 0, K.S.panel.w, 0] : [0, 0, 0, 0], uA: o.a === undefined ? 1 : o.a }, o.a !== undefined && o.a < 1),
+
+    light: (x, y, r, a = 1, { t = 0, soft = 0.03, len = 1e5 } = {}) => G.draw(LIGHT, {}, { uB: [x, y, r], uT: t, uSoft: soft, uLen: len, uA: a }),
+    sun: (x, y, r, a = 1) => G.draw(SUN, {}, { uC: [x, y], uR: r, uA: a }),
+
+    moon: (x, y, r, M, L, o = {}) => G.draw(MOON, box(x, y, r, 1.02), { uMap: moonMap(), uM: M, uL: L, uA: o.a === undefined ? 1 : o.a, uAmb: o.amb === undefined ? 0.035 : o.amb, uE: (o.ecl || [0, 0, 1, 0]).slice(0, 4), uEk: o.ecl ? [o.ecl[4] || 0, o.ecl[5] || 0] : [0, 0], uOcc: o.sky ? 0 : 1, uGain: o.gain || 1.35 }),
+    earth: (x, y, r, M, L, o = {}) => G.draw(EARTH, box(x, y, r, 1.14), { uMap: landMap(), uM: M, uL: L, uA: o.a === undefined ? 1 : o.a, uCl: o.clouds === undefined ? 1 : o.clouds }),
+    warm: () => { moonMap(); landMap(); },
+
+    face: [0, 1, 0, 0, 0, 1, 1, 0, 0], above: (dx, dy, lon = 0) => { const c = Math.cos(lon * D), s = Math.sin(lon * D), X = [c * dx + s * dy, c * dy - s * dx], Y = [-X[1], X[0]]; return [X[0], Y[0], 0, X[1], Y[1], 0, 0, 0, 1]; },
+  };
+};
+
+K.planet2d = () => {
+  const c = K.S.ctx, S = K.S, r0 = K.rng(9), dots = [...Array(260)].map(() => [r0(), r0(), r0()]);
+
+  const lit = (x, y, r, L, col) => { const a = Math.atan2(-L[1], L[0]), k = L[2]; c.save(); c.translate(x, y); c.rotate(a); c.fillStyle = col; c.beginPath(); if (Math.hypot(L[0], L[1]) < 0.02) { if (k > 0) c.arc(0, 0, r, 0, 7); } else { c.arc(0, 0, r, -Math.PI / 2, Math.PI / 2); c.ellipse(0, 0, Math.abs(k) * r, r, 0, Math.PI / 2, -Math.PI / 2, k < 0); } c.fill(); c.restore(); };
+  const disc = (x, y, r, col) => { c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); }, fade = (a, f) => { c.save(); c.globalAlpha *= a === undefined ? 1 : a; f(); c.restore(); };
+  return {
+    stars: (o = {}) => fade(o.a, () => { const a = c.globalAlpha; c.fillStyle = '#05070f'; c.fillRect(0, 0, S.w, S.h); c.fillStyle = '#fff'; dots.forEach(([x, y, z]) => { if (S.panel && x * S.w < S.panel.w) return; c.globalAlpha = a * (0.25 + z * 0.6); c.fillRect(x * S.w, y * S.h, 1 + z, 1 + z); }); }),
+    light: (x, y, r, a = 1, { t = 0, len = 1e5 } = {}) => fade(a, () => { const g = c.createLinearGradient(S.w, 0, 0, 0), far = Math.min(x, len, t > 0 ? r / t : x), h = r - t * far; g.addColorStop(0, 'rgba(255,190,110,.2)'); g.addColorStop(1, 'rgba(255,190,110,.09)'); c.fillStyle = g; c.beginPath(); c.rect(0, 0, S.w, S.h); c.moveTo(x, y - r); c.lineTo(x - far, y - h); c.lineTo(x - far, y + h); c.lineTo(x, y + r); c.closePath(); c.fill('evenodd'); if (far < len) return; const at = (q) => `rgba(255,190,110,${(0.09 + 0.11 * (x - far) / S.w) * q})`, e = c.createLinearGradient(x - far, 0, x - far * 0.72, 0); e.addColorStop(0, at(1)); e.addColorStop(1, at(0)); c.fillStyle = e; c.beginPath(); c.moveTo(x - far, y - h); c.lineTo(x - far * 0.72, y - r + t * far * 0.72); c.lineTo(x - far * 0.72, y + r - t * far * 0.72); c.lineTo(x - far, y + h); c.fill(); }),
+    sun: (x, y, r, a) => fade(a, () => { const g = c.createRadialGradient(x, y, r * 0.98, x, y, r * 1.25); g.addColorStop(0, 'rgba(255,184,97,.4)'); g.addColorStop(1, 'rgba(255,184,97,0)'); c.fillStyle = g; c.fillRect(0, 0, S.w, S.h); disc(x, y, r, '#ffc868'); }),
+    moon: (x, y, r, M, L, o = {}) => fade(o.a, () => { const e = o.ecl; if (!o.sky) disc(x, y, r, '#23252e'); lit(x, y, r, L, '#e9e4d4'); if (e && e[3] > 0.05) { c.beginPath(); c.arc(x, y, r, 0, 7); c.clip(); c.globalAlpha *= e[3]; if (e[4]) { c.fillStyle = e[5] > 0.5 ? '#9a4429' : '#1d1410'; c.fillRect(x - r, y - (e[1] + e[2]) * r, 2 * r, 2 * e[2] * r); } else disc(x + e[0] * r, y - e[1] * r, e[2] * r, e[5] > 0.5 ? '#9a4429' : '#1d1410'); } }),
+    earth: (x, y, r, M, L, o = {}) => fade(o.a, () => { disc(x, y, r, '#0a1630'); lit(x, y, r, L, '#3f86c4'); }),
+    warm: () => {}, face: [], above: () => [],
+  };
+};
+
+const Orbit = (() => {
+  const GM = 398600.4418, R = 6371.0, LOW = 0.96;
+  const vc = (r = R) => Math.sqrt(GM / r), ve = (r = R) => Math.sqrt((2 * GM) / r);
+  const g = (r = R) => (GM / (r * r)) * 1000;
+  const period = (r = R) => 2 * Math.PI * Math.sqrt((r * r * r) / GM);
+  const fall = (r = R, t = 1) => (g(r) * t * t) / 2;
+  const bend = (x) => (Math.sqrt(R * R + x * x) - R) * 1000;
+  const level = () => Math.sqrt((R + fall() / 1000) ** 2 - R * R);
+
+  const path = (v, r0 = R) => {
+    const e = (v * v * r0) / GM - 1, p = r0 * (1 + e), a = e < 1 - 1e-12 ? p / (1 - e * e) : Infinity, k = Math.abs(e);
+    const r = (th) => p / (1 + e * Math.cos(th)), other = e < 1 ? p / (1 - e) : Infinity;
+    const T = e < 1 ? 2 * Math.PI * Math.sqrt((a * a * a) / GM) : Infinity, lim = e >= 1 ? Math.acos(-1 / e) : Infinity;
+
+    const time = (th) => {
+      if (k < 1e-9) return (th / (2 * Math.PI)) * T;
+      if (e >= 1) { const F = 2 * Math.atanh(Math.sqrt((e - 1) / (e + 1)) * Math.tan(th / 2)), q = p / (e * e - 1); return Math.sqrt((q * q * q) / GM) * (e * Math.sinh(F) - F); }
+      const n = th + (e < 0 ? Math.PI : 0), turn = Math.floor((n + Math.PI) / (2 * Math.PI)), m = n - turn * 2 * Math.PI, E = 2 * Math.atan2(Math.sqrt(1 - k) * Math.sin(m / 2), Math.sqrt(1 + k) * Math.cos(m / 2));
+      return ((E - k * Math.sin(E) + turn * 2 * Math.PI) / (2 * Math.PI)) * T - (e < 0 ? T / 2 : 0);
+    };
+    return { v, e, p, a, r, other, T, lim, time };
+  };
+
+  const land = (v, r0 = R, ground = LOW * R) => { const q = path(v, r0); if (q.e >= 0 || q.other > ground) return null; return Math.acos(Math.max(-1, Math.min(1, (q.p / ground - 1) / q.e))); };
+  const kind = (v) => (land(v) !== null ? 'land' : v >= ve() - 0.02 ? 'gone' : v < 7.95 ? 'round' : 'oval');
+
+  const step = (s, dt, on = 1) => {
+    const f = (q) => { const d = Math.hypot(q.x, q.y), k = (-on * GM) / (d * d * d); return { x: q.vx, y: q.vy, vx: k * q.x, vy: k * q.y }; }, add = (q, d, h) => ({ x: q.x + d.x * h, y: q.y + d.y * h, vx: q.vx + d.vx * h, vy: q.vy + d.vy * h });
+    const a = f(s), b = f(add(s, a, dt / 2)), c = f(add(s, b, dt / 2)), d = f(add(s, c, dt)), o = {};
+    for (const k of ['x', 'y', 'vx', 'vy']) o[k] = s[k] + ((a[k] + 2 * b[k] + 2 * c[k] + d[k]) * dt) / 6; return o;
+  };
+  const energy = (s) => (s.vx * s.vx + s.vy * s.vy) / 2 - GM / Math.hypot(s.x, s.y);
+
+  const toss = (v, h, floor) => { const G = g(); let t = 0, x = 0, y = h; while (t < 12) { t += 1 / 240; x = v * t; y = h - (G * t * t) / 2; if (y <= floor(x)) break; } return { t, x, y }; };
+
+  const lift = (k) => ({ a: (1 - k) * g(), scale: k });
+  return { GM, R, LOW, vc, ve, g, period, fall, bend, level, path, land, kind, step, energy, toss, lift, STATION: 400, SYNC: 42164, MOON: 60 };
+})();
+
+(() => {
+  const D = Math.PI / 180, TAU = Math.PI * 2, H = 0.25, O = Orbit;
+  const C = { ink: '#f3ead8', dim: '#a9b2c4', chalk: '#f4e3c0', red: '#d8432f', sun: '#f2b66d', blue: '#8fc1ea' };
+  let A = null;
+
+  const SPH = 'vec3 sph(vec2 q){float lo=(q.x-.5)*6.2831853,la=(q.y-.5)*3.1415927;return vec3(cos(la)*cos(lo),cos(la)*sin(lo),sin(la));}\n';
+
+  const GLOBE = SPH + `uniform sampler2D uT;void main(){vec3 p=sph(uv);vec2 j=vec2(fbm(p*22.)-.5,fbm(p*22.+40.)-.5)*.013;float m=0.;for(int i=-1;i<=1;i++)for(int k=-1;k<=1;k++)m+=texture2D(uT,uv+j+vec2(i,k)*vec2(.0014,.0028)).r;m=smoothstep(.38,.62,m/9.);
+float al=abs(p.z),lat=asin(al)*57.3,dry=smoothstep(8.,17.,lat)*(1.-smoothstep(32.,46.,lat))*smoothstep(.40,.56,fbm(p*3.1+5.)+.05);vec3 g=mix(vec3(.10,.17,.08),vec3(.20,.24,.12),fbm(p*9.));g=mix(g,vec3(.55,.42,.26),dry);g=mix(g,vec3(.27,.27,.21),smoothstep(46.,62.,lat));float rg=fbm(p*30.);g*=.62+.8*rg;
+vec3 o=mix(vec3(.010,.045,.105),vec3(.018,.085,.17),fbm(p*4.));vec3 c=mix(o,g,m);float ice=smoothstep(62.,74.,lat+10.*(fbm(p*8.)-.5)+(p.z<0.?6.:0.)*m);ice*=max(m,smoothstep(72.,82.,lat+14.*(fbm(p*7.+20.)-.5)));c=mix(c,vec3(.80,.85,.92)*(.82+.3*fbm(p*20.)),ice*.94);
+vec3 q=p*2.1;q+=1.15*(vec3(fbm(q*1.1+3.),fbm(q*1.1+13.),fbm(q*1.1+23.))-.5)*2.;q+=.35*(vec3(fbm(q*3.1+7.),fbm(q*3.1+17.),fbm(q*3.1+27.))-.5)*2.;float cl=fbm(q*vec3(1.35,1.35,2.6)+vec3(4.,9.,2.));float wisp=1.-abs(2.*fbm(q*2.7+50.)-1.);cl=cl*.72+wisp*.30;gl_FragColor=vec4(c,clamp((cl-.36)*2.4,0.,1.));}`;
+
+  const EARTH = `uniform sampler2D uMap;uniform vec2 uC;uniform float uR,uT,uSea,uIce,uHz,uSt,uDr,uSk;uniform vec3 uL,uBend;uniform vec2 uQ;uniform mat3 uM;
+float f3(vec3 p){return noise(p)*.54+noise(p*2.03+9.1)*.28+noise(p*4.1+3.7)*.18;}
+float det(vec3 b,float f,float t){return mix(f3(b*f),f3(b*f*2.),t);}
+void main(){vec2 px=vec2(uv.x,1.-uv.y)*uRes;float fall=uBend.z*(px.x-uBend.x)*(px.x-uBend.x)*uBend.y;vec2 p=(px-vec2(0.,fall)-uC)/uR;p.y=-p.y;float r=length(p);vec3 c=vec3(.0065,.0085,.0165);
+vec2 n2=p/max(r,1e-4);float s=dot(n2,uL.xy),alt=(r-1.)*uR,day=smoothstep(-.30,.30,s),low=exp(-pow((s-.03)/.24,2.));
+if(r>1.-1.5/uR){vec2 q0=px/900.;for(int i=0;i<2;i++){float k=i==0?46.:17.;vec2 q=q0*k+float(i)*19.+3.,g=floor(q),f=fract(q)-.5;float h=hash(g);if(h>(i==0?.86:.90)){vec2 o=(vec2(hash(g+5.),hash(g+9.))-.5)*.7;float d=length(f-o)*900./k;float R=(i==0?.8:1.35)*mix(.7,1.25,hash(g+2.));c+=(1.-smoothstep(R*.4,R*1.3,d))*(i==0?.45:.9)*(.8+.2*sin(uTime*(1.+hash(g+4.))+h*90.))*uSt*(uQ.x>0.?.12+.88*smoothstep(uQ.x*.85,uQ.x*1.1,px.x):1.)*mix(vec3(.74,.83,1.),vec3(1.,.90,.77),hash(g+6.));}}
+float e1=exp(-max(alt,0.)/uT),e2=exp(-max(alt,0.)/(uT*.30)),e3=exp(-max(alt,0.)/(uT*.10));vec3 air=vec3(.095,.185,.36)*e1*day*.80+vec3(.30,.42,.56)*e2*day*(1.-.55*low)+vec3(.90,.50,.26)*e2*low*.50+vec3(1.,.78,.52)*e3*low*.45+vec3(.30,.50,.86)*(e3*.13+e2*.045)*(1.-day)*uSk;c=c*(1.-clamp(e1*day*1.1,0.,.96))+air;}
+float a=1.-smoothstep(1.-1.2/uR,1.+.4/uR,r);
+if(a>0.){float z=sqrt(max(0.,1.-min(r*r,1.)));vec3 n=vec3(p,z),b=uM*n,Lb=uM*uL;float ll=dot(n,uL);vec2 t=vec2(atan(b.y,b.x)/6.2831853+.5,asin(clamp(b.z,-1.,1.))/3.1415927+.5);float bias=abs(b.y)<.012&&b.x<0.?-8.:-.6;vec4 g=texture2D(uMap,t,bias);float dn=texture2D(uMap,t+vec2(uDr,0.),bias).a;
+float lv=max(log2(uR/420.),0.),fl=floor(lv),fr=lv-fl,f=13.*exp2(fl);float d1=det(b,f,fr),d2=det(b+Lb*.55/f/(1.+fr),f,fr);
+float d3=0.,hi=smoothstep(900.,1800.,uR)*smoothstep(.10,.45,z);if(hi>0.)d3=(noise(b*f*6.5*(1.+fr)+4.)-.5)*.26*hi;float dens=dn+d3*(1.-uSea)+(d1-.5)*mix(.75,1.1,uSea),cov=smoothstep(.40+.05*hi,.86-.10*hi,dens+uSea*.72);float rel=(d1-d2)*mix(2.4,3.6,uSea);
+vec3 sc=mix(vec3(1.02,.56,.33),vec3(1.05,.97,.88),smoothstep(-.02,.40,ll));float lit=pow(clamp(ll*1.06+.045,0.,1.),.72);
+float lg=dot(g.rgb,vec3(.333));vec3 land=g.rgb*(1.+(d1-.5)*.5+d3*.9);vec3 s1=land*(sc*lit*1.55+vec3(.030,.044,.078));float wet=step(g.r,.05)*(1.-cov);vec3 hv=normalize(uL+vec3(0.,0.,1.));s1+=wet*sc*pow(max(dot(n,hv),0.),42.)*.34*step(0.,ll);s1*=1.-.45*smoothstep(.35,.8,texture2D(uMap,t+vec2(uDr,0.)+vec2(.004,.002),bias).a)*(1.-cov)*(1.-uSea);
+float up=clamp(ll+rel*(.35+.65*(1.-smoothstep(0.,.6,ll))),0.,1.3);vec3 s2=vec3(.93,.94,.97)*(sc*pow(up+.02,.72)*1.02*smoothstep(-.10,.10,ll+rel*.25)+vec3(.030,.045,.082)*mix(1.,3.2,uSea)*mix(smoothstep(-.6,.1,ll),1.,.35));
+if(uSea>0.){vec3 sq=vec3(1.,1.,1.);float b1=f3(b*f*.30+5.),b2=f3((b+Lb*1.6/f)*f*.30+5.),bl=(b1-b2)*2.6+(d1-d2)*.55+(b1-.5)*1.1+(ll-.16)*1.2;vec3 cs=mix(vec3(.36,.40,.51),vec3(.93,.79,.68),smoothstep(-.95,.95,bl));s2=mix(s2,cs*uSk,uSea);cov=mix(cov,1.,uSea);}
+vec3 q=mix(s1,s2,cov*mix(.93,1.,uSea));
+if(uIce>0.){float dp=(px.y-fall-(uC.y-uR));vec2 g2=vec2(px.x-uBend.x,0.)/uRes.y;float v=dp/uRes.y,ps=1./(.10+v*1.5);vec2 gp=vec2(g2.x*ps*3.2,ps*2.6);float a1=fbm(gp*1.7+3.),a2=fbm((gp+vec2(.13,-.05))*1.7+3.),fi=noise(gp*vec2(38.,60.))*.5+noise(gp*vec2(11.,26.))*.5;float w=(a1-a2)*1.9+(fi-.5)*.08*(1.-smoothstep(3.,9.,ps));vec3 sn=mix(vec3(.24,.30,.44),vec3(.92,.77,.67),smoothstep(-.80,.85,w+.26-v*1.5));q=mix(q,sn*uSk,uIce);}
+float hz=exp(-z/uHz);vec3 rim=mix(vec3(.33,.48,.66),vec3(.98,.63,.40),clamp(low*1.1,0.,1.)*.75);q=mix(q,rim*mix(1.,.95,uSea),hz*day*mix(.72,.86,max(uSea,uIce)));q+=vec3(.30,.50,.86)*.10*exp(-z/(uHz*.55))*(1.-day)*(1.-max(uSea,uIce));c=mix(c,q,a);}
+c*=1.-.72*(uQ.x>0.?1.-smoothstep(uQ.x*.62,uQ.x*1.15,px.x):0.)*uQ.y;c+=(hash(px+fract(uTime))-.5)*.008;gl_FragColor=vec4(c,1.);}`;
+
+  const MOUNT = `uniform vec4 uW;uniform vec3 uL;uniform float uFine;
+float rid(vec2 p,int n){float a=.5,s=0.,w=1.;for(int i=0;i<8;i++){if(i>=n)break;float v=1.-abs(2.*noise(p)-1.);v*=v;s+=a*v*w;w=clamp(v*1.7,0.,1.);p=mat2(1.62,1.21,-1.21,1.62)*p+13.7;a*=.48;}return s;}
+float hh(vec2 x){float d0=length(x*vec2(.86,1.2)),an=atan(x.y,x.x);float d=sqrt(d0*d0+.0022)-.02;float h=1.03*pow(max(0.,1.-d/1.72),1.95)*(1.+.12*sin(an*3.+2.3)*smoothstep(.05,.5,d0));float k=smoothstep(.02,.34,d0);h+=(rid(x*2.3+vec2(5.3,2.1),uFine>.5?8:6)-.50)*.50*k*exp(-d*.62);h+=(rid(x*11.+4.,uFine>.5?6:3)-.42)*.050*smoothstep(.015,.10,d0);return h-.125*d0*d0;}
+void main(){vec2 q=uW.xy+uv*uW.zw;float e=uW.z/uRes.x;float z=2.,T=.16;bool hit=false;vec3 p;for(int i=0;i<150;i++){p=vec3(q.x,q.y+z*T,z);float g=p.y-hh(p.xz);if(g<e*.6){hit=true;break;}z-=max(g*.34,e*.7);if(z<-1.4)break;}
+if(!hit){gl_FragColor=vec4(0);return;}
+float o=e*1.2;vec2 gr=vec2(hh(p.xz+vec2(o,0.))-hh(p.xz-vec2(o,0.)),hh(p.xz+vec2(0.,o))-hh(p.xz-vec2(0.,o)))/(2.*o);vec3 n=normalize(vec3(-gr.x,1.,-gr.y));float o2=.03;vec2 g2=vec2(hh(p.xz+vec2(o2,0.))-hh(p.xz-vec2(o2,0.)),hh(p.xz+vec2(0.,o2))-hh(p.xz-vec2(0.,o2)))/(2.*o2);float cv=(hh(p.xz+vec2(o2,0.))+hh(p.xz-vec2(o2,0.))+hh(p.xz+vec2(0.,o2))+hh(p.xz-vec2(0.,o2)))*.25-hh(p.xz);
+float sh=1.;float t=.012;for(int i=0;i<40;i++){vec3 r=p+uL*t;float g=r.y-hh(r.xz);sh=min(sh,.5+18.*g/t*.12+0.);if(g<-.002)sh=min(sh,0.);t+=.018+t*.06;if(t>1.6)break;}sh=clamp(sh,0.,1.);
+float ns=fbm(p.xz*60.),slope=n.y;float snow=smoothstep(.44,.60,slope+.20*(ns-.5)+.16*smoothstep(.15,.9,p.y));float ao=clamp(1.-cv*26.,.35,1.2);
+vec3 rock=mix(vec3(.13,.125,.14),vec3(.27,.24,.23),fbm(p.xz*vec2(34.,34.)+p.y*40.));vec3 al=mix(rock,vec3(.90,.92,.97),snow);float dl=max(dot(n,uL),0.);dl=mix(dl,max(dot(normalize(vec3(-g2.x,1.,-g2.y)),uL),0.),.25);
+vec3 col=al*(vec3(1.38,.98,.68)*pow(dl,.85)*sh*1.2+vec3(.17,.25,.43)*(.45+.55*slope)*ao);float gd=p.y+.125*dot(p.xz,p.xz);float mist=1.-smoothstep(-.02,.34,gd);col=mix(col,vec3(.34,.38,.50)*.62,mist*.6);float al2=smoothstep(.015,.16,gd+.10*(fbm(q*9.)-.5));gl_FragColor=vec4(col,1.)*al2;}`;
+  const SPRITE = 'uniform sampler2D uMap;uniform float uA;uniform vec3 uDim,uHaze;uniform vec2 uFog;void main(){vec4 c=texture2D(uMap,uv)*smoothstep(0.,.13,uv.x)*smoothstep(0.,.10,1.-uv.x);float y=(1.-uv.y)*uRes.y,m=(fbm(vec2(uv.x*uRes.x,y)/vec2(150.,46.)+vec2(uTime*.02,0.))-.5)*1.5;float f=1.-smoothstep(uFog.x,uFog.y,y+m*(uFog.y-uFog.x));c.rgb=mix(c.rgb*uDim,uHaze*c.a,smoothstep(uFog.x-(uFog.y-uFog.x)*2.,uFog.y,y)*.55);gl_FragColor=c*uA*f;}';
+  const BLOB = 'uniform vec4 uK;void main(){vec2 p=uv*2.-1.;float d=dot(p,p);gl_FragColor=uK*pow(max(0.,1.-d),1.6);}';
+
+  const RM = `float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}float cap(vec3 p,vec3 a,vec3 b,float r){vec3 q=p-a,d=b-a;float h=clamp(dot(q,d)/dot(d,d),0.,1.);return length(q-d*h)-r;}
+float rcone(vec3 p,vec3 a,vec3 b,float r1,float r2){vec3 q=p-a,d=b-a;float h=clamp(dot(q,d)/dot(d,d),0.,1.);return length(q-d*h)-mix(r1,r2,h);}float ell(vec3 p,vec3 r){float k=length(p/r);return k*(k-1.)/length(p/(r*r));}float rbox(vec3 p,vec3 b,float r){vec3 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.)-r;}\n`;
+
+  const MAN = RM + `uniform vec3 uH,uE,uF,uL,uSun,uAmb;uniform float uYaw,uLean,uA,uLook,uWind,uFork;uniform vec4 uBox;float M;
+void put(inout float d,float e,float m){if(e<d){d=e;M=m;}}
+float map(vec3 p){float d=9.;vec3 b=p;b.x-=uLean*smoothstep(.1,.9,p.y);float leg=min(cap(b,vec3(.012,.34,.056),vec3(.0,.10,.066),.050),cap(b,vec3(-.012,.34,-.056),vec3(-.015,.10,-.066),.050));put(d,leg,1.);float bt=min(rbox(p-vec3(.026,.052,.068),vec3(.084,.052,.046),.040),rbox(p-vec3(.010,.052,-.068),vec3(.084,.052,.046),.040));put(d,bt,2.);
+float coat=rcone(b,vec3(0.,.36,0.),vec3(0.,.615,0.),.150,.096);coat=smin(coat,ell(b-vec3(0.,.285,0.),vec3(.176,.060,.166)),.05);coat=max(coat,.232-p.y);put(d,coat,3.);vec3 sh=vec3(.0,.612,.105);float ar=smin(rcone(b,sh,uE,.056,.046),rcone(b,uE,uH,.046,.038),.02);sh.z=-.105;vec3 fe=uF*.5+vec3(-.03,.27,-.06);ar=min(ar,smin(rcone(b,sh,fe,.054,.045),rcone(b,fe,uF,.045,.037),.02));float all=smin(coat,ar,.035);if(all<d){d=all;M=3.;}
+put(d,min(length(b-uH)-.048,length(b-uF)-.048),4.);
+if(uFork>.5){vec3 f=b-uF;f.z=abs(f.z);float fk=min(cap(f,vec3(0.,-.075,0.),vec3(0.,.055,0.),.017),min(cap(f,vec3(0.,.055,0.),vec3(0.,.092,.046),.0155),cap(f,vec3(0.,.092,.046),vec3(0.,.150,.052),.014)));put(d,fk,10.);}
+vec3 h=b-vec3(.012,.795,0.);float cs=cos(uLook),sn=sin(uLook);h.xy=mat2(cs,-sn,sn,cs)*h.xy;put(d,ell(h,vec3(.122,.120,.118)),5.);put(d,length(h-vec3(.124,-.014,0.))-.019,6.);
+float hat=max(ell(h-vec3(-.012,.022,0.),vec3(.138,.134,.132)),.040-h.y-h.x*.18);put(d,hat,7.);vec3 br=h-vec3(-.010,.046,0.);br.y+=br.x*.18;float rr=length(br.xz*vec2(1.,1.04));put(d,length(vec2(rr-.124,br.y))-.026,8.);put(d,length(h-vec3(-.035,.176,0.))-.040,8.);
+vec3 s=b-vec3(0.,.672,0.);s.y-=s.x*.15;put(d,length(vec2(length(s.xz)-.082,s.y))-.038,9.);float w=uWind;vec3 k=b-vec3(-.085,.670,.035);float tx=clamp(-k.x,0.,.30);k.y-=.030*sin(tx*17.-w)*tx/.2-.10*tx+.18*tx*tx;k.z-=.035*sin(tx*12.-w*.8+1.)*tx/.2;k.x+=tx;put(d,rbox(k,vec3(.012,.042,.012),.010)*.8,9.);return d;}
+void main(){vec2 q=uBox.xy+uv*uBox.zw;float cy=cos(uYaw),sy=sin(uYaw);vec3 ro=vec3(q,1.2),rd=normalize(vec3(0.,-.10,-1.));ro.y+=.12;mat3 Y=mat3(cy,0.,-sy,0.,1.,0.,sy,0.,cy);ro=Y*ro;rd=Y*rd;vec3 L=Y*uL;float e=uBox.z/uRes.x,t=.5,mn=9.;bool hit=false;for(int i=0;i<54;i++){float d=map(ro+rd*t);mn=min(mn,d/e);if(d<.0012){hit=true;break;}t+=d*.86;if(t>2.1)break;}
+float a=hit?1.:1.-smoothstep(0.,1.4,mn);if(a<=0.)discard;vec3 p=ro+rd*t;map(p);float m=M;vec2 o=vec2(.0025,0.);vec3 n=normalize(vec3(map(p+o.xyy)-map(p-o.xyy),map(p+o.yxy)-map(p-o.yxy),map(p+o.yyx)-map(p-o.yyx)));float ao=clamp(map(p+n*.05)/.05,0.,1.)*.6+.4;float sd=1.,u=.03;for(int i=0;i<10;i++){float d=map(p+L*u);sd=min(sd,9.*d/u);u+=max(d,.02);}sd=clamp(sd,0.,1.);
+float kn=noise(p*150.)*.5+noise(p*70.)*.5;vec3 c=m<1.5?vec3(.105,.095,.10):m<2.5?vec3(.17,.105,.065):m<3.5?vec3(.115,.165,.225):m<4.5?vec3(.52,.44,.34):m<6.5?vec3(.72,.47,.34):m<7.5?vec3(.50,.43,.33):m<8.5?vec3(.66,.60,.49):vec3(.68,.60,.46);
+if(m>2.5&&m<3.5){vec3 b=p;b.x-=uLean*smoothstep(.1,.9,p.y);c*=.86+.28*kn;c*=1.-.45*smoothstep(.007,.002,abs(b.z))*step(.05,b.x)*step(b.y,.70);c*=1.-.35*smoothstep(.010,.0,abs(p.y-.268));}
+if(m>6.5)c*=.72+.5*(.5+.5*sin((m>8.5?p.y*3.+p.x:atan(p.x,p.z)*.12)*260.))*.6+.2*kn;
+if(m>4.5&&m<5.5){vec3 h=p-vec3(.012+uLean*.86,.795,0.);float cs=cos(uLook),sn=sin(uLook);h.xy=mat2(cs,-sn,sn,cs)*h.xy;float ey=length((vec2(abs(h.z),h.y)-vec2(.043,.004))*vec2(1.,.72));c=mix(vec3(.085,.055,.045),c,smoothstep(-.012,.0,h.x+.02*sin(h.y*60.)*.4-.012+.5*max(0.,.03-abs(h.y+.02))));c=mix(vec3(.035,.025,.025),c,smoothstep(.0105,.0135,ey)+step(h.x,0.));c=mix(c,vec3(.80,.36,.26),.38*(1.-smoothstep(.0,.034,length(vec2(abs(h.z)-.070,h.y+.034)))));}
+if(m>9.5)c=vec3(.40,.245,.13)*(.8+.4*kn);float dl=max(dot(n,L),0.);float rim=pow(1.-max(dot(n,-rd),0.),3.);vec3 col=c*(uSun*dl*sd+uAmb*(.55+.45*n.y)*ao)+rim*(uSun*.22*smoothstep(-.2,.6,dot(n,L))+uAmb*.10)*ao;gl_FragColor=vec4(col,1.)*a*uA;}`;
+
+  const APPLE = RM + `uniform mat3 uM;uniform vec3 uL,uSun,uAmb,uBack;uniform float uA,uLeaf;float M;
+float map(vec3 p){vec3 q=p;q.xz*=1.-.13*q.y;float w=atan(q.z,q.x);float r=length(q.xz);float d=length(vec2(r-.30,q.y*1.02))-.70-.012*cos(w*5.)*smoothstep(.2,-.9,q.y);d*=.86;M=1.;vec3 s=p-vec3(0.,.46,0.);s.x-=.22*s.y*s.y;float st=cap(s,vec3(0.),vec3(0.,.52,0.),.034+.02*smoothstep(.35,.55,s.y));if(st<d){d=st;M=2.;}
+if(uLeaf>.5){vec3 l=p-vec3(.10,.76,.02);float c=cos(.5),n=sin(.5);l.xy=mat2(c,-n,n,c)*l.xy;l.x-=.27;l.y+=.5*l.x*l.x-.02+.25*abs(l.z);float lf=ell(l,vec3(.30,.022,.13));if(lf<d){d=lf;M=3.;}}return d;}
+void main(){vec2 q=(uv*2.-1.)*1.32;vec3 ro=uM*vec3(q,3.),rd=uM*vec3(0.,0.,-1.);float e=2.64/uRes.x,t=1.7,mn=9.;bool hit=false;for(int i=0;i<44;i++){float d=map(ro+rd*t);mn=min(mn,d/e);if(d<.002){hit=true;break;}t+=d;if(t>4.4)break;}float a=hit?1.:1.-smoothstep(0.,1.3,mn);if(a<=0.)discard;vec3 p=ro+rd*t;map(p);float m=M;vec2 o=vec2(.004,0.);vec3 n=normalize(vec3(map(p+o.xyy)-map(p-o.xyy),map(p+o.yxy)-map(p-o.yxy),map(p+o.yyx)-map(p-o.yyx)));float ao=clamp(map(p+n*.14)/.14,0.,1.)*.65+.35;vec3 L=uM*uL;float an=atan(p.z,p.x),r=length(p.xz);
+float st=noise(vec2(an*9.,p.y*1.4))*.55+noise(vec2(an*26.,p.y*2.2+5.))*.45;vec3 c=mix(vec3(.60,.030,.022),vec3(.78,.13,.045),smoothstep(.45,.80,st));c=mix(c,vec3(.80,.52,.14),smoothstep(.42,.12,r)*step(0.,p.y)*.85*smoothstep(.3,.7,st+.25));c=mix(c,vec3(.74,.45,.13),(1.-smoothstep(.0,.30,r+.15*st))*step(p.y,0.)*.7);vec2 sp=vec2(an*5.5,p.y*7.);vec2 g=floor(sp),f=fract(sp)-.5;c=mix(c,vec3(.90,.62,.36),.5*(1.-smoothstep(.05,.10,length(f-(vec2(hash(g),hash(g+7.))-.5)*.6)))*step(.45,hash(g+3.)));
+if(m>1.5)c=m<2.5?vec3(.20,.12,.06):vec3(.24,.40,.11)*(.8+.4*noise(p*20.));float sd=1.,u=.06;for(int i=0;i<8;i++){float d=map(p+L*u);sd=min(sd,7.*d/u);u+=max(d,.05);}sd=clamp(sd,0.,1.);float dl=max(dot(n,L),0.)*sd;vec3 v=-rd,hv=normalize(L+v);float fr=pow(1.-max(dot(n,v),0.),3.5);vec3 col=c*(uSun*dl+uAmb*(.6+.4*dot(n,uM*vec3(0.,1.,0.)))*ao+uBack*max(dot(n,uM*normalize(vec3(-.6,-.5,.3))),0.)*.6);if(m<1.5){col+=uSun*(pow(max(dot(n,hv),0.),70.)*.55+pow(max(dot(n,hv),0.),14.)*.07)*sd;col+=fr*(uAmb*.55+uSun*.25*max(dot(n,L)+.3,0.));}else col+=c*(m>2.5?.34:.12)*max(uSun.x,.4)*.6;gl_FragColor=vec4(col,1.)*a*uA;}`;
+
+  const ROOM = RM + `uniform vec4 uW;float M;void put(inout float d,float e,float m){if(e<d){d=e;M=m;}}
+float bx2(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
+float groove(float x,float w){return 1.-smoothstep(w*.35,w,abs(x));}
+float map(vec3 p){float r=length(p.xy);vec2 c=p.xy-vec2(-.16,.03);float side=-bx2(c,vec2(1.93,1.42),.42);float per=abs(c.x)/1.93>abs(c.y)/1.42?c.y:c.x*.82;side+=.030*max(groove(mod(p.z+.25,1.05)-.525,.035),max(groove(abs(per)-.52,.030),0.));side-=.018*(1.-smoothstep(.0,.42,abs(mod(p.z+.25,1.05)-.525)))*0.;float d=side;M=1.;
+float e=max(p.z-.0,1.02-r)+.0;e+=.022*max(groove(abs(p.y+.02)-1.24,.03)*0.,groove(abs(abs(c.x)-1.42),.03));put(d,e,2.);vec2 q=vec2(r-1.14,p.z);put(d,bx2(q,vec2(.135,.085),.045),3.);put(d,bx2(vec2(r-1.035,p.z-.055),vec2(.030,.10),.025),4.);put(d,bx2(vec2(r-1.05,p.z+.28),vec2(.07,.24),.02),3.);
+float an=atan(p.y,p.x),k=6.2831853/18.;float a=mod(an+k*.5,k)-k*.5;vec3 b=vec3(r*cos(a)-1.165,r*sin(a),p.z-.088);put(d,ell(b,vec3(.030,.030,.018)),4.);
+vec3 h=p-vec3(-1.93,.34,0.);put(d,max(length(h.xy)-.034,abs(h.z-2.6)-2.05),5.);float hz=mod(p.z,1.05)-.525;put(d,max(cap(vec3(h.xy,hz),vec3(-.25,0.,0.),vec3(0.),.026),abs(h.z-2.6)-2.1),5.);vec3 g=p-vec3(.62,-1.235,0.);put(d,max(length(g.xy)-.034,abs(g.z-2.6)-2.05),5.);put(d,max(cap(vec3(g.xy,hz),vec3(0.,-.25,0.),vec3(0.),.026),abs(g.z-2.6)-2.1),5.);
+vec3 u=p-vec3(-1.92,-.52,1.35);float bag=rbox(u,vec3(.17,.30,.46),.10)-.012*sin(u.z*9.)*sin(u.y*8.+1.);put(d,bag,6.);put(d,max(rbox(u,vec3(.186,.315,.03),.02),-9.),7.);u.z-=1.08;put(d,rbox(u-vec3(0.,.06,0.),vec3(.14,.24,.40),.09)-.010*sin(u.z*11.+1.)*sin(u.y*9.),6.);put(d,rbox(u-vec3(0.,.06,0.),vec3(.155,.255,.03),.02),7.);
+vec3 w=p-vec3(1.15+.05*sin(p.z*2.1),1.33,0.);put(d,length(w.xy)-.030,7.);w=p-vec3(1.27+.04*sin(p.z*1.7+1.),1.27,0.);put(d,length(w.xy)-.022,8.);put(d,rbox(p-vec3(1.58,-.42,.95),vec3(.13,.24,.34),.04),4.);return d;}
+void main(){vec2 q=uW.xy+uv*uW.zw;vec3 ro=vec3(0.,.02,6.4),rd=normalize(vec3(q,0.)-ro);float t=0.;vec3 p=ro;bool out_=false;for(int i=0;i<110;i++){p=ro+rd*t;float d=map(p);if(d<.0012)break;t+=d*.9;if(p.z<-.62){out_=true;break;}}
+if(out_){gl_FragColor=vec4(0);return;}map(p);float m=M;vec2 o=vec2(.003,0.);vec3 n=normalize(vec3(map(p+o.xyy)-map(p-o.xyy),map(p+o.yxy)-map(p-o.yxy),map(p+o.yyx)-map(p-o.yyx)));float ao=0.;for(int i=1;i<5;i++){float h=.06*float(i)*float(i)*.6;ao+=(h-map(p+n*h))/exp2(float(i));}ao=clamp(1.-2.4*ao,0.,1.);
+vec3 lc=vec3(0.,-.25,-.10),ld=lc-p;float ll=length(ld);ld/=ll;float sh=1.,u=.05;for(int i=0;i<26;i++){float d=map(p+n*.01+ld*u);sh=min(sh,7.*d/u);u+=clamp(d,.03,.3);if(u>ll-.15)break;}sh=clamp(sh,0.,1.);
+float E=0.;for(int i=0;i<6;i++){float a=float(i)*1.0472;vec3 s=vec3(cos(a)*.72,sin(a)*.72-.12,-.05)-p;float d2=dot(s,s);s/=sqrt(d2);E+=max(dot(n,s),0.)*max(-s.z,0.)/max(d2,.02);}E/=6.;
+float f1=fbm(p*vec3(9.)),f2=noise(p*60.);vec3 c=m<1.5?vec3(.60,.59,.56)*(.88+.2*f1):m<2.5?vec3(.52,.52,.50)*(.9+.2*f1):m<3.5?vec3(.33,.34,.355)*(.85+.3*f1):m<4.5?vec3(.46,.47,.48):m<5.5?vec3(.50,.36,.16):m<6.5?vec3(.46,.42,.35)*(.75+.3*f2+.2*f1):m<7.5?vec3(.14,.15,.17):vec3(.40,.42,.44);
+vec3 col=c*(vec3(.62,.82,1.05)*E*3.3*(.25+.75*sh)+vec3(.125,.130,.150)*ao*(.55+.45*n.z)*exp(-max(p.z,0.)*.20)+vec3(.16,.115,.07)*ao*max(dot(n,normalize(vec3(-.3,-.75,.75))),0.)*.55*exp(-max(p.z-1.,0.)*.35));vec3 v=-rd,hv=normalize(ld+v);col+=vec3(.55,.75,1.)*pow(max(dot(n,hv),0.),m>2.5&&m<5.5?46.:14.)*(m>2.5&&m<5.5?.34:.05)*sh/(1.+ll*.6);col*=1.-.35*smoothstep(1.,4.5,p.z);gl_FragColor=vec4(pow(max(col,0.),vec3(.88)),1.);}`;
+
+  const LIFT = RM + `uniform vec4 uW;float M;void put(inout float d,float e,float m){if(e<d){d=e;M=m;}}
+float map(vec3 p){vec3 q=p-vec3(0.,1.18,-.72);float inr=rbox(q,vec3(1.30,1.18,.72+.0),.05);float outr=rbox(q-vec3(0.,0.,-.03),vec3(1.42,1.30,.76),.07);float hole=max(rbox(p-vec3(.52,1.38,-1.5),vec3(.52,.50,.60),.12),-9.);float open=max(abs(q.x)-1.30,max(abs(q.y)-1.18,-p.z-.72));float d=max(outr,-min(inr,open));d=max(d,-hole);M=1.;if(-inr>-.004&&p.z<-.03)M=1.;
+if(p.z>-.022)M=9.;if(p.y<.02&&p.z<-.03)M=2.;if(p.y>2.33&&p.z<-.03)M=3.;if(max(abs(p.x)-1.32,abs(p.y-1.18)-1.20)>0.)M=8.;
+vec3 w=p-vec3(.52,1.38,-1.42);float fr=max(rbox(w,vec3(.585,.565,.045),.13),-rbox(w,vec3(.505,.485,.3),.11));put(d,fr,4.);put(d,cap(p,vec3(-1.18,.92,-1.30),vec3(1.18,.92,-1.30),.026),5.);put(d,cap(vec3(abs(p.x)-.95,p.yz),vec3(0.,.92,-1.30),vec3(0.,.92,-1.46),.020),5.);
+put(d,rbox(p-vec3(0.,2.345,-.72),vec3(.42,.035,.16),.03),6.);put(d,rbox(p-vec3(-.62,.055,-.70),vec3(.31,.052,.26),.04),7.);vec3 g=p-vec3(-.62,1.72,-1.43);g=g.xzy;float dl=max(length(g.xz)-.255,abs(g.y)-.05);put(d,dl-.012,5.);float fc=max(length(g.xz)-.232,abs(g.y-.045)-.022);put(d,fc,10.);
+float top=min(rbox(p-vec3(0.,2.53,-.72),vec3(.34,.055,.2),.02),rbox(p-vec3(0.,2.62,-.72),vec3(.07,.09,.07),.02));put(d,top,8.);return d;}
+void main(){vec2 q=uW.xy+uv*uW.zw;vec3 ro=vec3(0.,1.35,9.),rd=normalize(vec3(q,0.)-ro);float t=7.6;vec3 p=ro;bool miss=true;for(int i=0;i<100;i++){p=ro+rd*t;float d=map(p);if(d<.0015){miss=false;break;}t+=d*.88;if(p.z<-1.65)break;}if(miss){gl_FragColor=vec4(0);return;}map(p);float m=M;vec2 o=vec2(.003,0.);vec3 n=normalize(vec3(map(p+o.xyy)-map(p-o.xyy),map(p+o.yxy)-map(p-o.yxy),map(p+o.yyx)-map(p-o.yyx)));float ao=0.;for(int i=1;i<5;i++){float h=.05*float(i)*float(i)*.6;ao+=(h-map(p+n*h))/exp2(float(i));}ao=clamp(1.-2.6*ao,0.,1.);
+float E=0.,sh=1.;vec3 ld=vec3(0.,2.27,-.72)-p;float ll=length(ld);ld/=ll;float u=.04;for(int i=0;i<34;i++){float d=map(p+n*.012+ld*u);sh=min(sh,smoothstep(0.,.16,d/u));u+=clamp(d,.02,.12);if(u>ll-.30)break;}sh=clamp(sh,0.,1.);for(int i=0;i<4;i++){vec3 s=vec3(-.33+.22*float(i),2.29,-.72)-p;float d2=dot(s,s);s/=sqrt(d2);E+=max(dot(n,s),0.)*max(s.y,.08)/max(d2,.05);}E/=4.;
+float gr=fbm(vec2(p.x*3.+.4*sin(p.y*2.),p.y*38.)*vec2(1.,1.)),pl=1.-smoothstep(.004,.014,abs(mod(p.x+.217,.433)-.217));vec3 wood=mix(vec3(.23,.125,.065),vec3(.40,.235,.12),fbm(vec2(p.x*26.,p.y*2.2)))*(.86+.2*gr)*(1.-.6*pl);vec3 c=m<1.5?(p.y<.94?wood:vec3(.44,.40,.33)*(.92+.14*fbm(p*14.))):m<2.5?mix(vec3(.105,.10,.10),vec3(.16,.15,.14),fbm(p*22.)):m<3.5?vec3(.40,.37,.32):m<4.5?vec3(.30,.27,.23):m<5.5?vec3(.52,.37,.17):m<6.5?vec3(.9,.8,.6):m<7.5?vec3(.55,.55,.52):m<8.5?vec3(.15,.155,.17)*(.8+.4*fbm(p*20.)):m<9.5?vec3(.20,.195,.19):vec3(.86,.82,.72);
+vec3 col=c*(vec3(1.,.77,.50)*E*2.5*(.22+.78*sh)+vec3(.075,.082,.105)*ao*(.6+.4*n.y));if(m>5.5&&m<6.5&&n.y<-.3)col=vec3(1.05,.93,.74);if(m>8.5&&m<9.5)col=vec3(.085,.088,.10)*(.8+.4*fbm(p.xy*30.));if(m>4.5&&m<5.5){vec3 hv=normalize(ld-rd);col+=vec3(1.,.8,.5)*pow(max(dot(n,hv),0.),40.)*.7*sh;}gl_FragColor=vec4(pow(max(col,0.),vec3(.9)),1.);}`;
+
+  const SHAFT = `uniform vec2 uC;uniform float uS,uY,uV,uA,uQ;void main(){vec2 px=vec2(uv.x,1.-uv.y)*uRes;vec2 p=(px-uC)/uS;p.y=-p.y;float y=p.y-uY,b=uV;float per=2.1,m=mod(y,per)/per,w=mix(.012,.42,b);float beam=smoothstep(0.,w,m)*(1.-smoothstep(.17,.17+w,m));beam=mix(beam,.17,smoothstep(.55,1.,b));
+float n1=fbm(vec2(p.x*3.1,y*mix(3.1,.10,b))),n2=noise(vec2(p.x*24.,y*mix(24.,.4,b)));vec3 c=vec3(.150,.148,.155)*(.55+.8*n1)*(.88+.24*n2);float seam=(1.-smoothstep(.0,.03,abs(mod(p.x+.9,1.8)-.9)))*.5;c*=1.-seam;c=mix(c,vec3(.23,.215,.20)*(.7+.5*n1),beam*.8);c*=1.-.55*(smoothstep(.17,.19+w,m)*(1.-smoothstep(.19,.30+w,m)))*(1.-b);
+float rl=1.-smoothstep(.055,.065,abs(abs(p.x)-1.62));c=mix(c,vec3(.24,.24,.25)*(.55+.9*smoothstep(.06,.0,abs(abs(p.x)-1.60))),rl);float d=length((p-vec2(0.,1.2))*vec2(.62,.70));c*=.10+1.35*exp(-d*d*.75);c*=vec3(1.05,1.,.92);c*=1.-.75*(uQ>0.?1.-smoothstep(uQ*.7,uQ*1.1,px.x):0.);gl_FragColor=vec4(c,1.)*uA;}`;
+
+  const TOOL = RM + `uniform mat3 uM;uniform vec3 uL,uSun,uAmb;uniform float uA,uKind;float M;
+float map(vec3 p){M=1.;if(uKind>1.5){vec3 q=p;float d=rbox(q-vec3(-.12,0.,0.),vec3(.27,.235,.10),.095);for(int i=0;i<4;i++){float k=float(i)-1.5;float len=.50-.055*k*k+.02*k;d=smin(d,min(cap(q,vec3(.12,k*.125,.0),vec3(.12+len*.55,k*.145,.05),.070),cap(q,vec3(.12+len*.55,k*.145,.05),vec3(.12+len*.95,k*.150,.17),.064)),.045);}d=smin(d,min(cap(q,vec3(-.16,.20,.02),vec3(.06,.40,.10),.082),cap(q,vec3(.06,.40,.10),vec3(.27,.47,.17),.074)),.06);float cu=smin(cap(q,vec3(-.40,0.,0.),vec3(-.74,0.,-.02),.215),d,.03);if(cu<d-.002&&q.x<-.36)M=1.;d=cu;d=max(d,-(q.x+.80));vec2 g=vec2(length(q.yz)-.225,q.x+.50);float ri=length(max(abs(g)-vec2(.012,.045),0.))-.012;if(ri<d){d=ri;M=6.;}return d*.9;}if(uKind<.5){vec3 q=p;float a=atan(q.z,q.y);float k=1.0472;a=mod(a+k*.5,k)-k*.5;float h=length(q.yz)*cos(a)-.072;float tip=length(q.yz)-(.98-q.x)*.30;float d=max(max(h,q.x-1.),-q.x-.80);float cone=max(d,tip*.95);if(q.x>.98-.072/.30-.004){M=2.;}if(q.x>.90)M=3.;float fer=max(length(q.yz)-.078,abs(q.x+.80)-.07);if(fer<cone){cone=fer;M=4.;}float er=max(length(q.yz)-.072,abs(q.x+.92)-.07)-.006;if(er<cone){cone=er;M=5.;}return cone;}
+float h=rbox(p,vec3(.70,.085-.02*p.x,.036),.03);vec2 c=p.xy-vec2(.80,0.);float hd=max(length(c)-.24,abs(p.z)-.055);vec2 j=c;float cs=.966,sn=.259;j=mat2(cs,sn,-sn,cs)*j;hd=max(hd,-max(abs(j.y)-.105,-j.x-.06));vec2 e=p.xy+vec2(.82,0.);float rg=max(length(e)-.185,abs(p.z)-.055);rg=max(rg,.105-length(e));return min(smin(h,hd,.05),smin(h,rg,.05))-.006;}
+void main(){vec2 q=(uv*2.-1.)*1.16;vec3 ro=uM*vec3(q,2.),rd=uM*vec3(0.,0.,-1.);float e=2.32/uRes.x,t=.7,mn=9.;bool hit=false;for(int i=0;i<60;i++){float d=map(ro+rd*t);mn=min(mn,d/e);if(d<.0015){hit=true;break;}t+=d*.85;if(t>3.3)break;}float a=hit?1.:1.-smoothstep(0.,1.3,mn);if(a<=0.)discard;vec3 p=ro+rd*t;map(p);float m=M;vec2 o=vec2(.003,0.);vec3 n=normalize(vec3(map(p+o.xyy)-map(p-o.xyy),map(p+o.yxy)-map(p-o.yxy),map(p+o.yyx)-map(p-o.yyx)));vec3 L=uM*uL;
+vec3 c=uKind>1.5?(m>5.5?vec3(.58,.13,.07):vec3(.70,.71,.72)*(.86+.22*noise(p*40.))):uKind>.5?vec3(.66,.68,.71)*(.85+.3*noise(p*vec3(14.,90.,60.))):m<1.5?vec3(.62,.40,.09):m<2.5?vec3(.66,.48,.30):m<3.5?vec3(.07):m<4.5?vec3(.50,.50,.48):vec3(.60,.32,.28);vec3 hv=normalize(L-rd);vec3 col=c*(uSun*max(dot(n,L),0.)+uAmb*(.62+.38*dot(n,uM*vec3(0.,1.,0.))))+uSun*pow(max(dot(n,hv),0.),uKind>1.5?9.:uKind>.5?38.:50.)*(uKind>1.5?.06:uKind>.5?1.0:.25);gl_FragColor=vec4(col,1.)*a*uA;}`;
+  const rotX = (a) => [1, 0, 0, 0, Math.cos(a), Math.sin(a), 0, -Math.sin(a), Math.cos(a)], rotY = (a) => [Math.cos(a), 0, -Math.sin(a), 0, 1, 0, Math.sin(a), 0, Math.cos(a)], rotZ = (a) => [Math.cos(a), Math.sin(a), 0, -Math.sin(a), Math.cos(a), 0, 0, 0, 1];
+  const mul = (a, b) => { const o = []; for (let c = 0; c < 3; c++) for (let r = 0; r < 3; r++) o.push(a[r] * b[c * 3] + a[3 + r] * b[c * 3 + 1] + a[6 + r] * b[c * 3 + 2]); return o; };
+  const unit = (v) => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return v.map((x) => x / l); };
+
+  const orient = (lon, tilt, roll = 0) => { const a = lon * D, b = tilt * D, X = [-Math.sin(a), Math.cos(a), 0], Z = [Math.cos(a) * Math.cos(b), Math.sin(a) * Math.cos(b), Math.sin(b)], Y = [-Math.cos(a) * Math.sin(b), -Math.sin(a) * Math.sin(b), Math.cos(b)]; const c = Math.cos(roll * D), s = Math.sin(roll * D); return [...X.map((x, i) => x * c + Y[i] * s), ...Y.map((y, i) => y * c - X[i] * s), ...Z]; };
+  const RAKE = unit([0.86, 0.36, 0.42]);
+
+  const art = (G) => {
+    const s = atob(K.land), d = new Uint8Array(256 * 128 * 4); for (let i = 0; i < 256 * 128; i++) { d[i * 4] = s.charCodeAt(i >> 3) & (128 >> (i & 7)) ? 255 : 0; d[i * 4 + 3] = 255; }
+    const big = G.gl.getParameter(G.gl.MAX_TEXTURE_SIZE) >= 4096 && Math.max(G.w, G.h) * (window.devicePixelRatio || 1) > 1100, tw = big ? 2048 : 1024, raw = G.tex(d, 256, 128, false), globe = G.bake(GLOBE, tw, tw / 2, { uT: raw }); G.gl.deleteTexture(raw);
+    const W1 = [-2.05, -0.52, 4.1, 1.62], W2 = [-0.80, 0.50, 1.60, 0.56], far = G.bake(MOUNT, tw, tw / 2, { uW: W1, uL: RAKE, uFine: 0 }), near = G.bake(MOUNT, tw, tw / 2, { uW: W2, uL: RAKE, uFine: 1 });
+
+    const gl = G.gl, f = gl.createFramebuffer(), h = tw / 2, px = new Uint8Array(tw * h * 4); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, near, 0); gl.readPixels(0, 0, tw, h, gl.RGBA, gl.UNSIGNED_BYTE, px); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.deleteFramebuffer(f);
+    const rim = []; for (let i = 0; i < 256; i++) { const x = Math.floor(((i + 0.5) / 256) * tw); let y = h - 1; while (y > 0 && px[(y * tw + x) * 4 + 3] < 128) y--; rim.push(W2[1] + (y / h) * W2[3]); }
+    const W3 = [-4.4, -2.3, 7.6, 4.6], W4 = [-1.6, -0.25, 3.2, 3.2], cab = G.bake(ROOM, tw, tw / 2, { uW: W3 }), lft = G.bake(LIFT, 1024, 1024, { uW: W4 }), full = { uDim: [1, 1, 1], uHaze: [0, 0, 0], uFog: [1e6, 2e6] }, sky = K.planet(G);
+    const P = { shaft: G.prog(SHAFT), tool: G.prog(TOOL), lift: G.prog('uniform sampler2D uMap;uniform float uA;void main(){gl_FragColor=texture2D(uMap,uv)*uA;}'), room: G.prog('uniform sampler2D uMap;uniform float uA;uniform vec4 uW;void main(){vec2 q=uW.xy+uv*uW.zw-vec2(0.,.0015);float r=length(q),px=uW.z/uRes.x,R=.9075;vec4 c=texture2D(uMap,((q*max(1.,(R+.012)/max(r,.01))+vec2(0.,.0015))-uW.xy)/uW.zw);gl_FragColor=vec4(c.rgb,1.)*smoothstep(R-.75*px,R+.75*px,r)*uA;}'), earth: G.prog(EARTH), sprite: G.prog(SPRITE), blob: G.prog(BLOB), man: G.prog(MAN), apple: G.prog(APPLE) }, none = [0, 0, 0, 0];
+    const at = (w, q, sx = 1) => ({ x: q.x + w[0] * q.h * sx, y: q.y - (w[1] + w[3]) * q.h, w: w[2] * q.h * sx, h: w[3] * q.h }); sky.moon(-9, -9, 2, sky.face, [0, 0, 1], { a: 0.001 });
+    return {
+      ridge: (x) => { const i = K.clamp(((x - W2[0]) / W2[2]) * 256 - 0.5, 0, 255), j = Math.floor(i); return K.lerp(rim[j], rim[Math.min(255, j + 1)], i - j); }, peak: rim.slice(124, 132).reduce((a, b) => a + b, 0) / 8,
+      earth: (o) => G.draw(P.earth, {}, { uMap: globe, uC: [o.x, o.y], uR: o.R, uT: o.T, uSea: o.sea, uSk: o.sky === undefined ? 1 : o.sky, uIce: o.ice, uHz: o.hz, uSt: o.stars, uDr: o.drift, uL: o.L, uBend: o.bend || [0, 0, 0], uQ: o.quiet || [0, 0], uM: o.M }, false),
+
+      mount: (q, a, o) => { const S = K.S, low = S.portrait ? S.safe.y + S.safe.h + S.rem * 2 : S.h, k = 1 - K.smooth(0.40, 0.50, (low - q.y + q.h) / q.h), one = (map, w, al) => { const r = at(w, q, o.sx); G.draw(P.sprite, r, { uMap: map, uA: a * al, uDim: o.dim, uHaze: o.haze, uFog: [o.fog[0] - r.y, o.fog[1] - r.y] }); }; if (k < 1) one(far, W1, 1); if (k > 0) one(near, W2, k); },
+      blob: (x, y, w, h, col) => G.draw(P.blob, { x: x - w, y: y - h, w: 2 * w, h: 2 * h }, { uK: col }),
+      man: (x, y, s, o) => { const b = [-0.62, -0.08, 1.24, 1.24]; G.draw(P.man, { x: x + b[0] * s, y: y - (b[1] + b[3]) * s, w: b[2] * s, h: b[3] * s }, { uBox: b, uH: o.hand, uE: o.elbow, uF: o.other, uL: o.L, uSun: o.sun, uAmb: o.amb, uYaw: o.yaw, uLean: o.lean, uLook: o.look, uWind: o.wind, uFork: o.fork ? 1 : 0, uA: o.a }); },
+      apple: (x, y, r, o) => { const k = r * 1.32; G.draw(P.apple, { x: x - k, y: y - k, w: 2 * k, h: 2 * k }, { uM: o.M, uL: o.L, uSun: o.sun, uAmb: o.amb, uBack: o.back || [0, 0, 0], uLeaf: 1, uA: o.a }); },
+      tool: (x, y, r, kind, o) => { const k = r * 1.16; G.draw(P.tool, { x: x - k, y: y - k, w: 2 * k, h: 2 * k }, { uM: o.M, uL: o.L, uSun: o.sun, uAmb: o.amb, uKind: kind, uA: o.a }); },
+      moon: (x, y, r, L, a) => sky.moon(x, y, r, sky.face, L, { a, amb: 0.05, gain: 1.3 }),
+      cabin: (x, y, r, a) => G.draw(P.room, at(W3, { x, y, h: r }), { uMap: cab, uA: a, uW: W3 }),
+      lift: (x, y, h, a) => G.draw(P.lift, at(W4, { x, y, h }), { uMap: lft, uA: a }),
+      shaft: (x, y, s, o) => G.draw(P.shaft, {}, { uC: [x, y], uS: s, uY: o.y, uV: o.blur, uA: o.a, uQ: o.quiet }),
+    };
+  };
+
+  const cam = (W, S) => {
+    const V = W.V, s = S.safe, c = W.cam, one = Math.min(S.portrait ? s.h * 0.5 : S.h * 0.5 - S.rem * 0.5, s.w * 0.5) / (1.1 + H), R = one * Math.exp(V.lz), px = s.x + s.w * V.u, py = (S.portrait ? s.y + s.h * V.v : S.h * V.v);
+    const full = H * R, gap = Math.min(S.h, s.h * 1.35) * 0.36, hm = Math.pow(Math.pow(full, -4) + Math.pow(gap, -4), -0.25);
+    c.one = one; c.x = px; const off = 1 + H - V.at; c.top = py - off * K.lerp(R, one * Math.exp(V.lz * K.clamp(off / (1 + H))), V.pin); c.y = c.top + (1 + H) * R; c.full = full; c.hm = hm; c.R = (1 + H) * R - hm; c.H = hm / c.R; c.close = K.smooth(1.2, 2.6, V.lz);
+    c.man = Math.max(10, Math.min(Math.min(S.h * 0.30, s.h * 0.42) * Math.exp(0.43 * (V.lz - NEAR)), R * (S.portrait ? 0.30 : 0.235))); return c;
+  };
+  const NEAR = 3.2;
+
+  const rho = (c, r) => (r >= O.R ? (1 + c.H) * (r / O.R) : 1 + (c.H * (r / O.R - O.LOW)) / (1 - O.LOW));
+  const spot = (c, th, r) => { const q = rho(c, r) * c.R; return { x: c.x + Math.sin(th) * q, y: c.y - Math.cos(th) * q }; };
+
+  const elbow = (sh, h, L = 0.185, up = -1) => { const dx = h[0] - sh[0], dy = h[1] - sh[1], d = Math.min(Math.hypot(dx, dy), 2 * L - 0.002) || 0.01, k = Math.sqrt(L * L - d * d / 4), l = Math.hypot(dx, dy) || 1; return [sh[0] + dx / 2 - up * (dy / l) * k, sh[1] + dy / 2 + up * (dx / l) * k, (sh[2] + h[2]) / 2 + 0.02]; };
+  const FORK = [0.34, 0.66, 0.075], FACE = 0.80;
+
+  const proj = (yaw, h) => { const c = Math.cos(yaw), n = Math.sin(yaw), z = n * h[0] + c * h[2]; return [c * h[0] - n * h[2], h[1] - 0.1 * z, z]; };
+  const posed = (yaw, X, Y, z) => { const c = Math.cos(yaw), n = Math.sin(yaw); return [c * X + n * z, Y + 0.1 * z, -n * X + c * z]; };
+  const GRIP = posed(FACE, FORK[0], 0.525, -0.06), REST = posed(FACE, -0.13, 0.37, 0.15), AHEAD = posed(FACE, 0.33, 0.62, -0.05);
+
+  const thrower = (W, x, y, s, o) => { const hand = o.hand || REST; A.man(x, y, s, { hand, elbow: elbow([0, 0.612, 0.105], hand), other: o.other || AHEAD, fork: o.fork, L: o.L, sun: o.sun, amb: o.amb, yaw: o.yaw, lean: o.lean || 0, look: o.look || 0, wind: W.t * 3.2, a: o.a }); };
+
+  const flat = () => {
+    const S = K.S, c = S.ctx, sky = K.planet(null), rnd = K.rng(5), dots = [...Array(220)].map(() => [rnd(), rnd(), rnd()]), jag = [...Array(65)].map((_, i) => rnd() * Math.min(1, Math.abs(i - 32) / 9));
+    const disc = (x, y, r, f) => { c.fillStyle = f; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); }, sh = (h) => Math.pow(Math.max(0, 1 - Math.abs(h) / 1.72), 1.95), line = (p, w, col) => { c.strokeStyle = col; c.lineWidth = w; c.lineCap = c.lineJoin = 'round'; c.beginPath(); p.forEach((q, i) => (i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]))); c.stroke(); }, box = (x, y, w, h, r, f) => { c.fillStyle = f; c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); c.fill(); }, fade = (a, f) => { c.save(); c.globalAlpha *= a === undefined ? 1 : a; f(); c.restore(); };
+    const prof = (x) => sh(x) + jag[K.clamp(Math.round((x / 1.72) * 32 + 32), 0, 64)] * 0.09 - 0.125 * x * x;
+    return {
+      ridge: (x) => prof(x), peak: 1,
+      earth: (o) => { c.fillStyle = '#04060c'; c.fillRect(0, 0, S.w, S.h); if (o.stars > 0.1) dots.forEach(([x, y, z]) => { if (S.panel && x * S.w < S.panel.w) return; c.fillStyle = `rgba(255,255,255,${0.2 + z * 0.5})`; c.fillRect(x * S.w, y * S.h, 1 + z, 1 + z); });
+        const b = o.bend && o.bend[2] > 0.01 ? o.bend : null, top = o.y - o.R, edge = () => { c.beginPath(); if (b) { c.moveTo(-9, S.h + 9); for (let x = -9; x <= S.w + 9; x += 12) c.lineTo(x, top + b[2] * b[1] * (x - b[0]) ** 2); c.lineTo(S.w + 9, S.h + 9); c.closePath(); } else c.arc(o.x, o.y, o.R, 0, 7); };
+        c.save(); edge(); c.strokeStyle = 'rgba(120,165,215,.20)'; c.lineWidth = Math.min(26, o.T * 0.8); c.stroke(); const day = c.createLinearGradient(o.x + o.L[0] * Math.min(o.R, S.w), b ? top : o.y - o.L[1] * Math.min(o.R, S.w), o.x - o.L[0] * Math.min(o.R, S.w), b ? top + 200 : o.y + o.L[1] * Math.min(o.R, S.w)), k = Math.max(o.sea, o.ice), z = o.L[2] < 0; [[0, z ? '#1a2c46' : '#4b82b4'], [0.42, z ? '#0d1626' : '#2d5a86'], [0.62, '#101f36'], [1, '#080e1a']].forEach(([p, h]) => day.addColorStop(p, K.mix(h, p < 0.5 ? '#c9c2bd' : '#7d8596', k * 0.85).replace('rgb', 'rgb'))); c.fillStyle = day; edge(); c.fill(); c.restore(); if (S.panel && o.quiet && o.quiet[0] > 0) { const w = S.panel.w * 1.3, g = c.createLinearGradient(0, 0, w, 0); g.addColorStop(0, 'rgba(4,6,12,.72)'); g.addColorStop(0.6, 'rgba(4,6,12,.55)'); g.addColorStop(1, 'rgba(4,6,12,0)'); c.fillStyle = g; c.fillRect(0, 0, w, S.h); } },
+      mount: (q, a, o) => fade(a, () => { const pts = []; for (let i = -64; i <= 64; i++) { const x = (i / 64) * 1.75; pts.push([q.x + x * q.h * o.sx, q.y - prof(x) * q.h]); } const f = Math.min(o.fog[1], q.y), g = c.createLinearGradient(0, q.y - q.h, 0, f); g.addColorStop(0, '#f1e6dc'); g.addColorStop(0.45, '#b7a69c'); g.addColorStop(1, 'rgba(110,105,115,0)'); c.fillStyle = g; c.beginPath(); pts.forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); c.closePath(); c.fill(); const g2 = c.createLinearGradient(0, q.y - q.h, 0, f); g2.addColorStop(0, 'rgba(62,76,106,.55)'); g2.addColorStop(1, 'rgba(62,76,106,0)'); c.fillStyle = g2; c.beginPath(); pts.slice(0, 65).forEach((p, i) => (i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]))); c.lineTo(q.x + q.h * 0.06 * o.sx, q.y - q.h * 0.6); c.lineTo(q.x - q.h * 0.05 * o.sx, q.y - q.h * 0.25); c.lineTo(q.x + q.h * 0.05 * o.sx, q.y); c.closePath(); c.fill(); }),
+      blob: (x, y, w, h, k) => { c.fillStyle = `rgba(6,8,16,${k[3] * 0.6})`; c.beginPath(); c.ellipse(x, y, w * 0.7, h * 0.7, 0, 0, 7); c.fill(); },
+      man: (x, y, s, o0) => fade(o0.a, () => { const f0 = Math.cos(o0.yaw) < 0 ? -1 : 1, v = (h) => { const q = proj(o0.yaw, h); return [q[0], q[1]]; }, o = { ...o0, hand: v(o0.hand), elbow: v(o0.elbow), other: v(o0.other) }; c.translate(x, y); c.scale(s, -s); const f = Math.cos(o.yaw) < 0 ? -1 : 1; line([[-0.05, 0.05], [-0.05, 0.3]], 0.1, '#2a2628'); line([[0.06, 0.05], [0.06, 0.3]], 0.1, '#332d2e'); line([[-0.07, 0.045], [0.0, 0.045]], 0.09, '#4a3122'); line([[0.05, 0.045], [0.12, 0.045]], 0.09, '#5a3b28'); line([[0, 0.61], [o.other[0] * 0.4, 0.5], [o.other[0], o.other[1]]], 0.085, '#22303f'); c.fillStyle = '#2f4256'; c.beginPath(); c.moveTo(-0.09, 0.66); c.lineTo(0.09, 0.66); c.lineTo(0.17, 0.25); c.quadraticCurveTo(0, 0.2, -0.17, 0.25); c.closePath(); c.fill(); line([[0, 0.61], [o.elbow[0], o.elbow[1]], [o.hand[0], o.hand[1]]], 0.09, '#3a5068'); disc(o.hand[0], o.hand[1], 0.046, '#b89d78'); disc(o.other[0], o.other[1], 0.046, '#b89d78'); if (o.fork) { const [a, b] = o.other; line([[a, b - 0.07], [a, b + 0.055]], 0.032, '#7a5233'); line([[a - 0.036, b + 0.15], [a - 0.03, b + 0.09], [a, b + 0.055], [a + 0.03, b + 0.09], [a + 0.036, b + 0.15]], 0.028, '#7a5233'); } disc(0.01, 0.795, 0.12, '#c78f6c'); disc(0.01 + f * 0.055, 0.8, 0.013, '#2a1d18'); c.fillStyle = '#b7a283'; c.beginPath(); c.arc(0, 0.83, 0.135, 0, Math.PI); c.fill(); line([[-0.125, 0.835], [0.125, 0.835]], 0.05, '#d8caa9'); disc(-0.02, 0.985, 0.04, '#d8caa9'); line([[-0.08, 0.675], [0.08, 0.675]], 0.07, '#cbb68c'); line([[-0.06, 0.68], [-0.2, 0.71 + 0.01 * Math.sin(o.wind)], [-0.34, 0.65 + 0.02 * Math.sin(o.wind + 1)]], 0.06, '#cbb68c'); }),
+      apple: (x, y, r, o) => fade(o.a, () => { const g = c.createRadialGradient(x + o.L[0] * r * 0.4, y - o.L[1] * r * 0.4, r * 0.1, x, y, r * 1.05); g.addColorStop(0, '#e8553c'); g.addColorStop(0.6, '#b92a1e'); g.addColorStop(1, '#5e120e'); c.fillStyle = g; c.beginPath(); c.moveTo(x, y - r * 0.72); c.bezierCurveTo(x + r * 0.7, y - r * 1.15, x + r * 1.2, y - r * 0.2, x + r * 0.75, y + r * 0.6); c.bezierCurveTo(x + r * 0.45, y + r * 1.0, x + r * 0.15, y + r * 0.9, x, y + r * 0.82); c.bezierCurveTo(x - r * 0.15, y + r * 0.9, x - r * 0.45, y + r * 1.0, x - r * 0.75, y + r * 0.6); c.bezierCurveTo(x - r * 1.2, y - r * 0.2, x - r * 0.7, y - r * 1.15, x, y - r * 0.72); c.fill(); line([[x, y - r * 0.6], [x + r * 0.12, y - r * 1.1]], Math.max(1, r * 0.1), '#4a3018'); }),
+      tool: (x, y, r, kind, o) => fade(o.a, () => { const m = o.M, a = Math.atan2(m[3], m[0]), ux = Math.cos(a), uy = -Math.sin(a) * -1, p = (t) => [x + ux * t * r, y - uy * t * r]; if (kind < 0.5) { line([p(-0.95), p(-0.8)], r * 0.15, '#b0605a'); line([p(-0.78), p(0.72)], r * 0.15, '#c08a24'); line([p(0.76), p(0.95)], r * 0.06, '#e0c090'); } else if (kind > 1.5) { c.save(); c.translate(x, y); c.rotate(-a); c.scale(r, r); [-0.21, -0.07, 0.07, 0.21].forEach((y1, i) => line([[0, y1], [0.52 - Math.abs(i - 1.4) * 0.05, y1 * 1.12]], 0.125, '#c9ccd0')); line([[-0.12, -0.12], [0.18, -0.42]], 0.14, '#c9ccd0'); line([[-0.16, -0.08], [-0.16, 0.08]], 0.40, '#c9ccd0'); line([[-0.42, 0], [-0.60, 0]], 0.36, '#c9ccd0'); line([[-0.46, -0.2], [-0.46, 0.2]], 0.09, '#a5301f'); c.restore(); } else { line([p(-0.7), p(0.7)], r * 0.16, '#a9adb3'); const e = p(-0.82), h = p(0.85); c.strokeStyle = '#a9adb3'; c.lineWidth = r * 0.1; c.beginPath(); c.arc(e[0], e[1], r * 0.14, 0, 7); c.stroke(); c.beginPath(); c.arc(h[0], h[1], r * 0.17, -a + 0.6, -a + 5.7); c.stroke(); } }),
+      moon: (x, y, r, L, a) => sky.moon(x, y, r, 0, L, { a }),
+      cabin: (x, y, r, a) => fade(a, () => { const ring = (w, col) => { c.strokeStyle = col; c.lineWidth = w; }; const g = c.createRadialGradient(x, y, r, x, y, r * 3.6); g.addColorStop(0, '#454a52'); g.addColorStop(0.4, '#2b3038'); g.addColorStop(1, '#0d1015'); c.fillStyle = g; c.beginPath(); c.rect(0, 0, S.w, S.h); c.moveTo(x + r, y); c.arc(x, y, r, 0, 7); c.fill('evenodd'); line([[x - 2.1 * r, y - 9 * r], [x - 2.1 * r, y + 9 * r]], r * 0.03, '#12151a'); line([[x + 1.75 * r, y - 9 * r], [x + 1.75 * r, y + 9 * r]], r * 0.03, '#12151a'); ring(r * 0.26, '#23272d'); c.beginPath(); c.arc(x, y, r * 1.13, 0, 7); c.stroke(); ring(r * 0.04, '#7f93ab'); c.beginPath(); c.arc(x, y, r * 1.02, 0, 7); c.stroke(); for (let i = 0; i < 18; i++) disc(x + Math.cos(i * 0.349) * r * 1.16, y + Math.sin(i * 0.349) * r * 1.16, r * 0.025, '#5a636e'); }),
+      lift: (x, y, h, a) => fade(a, () => { c.save(); c.beginPath(); c.rect(0, 0, S.w, S.h); c.rect(x + 0.08 * h, y - 1.80 * h, 0.90 * h, 0.90 * h); c.clip('evenodd'); box(x - 1.42 * h, y - 2.47 * h, 2.84 * h, 2.6 * h, 0.07 * h, '#17191d'); const g = c.createRadialGradient(x, y - 2.3 * h, 0.1 * h, x, y - 1.6 * h, 2.2 * h); g.addColorStop(0, '#d8b588'); g.addColorStop(0.5, '#8d7455'); g.addColorStop(1, '#3f3428'); c.fillStyle = g; c.fillRect(x - 1.3 * h, y - 2.36 * h, 2.6 * h, 2.36 * h); c.fillStyle = '#4a2c1a'; c.fillRect(x - 1.3 * h, y - 0.9 * h, 2.6 * h, 0.9 * h); c.fillStyle = '#1c1a1a'; c.fillRect(x - 1.3 * h, y - 0.12 * h, 2.6 * h, 0.12 * h); c.restore(); box(x - 0.36 * h, y - 2.34 * h, 0.72 * h, 0.06 * h, 0.02 * h, '#ffe9c4'); disc(x - 0.53 * h, y - 1.66 * h, 0.22 * h, '#7a5a2a'); disc(x - 0.53 * h, y - 1.66 * h, 0.195 * h, '#e2d6bd'); box(x - 0.87 * h, y - 0.13 * h, 0.58 * h, 0.1 * h, 0.03 * h, '#8f8e88'); }),
+      shaft: (x, y, s, o) => fade(o.a, () => { c.fillStyle = '#121316'; c.fillRect(0, 0, S.w, S.h); const per = 2.1; for (let i = -3; i < 5; i++) { const yy = y - ((((o.y % per) + per) % per) + i * per) * s; c.fillStyle = `rgba(190,180,165,${0.13 * (1 - 0.6 * o.blur)})`; c.fillRect(S.panel ? S.panel.w : 0, yy, S.w, (0.35 + o.blur) * s); } line([[x - 1.62 * s, 0], [x - 1.62 * s, S.h]], 0.1 * s, '#34363a'); line([[x + 1.62 * s, 0], [x + 1.62 * s, S.h]], 0.1 * s, '#34363a'); }),
+    };
+  };
+
+  let grain = null;
+  const chalk = (c, col = C.chalk) => { if (!grain) { const e = document.createElement('canvas'), g = e.getContext('2d'), r = K.rng(3); e.width = e.height = 128; g.fillStyle = col; g.globalAlpha = 0.72; g.fillRect(0, 0, 128, 128); g.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 2600; i++) { g.globalAlpha = r() * 0.8; g.fillRect(r() * 128, r() * 128, 1 + r(), 1 + r()); } grain = c.createPattern(e, 'repeat'); } return grain; };
+  const stroke = (c, p, w, a = 1) => { if (p.length < 2) return; c.save(); c.globalAlpha *= a; c.strokeStyle = chalk(c); c.lineWidth = w; c.lineCap = c.lineJoin = 'round'; c.beginPath(); p.forEach((q, i) => (i ? c.lineTo(q.x, q.y) : c.moveTo(q.x, q.y))); c.stroke(); c.restore(); };
+  const arrow = (c, x, y, dx, dy, w, col, a = 1) => { const l = Math.hypot(dx, dy); if (l < 4 || a < 0.01) return; const ux = dx / l, uy = dy / l, h = Math.min(w * 4.2, l * 0.6); c.save(); c.globalAlpha *= a; c.strokeStyle = c.fillStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.beginPath(); c.moveTo(x, y); c.lineTo(x + dx - ux * h * 0.8, y + dy - uy * h * 0.8); c.stroke(); c.beginPath(); c.moveTo(x + dx, y + dy); c.lineTo(x + dx - ux * h - uy * h * 0.48, y + dy - uy * h + ux * h * 0.48); c.lineTo(x + dx - ux * h + uy * h * 0.48, y + dy - uy * h - ux * h * 0.48); c.closePath(); c.fill(); c.restore(); };
+  const num = (v, d = 1) => v.toFixed(d), km = (x) => (x < 1000 ? Math.round(x / 10) * 10 : Math.round(x / 100) * 100) + '';
+  const span = (s) => (s < 3600 ? `${Math.round(s / 60)} min` : s < 36000 ? `${Math.floor(Math.round(s / 60) / 60)} h ${Math.round(s / 60) % 60} min` : s < 172800 ? `${Math.round(s / 3600)} h` : `${num(s / 86400)} days`);
+
+  const SKYV = { lz: 0, at: 0, pin: 1, u: 0.5, v: 0.515, sea: 0, ice: 0, bend: 0, lx: 0.80, ly: 0.30, lw: 0.42, lon: 112, tilt: 10, roll: -42, mt: 1, man: 1, cab: 0, cz: 0, lift: 0, li: 0, shaft: 0, far: 0, moon: 0, dusk: 0, sun: 0, arrows: 0, day: 1 };
+  const CLOSE = { lz: 1.95, at: 1 + H, u: 0.56, v: 0.42 }, PLANET = { ...SKYV }, TOP = { ...SKYV, lz: 2.95, at: 1 + H, u: 0.36, v: 0.47, sea: 1, ly: 0.20, lw: 0.25 };
+  const CABIN = { ...SKYV, lz: 1.75, at: 1, pin: 0, u: 0.12, v: 0.5, mt: 0, man: 0, cab: 1, lon: 60, tilt: 6, roll: -30 };
+  const STAGE = [TOP, { ...SKYV, lz: 1.02, at: 1 + H, u: 0.30, v: 0.29 }, { ...SKYV, lz: 0.42, at: 1 + H, u: 0.42, v: 0.20 }];
+
+  const look = (W, o, sec = 1.8, from) => { if (from) { K.stop(W.V); Object.assign(W.V, from); } K.to(W.V, o, sec); };
+  const cut = (W, from, o, sec) => look(W, o, sec, from);
+
+  const after = (sec, fn) => { const g = K.W.gen; K.later(sec, () => { if (K.W.gen === g) fn(); }); };
+  const fresh = (W) => { W.gen = (W.gen || 0) + 1; K.stop(W.V); K.stop(W); W.sling = null; W.shots = []; W.puffs = []; W.fly = null; W.stage = 0; W.throws = [0, 0, 0]; W.busy = false; W.note = null; W.hold = false; W.back = 0; W.turn = 0; W.home = 0; W.prop = null; W.auto = false; W.ready = true; W.lens = 0; W.follow = false; };
+  const LIMIT = [[1, 3], [4, 6], [6, 7.7]];
+  const pullMax = (W, S) => Math.min(S.rem * 6.4, S.w * 0.3, Math.max(44, (W.cam.man || 200) * 0.64));
+  const appleR = (W, S) => Math.max(S.rem * (S.portrait ? 0.55 : 0.42), W.cam.man * K.lerp(0.115, 0.066, K.smooth(2.1, 2.9, W.V.lz))) * (W.plump || 1);
+  const restX = (W, S) => -appleR(W, S) * 1.25;
+  const speedOf = (W, S) => { const p = W.sling, L = W.stage || !S.portrait ? LIMIT[W.stage] : [0.8, 2.2], k = K.clamp((-p.x / pullMax(W, S) - 0.12) / 0.88); return Math.round(K.lerp(L[0], L[1], k) * 10) / 10; };
+  const armed = (W, S) => W.sling && -W.sling.x > pullMax(W, S) * 0.12;
+
+  const RATE = 5060 / 9.5;
+  const launch = (W, v) => { const q = O.path(v), end = O.land(v); W.shots.forEach((s) => { s.old = true; }); W.shots.push({ v, q, end, th: 0, t: 0, x: 0, far: 1, state: 'fly', laps: 0, old: false }); if (W.shots.length > 7) W.shots.shift(); K.tone(320, 0.35, { type: 'triangle', gain: 0.12, to: 900 }); return W.shots[W.shots.length - 1]; };
+  const flight = (W, s, dt, rate) => {
+    if (s.state !== 'fly' && s.state !== 'round') return; const h = O.R * s.v; let left = dt * rate;
+    for (let i = 0; i < 400 && left > 0; i++) {
+      const r = s.q.r(s.th), w = h / (r * r), k = Math.pow(r / O.R, 1.15), d = Math.min(left * k, 0.02 / w); s.th += w * d; left -= d / k;
+      if (s.end !== null && s.th >= s.end) { s.th = s.end; s.state = 'land'; s.t = s.q.time(s.end); if (s.done) s.done(); return; }
+      if (s.q.e >= 1 && (s.q.r(s.th) > 11 * O.R || s.th > s.q.lim - 0.004)) { s.state = 'gone'; if (s.done) s.done(); return; }
+      if (s.th >= TAU * (s.laps + 1)) { s.laps++; s.state = 'round'; if (s.lap) s.lap(); }
+    }
+    s.t = s.q.time(s.th); s.far = s.q.r(s.th) / O.R;
+  };
+  const trail = (s, c, upto) => { const p = [], th = Math.min(upto === undefined ? s.th : upto, TAU), n = Math.max(2, Math.ceil(th / 0.022)); for (let i = 0; i <= n; i++) p.push(spot(c, (th * i) / n, s.q.r((th * i) / n))); return p; };
+
+  const sec1 = (W, S) => { const s = S.safe, g = W.g1 || (W.g1 = {}); g.ky = (s.h * (S.portrait ? 0.80 : 0.82)) / 13.9; g.x0 = s.x + Math.max(s.w * 0.24, S.rem * 4.0 + Math.max(S.rem * 1.9, g.ky * 2.5)); g.kx = (s.x + s.w * 0.95 - g.x0) / 10.5; g.y0 = s.y + s.h * (S.portrait ? 0.13 : 0.12); g.flat = g.y0 + O.fall() * g.ky; g.ax = g.x0 + W.d * g.kx; g.gnd = g.flat + O.bend(W.d) * g.ky; g.gap = O.bend(W.d); g.k = (g.ky * 500) / (O.R * g.kx * g.kx); return g; };
+  const LVL = O.level();
+
+  const farView = (W, S) => { const s = S.safe, r = Math.exp(W.lr), f = Math.min(s.w, s.h) * (S.portrait ? 1.22 : 1.35), R = f / Math.sqrt(Math.max(r * r - 1, 1e-3)), m = Math.min(s.w, s.h), ar = m * (S.portrait ? 0.17 : 0.155), ax = s.x + s.w * 0.60, ay = s.y + s.h * 0.33, d = unit([-0.42, 0.91, 0]), gap = ar + m * (S.portrait ? 0.15 : 0.23) + R; return { r, R, ar, ax, ay, ex: ax + d[0] * gap, ey: ay + d[1] * gap, d }; };
+
+  const SUNNY = { sun: [1.75, 1.22, 0.82], amb: [0.30, 0.38, 0.56] };
+  const geoCab = (W, S) => { const s = S.safe, z = Math.exp(W.V.cz); const x = s.x + s.w * (S.portrait ? 0.5 : 0.54); return { x, y: s.y + s.h * 0.5, r: Math.max(Math.min(s.w * 0.37, s.h * 0.42), x / 4.34, (S.w - x) / 3.15) * z }; };
+  const geoLift = (W, S) => { const s = S.safe, h0 = Math.min(s.h / (S.portrait ? 2.75 : 2.95), s.w / 3.05), q = K.smooth(0, 1.6, W.V.li), h = h0 * Math.exp(W.V.li), x0 = s.x + s.w * 0.5, y0 = s.y + s.h * (S.portrait ? 0.98 : 0.97), wx = K.lerp(x0 + 0.45 * h, x0, q), wy = K.lerp(y0 - 1.375 * h, s.y + s.h / 2, q); return { h, x: wx - 0.45 * h, y: wy + 1.375 * h }; };
+  const spin3 = (a, b) => mul(rotX(b), rotZ(a));
+
+  const hush = (q, S, G) => { if (!S.panel) return; const x1 = S.safe.x, x0 = x1 - S.rem * 4, g = q.createLinearGradient(x0, 0, x1, 0); q.save(); if (G) q.globalCompositeOperation = 'destination-out'; g.addColorStop(0, G ? '#000' : 'rgba(4,6,12,.8)'); g.addColorStop(1, 'rgba(4,6,12,0)'); q.fillStyle = g; q.fillRect(0, 0, x1, S.h); q.restore(); };
+  const near = (S, x) => (S.panel ? K.smooth(S.safe.x - S.rem * 2.2, S.safe.x + S.rem * 0.4, x) : 1);
+  const short = (p, e, d) => { const o = p.slice(); while (o.length > 1 && Math.hypot(o[o.length - 1].x - e.x, o[o.length - 1].y - e.y) < d) o.pop(); const l = o[o.length - 1], k = Math.hypot(e.x - l.x, e.y - l.y) || 1; if (k > d) o.push({ x: e.x - ((e.x - l.x) / k) * d, y: e.y - ((e.y - l.y) / k) * d }); return o; };
+  const drawWorld = (W, S, G, t) => {
+    const V = W.V, c = cam(W, S), q = S.ctx, m = S.rem, L = unit([V.lx, V.ly, V.lw]), b = V.bend, g1 = sec1(W, S), base = { x: c.x, y: c.y, R: c.R };
+    if (V.far > 0) { const f = farView(W, S), k = V.far; base.R = Math.exp(K.lerp(Math.log(c.R), Math.log(f.R), k)); base.x = K.lerp(c.x, f.ex, k); base.y = K.lerp(c.y, f.ey, k); }
+    if (b > 0) { const R = S.h * 9; base.R = Math.exp(K.lerp(Math.log(base.R), Math.log(R), b)); base.y = K.lerp(c.y - c.R, g1.flat, b) + base.R; base.x = K.lerp(c.x, g1.x0, b); }
+    const close = V.far > 0 ? K.smooth(3.2, 12, base.R / S.h) * V.far + c.close * (1 - V.far) : c.close, night = V.dusk;
+    if (V.shaft < 0.999 || V.lift < 0.5) A.earth({ ...base, T: K.lerp(base.R * 0.032, S.h * K.lerp(0.17, 0.24, b), Math.max(close, b)), sea: V.sea, ice: V.ice, sky: 1 - 0.72 * night, hz: K.lerp(0.26, 0.085, Math.max(close, b)), stars: 1 - 0.7 * b, drift: t * 0.0004, L, M: orient(V.lon + W.spin, V.tilt, V.roll), quiet: S.panel && !V.cab ? [S.panel.w, 1] : [0, 0], bend: [g1.x0, g1.k, K.smooth(0.35, 1, b)] });
+
+    const feet = { x: c.x - FORK[0] * c.man, y: c.top + FORK[1] * c.man }, s = K.lerp(c.man, 1.7 * g1.ky * 1.25, b), sx = K.lerp(0.64, 1, c.close), mh = (c.full - FORK[1] * c.man * 0.8) / A.peak; let foot = feet.y + mh * A.peak - c.man * 0.03, mx = feet.x, mhh = mh;
+    if (b > 0) { const fy = g1.y0 + FORK[1] * s, fx = g1.x0 - FORK[0] * s; feet.x = K.lerp(feet.x, fx, b); feet.y = K.lerp(feet.y, fy, b); mhh = K.lerp(mh, (g1.flat - fy) / A.peak * 1.04, b); mx = feet.x; foot = K.lerp(foot, g1.flat + s * 0.05, b); }
+    const hor = base.y - base.R, fg = c.close * (1 - b); W.rg = { x: mx, foot, mh: mhh, sx, ppm: c.man / 1.7, feet, s, L0: { x: c.x, y: c.top } };
+    const li = SUNNY, dim = [1 - 0.74 * night, 1 - 0.69 * night, 1 - 0.54 * night], sun = li.sun.map((x, i) => x * dim[i]), amb = li.amb.map((x) => x * (1 + 0.35 * night));
+    const rise = K.smooth(0, 1, V.mt); if (V.mt > 0.02) A.mount({ x: mx, y: foot, h: mhh * rise }, K.smooth(0.02, 0.2, V.mt), { sx: K.lerp(sx, 0.34, b), dim, haze: [0.55 * dim[0], 0.44 * dim[1], 0.42 * dim[2]], fog: fg > 0.02 ? [hor + S.h * K.lerp(0.4, 0.05, fg), hor + S.h * K.lerp(0.6, 0.20, fg)] : [1e5, 2e5] });
+    const ar = appleR(W, S), palm = W.page === 'orbit' ? Math.min(ar, Math.max(4, s * 0.14 * (W.plump || 1))) : ar, lit = { L, sun, amb }, top = W.rg.L0, rot = spin3(0.15, 0.25);
+
+    if (V.arrows + V.man > 0.02 && W.shots.length) W.shots.forEach((o) => { const p = trail(o, c), done = o.state !== 'fly' && o.state !== 'round'; stroke(q, done || o.laps ? p : short(p, p[p.length - 1], ar), Math.max(2, m * (o.old ? 0.075 : 0.12)), V.man * (o.old ? 0.42 : 0.95)); if (o.state === 'land') { const e = p[p.length - 1], a = Math.atan2(e.x - c.x, c.y - e.y); q.save(); q.globalAlpha = V.man * (o.old ? 0.4 : 0.9); q.translate(e.x, e.y); q.rotate(a); q.strokeStyle = chalk(q); q.lineWidth = Math.max(1.5, m * 0.07); q.lineCap = 'round'; q.beginPath(); [-1, 1].forEach((k) => { q.moveTo(k * m * 0.16, -m * 0.10); q.lineTo(k * m * 0.42, -m * 0.34); }); q.moveTo(0, -m * 0.2); q.lineTo(0, -m * 0.5); q.stroke(); q.restore(); } if (!done) { const e = spot(c, o.th % TAU, o.q.r(o.th)); A_apple(W, S, e, K.lerp(palm, ar * 0.95, K.smooth(0.03, 0.4, Math.min(o.th % TAU, TAU - (o.th % TAU)))), { ...lit, a: near(S, e.x) }, t * 2.2); } }); if (W.shots.length) hush(q, S, G);
+    if (W.toss) { const o = W.toss, p = []; for (let i = 0; i <= 40; i++) { const u = (o.t * i) / 40; p.push({ x: top.x + o.v * u * W.rg.ppm, y: top.y + (O.g() * u * u / 2) * W.rg.ppm }); } const e = p[40]; stroke(q, o.over ? p : short(p, e, ar), Math.max(2, m * 0.12), 0.95 * o.a); A_apple(W, S, { x: e.x, y: e.y - (o.over ? ar * 0.7 : 0) }, ar, { ...lit, a: o.a }, o.over ? 0.8 : t * 5); }
+
+    if (V.man > 0.01) {
+      const face = K.lerp(FACE, 2.45, W.turn), pg = W.page, sling = pg === 'sling' && b < 0.5, sl = sling && W.ready, pull = W.sling || { x: sl ? restX(W, S) : 0, y: 0 }, as = ar / s, at = (h, dx = 0, dy = 0) => { const v = proj(face, h); return { x: feet.x + v[0] * s + dx, y: feet.y - v[1] * s + dy }; };
+      let hand = REST, other = AHEAD; if (sling) { other = GRIP; hand = sl ? posed(FACE, FORK[0] + pull.x / s - as * 0.75 - 0.03, FORK[1] - pull.y / s, 0.17) : posed(FACE, -0.10, 0.52, 0.20); } else if (pg === 'end') other = posed(FACE, 0.23, 0.945, -0.10); else if (pg === 'orbit' && W.ready) other = posed(FACE, FORK[0] - 0.02, FORK[1] - 0.045 - palm / s * 0.62, -0.05);
+      A.blob(feet.x - s * 0.06, feet.y + s * 0.012, s * 0.30, s * 0.055, [0.05 * V.man, 0.06 * V.man, 0.11 * V.man, 0.55 * V.man]);
+      thrower(W, feet.x, feet.y, s, { L, sun, amb, a: V.man, yaw: face, hand, other, fork: sling, look: pg === 'end' ? 0.22 : 0 });
+      if (sl) { const e = { x: top.x + pull.x, y: top.y + pull.y }; q.save(); q.globalAlpha = V.man; q.lineCap = 'round'; [-0.052, 0.052].forEach((z, i) => { const a = at([GRIP[0], GRIP[1] + 0.146, GRIP[2] + z]); q.strokeStyle = i ? '#8f6b45' : '#c39a68'; q.lineWidth = Math.max(1.3, s * 0.012); q.beginPath(); q.moveTo(a.x, a.y); q.lineTo(e.x - ar * 0.2, e.y); q.stroke(); }); q.restore(); A_apple(W, S, e, ar, lit, 0.15); }
+      if (pg === 'orbit' && W.ready) A_apple(W, S, at(other, palm * 0.05, -s * 0.045 - palm * 0.62), palm, { ...lit, a: V.man }, 0.12);
+      if (pg === 'end') { W.palm = at(other); A_apple(W, S, at(other, ar * 0.05, -s * 0.045 - ar * 0.62), ar, { ...lit, a: V.man }, 0.12); }
+    }
+    return { c, L, lit, ar, base, g1, feet, s };
+  };
+  const A_apple = (W, S, p, r, o, rot) => A.apple(p.x, p.y, r, { M: typeof rot === 'number' ? spin3(rot, 0.3) : rot, L: o.L, sun: o.sun, amb: o.amb, back: o.back, a: o.a === undefined ? 1 : o.a });
+
+  const drawCabin = (W, S, t) => {
+    const V = W.V; if (V.cab < 0.01) return; const g = geoCab(W, S), a = W.a, lit = { L: unit([0.75, 0.30, 0.30]), sun: [1.25, 1.25, 1.30], amb: [0.36, 0.38, 0.44], back: [0.10, 0.17, 0.27] };
+    const al = 1 - K.smooth(0.55, 1.05, V.cz); if (g.r < Math.hypot(S.w, S.h) * 0.98) A.cabin(g.x, g.y, g.r, 1); W.gc = g; if (al < 0.01) return;
+    const p = W.p; A.tool(g.x + p.x * g.r, g.y + p.y * g.r, g.r * 0.42, 0, { M: mul(rotZ(p.r), rotY(p.r * 0.7 + 0.3)), L: unit([-0.35, 0.45, 0.45]), sun: lit.sun, amb: lit.amb, a: al });
+    A_apple(W, S, { x: g.x + a.x * g.r, y: g.y + a.y * g.r }, g.r * 0.27, { ...lit, a: al }, mul(mul(rotX(0.42 + 0.12 * Math.sin(a.r)), rotZ(-0.42 + 0.25 * a.r)), rotY(a.r)));
+  };
+
+  const drawLift = (W, S, t) => {
+    const V = W.V; if (V.shaft > 0.003) { const g = geoLift(W, S); A.shaft(g.x, g.y, g.h, { y: W.fallY, blur: K.smooth(1, 16, W.vel), a: V.shaft, quiet: S.panel ? S.panel.w : 0 }); } if (V.lift < 0.5) return;
+    const g = geoLift(W, S), h = g.h, q = S.ctx, m = S.rem, k = W.eff; W.gl = g; A.lift(g.x, g.y, h, 1); if (V.li > 1.9) return;
+
+    if (V.shaft > 0.02) { q.save(); q.globalAlpha = V.shaft; const x = g.x, y1 = g.y - 2.63 * h, n = 40; [['#2a2119', 0.075], ['#a4835a', 0.05]].forEach(([col, w]) => { q.strokeStyle = col; q.lineWidth = w * h; q.beginPath(); for (let i = 0; i <= n; i++) { const u = i / n, y = y1 * u, sl = (1 - K.clamp(k)) * Math.sin(u * 9 + 0.6) * 0.09 * h * u * (1.15 - u); i ? q.lineTo(x + sl, y) : q.moveTo(x + sl, y); } q.stroke(); }); q.strokeStyle = 'rgba(60,40,22,.7)'; q.lineWidth = Math.max(1, 0.012 * h); for (let y = y1 % (0.07 * h) - 0.07 * h; y < y1; y += 0.07 * h) { const u = y / y1, sl = (1 - K.clamp(k)) * Math.sin(u * 9 + 0.6) * 0.09 * h * u * (1.15 - u); q.beginPath(); q.moveTo(x + sl - 0.022 * h, y + 0.03 * h); q.lineTo(x + sl + 0.022 * h, y); q.stroke(); } q.restore(); }
+    const lit = { L: unit([0.42, 0.80, 0.42]), sun: [1.75, 1.32, 0.90], amb: [0.34, 0.32, 0.34] }, s = 1.12 * h, fx = g.x - 0.575 * h, fl = W.lev, fy = g.y - (0.196 + 0.05 * fl) * h, hand = posed(0.85, 0.24, 0.53, 0.19), a = W.la;
+    A.blob(fx + s * 0.02, g.y - 0.19 * h, s * 0.26, s * 0.045, [0, 0, 0, 0.6 * (1 - 0.45 * fl)]);
+    A.man(fx, fy, s, { hand, elbow: elbow([0, 0.612, 0.105], hand), other: posed(0.85, 0.16 + 0.06 * fl, 0.33 + 0.14 * fl, -0.12), L: lit.L, sun: lit.sun, amb: lit.amb, yaw: 0.85, lean: 0.01 * fl * Math.sin(t * 0.8), look: -0.06, wind: 1 + fl * t * 0.8, a: 1 });
+    const hx = -0.575 + 0.245 * 1.12, hy = 0.196 + 0.05 * fl + (0.53 + 0.045) * 1.12 + 0.078 * 0.62; if (a.held) { a.x = hx; a.y = hy; } const r = 0.078 * h;
+    if (!a.held) A.blob(g.x + a.x * h, g.y - 0.085 * h, r * 1.5 * (1 + (a.y - 0.16) * 0.5), r * 0.4, [0, 0, 0, 0.5 * K.clamp(1.1 - (a.y - 0.16) * 1.3)]); A_apple(W, S, { x: g.x + a.x * h, y: g.y - a.y * h }, r, lit, a.r);
+    K.tag('dl', V.li < 0.05 ? `${Math.round(W.dial * 100)}%` : '', g.x - 0.30 * h, g.y - 1.93 * h, { ax: 0, color: C.sun, size: S.portrait ? '1rem' : '1.1rem' });
+
+    const dx = g.x - 0.537 * h, dy = g.y - 1.665 * h, dr = 0.198 * h, ang = (v) => (-130 + 170 * v) * D; q.save(); q.translate(dx, dy); q.strokeStyle = '#4a4036'; q.lineCap = 'round'; for (let i = 0; i <= 15; i++) { const v = i / 10, big = i % 5 === 0, A0 = ang(v); q.lineWidth = Math.max(1, dr * (big ? 0.045 : 0.022)); q.beginPath(); q.moveTo(Math.sin(A0) * dr * 0.92, -Math.cos(A0) * dr * 0.92); q.lineTo(Math.sin(A0) * dr * (big ? 0.72 : 0.80), -Math.cos(A0) * dr * (big ? 0.72 : 0.80)); q.stroke(); } const A1 = ang(W.dial); q.strokeStyle = '#a5301f'; q.lineWidth = Math.max(1.5, dr * 0.06); q.beginPath(); q.moveTo(-Math.sin(A1) * dr * 0.2, Math.cos(A1) * dr * 0.2); q.lineTo(Math.sin(A1) * dr * 0.76, -Math.cos(A1) * dr * 0.76); q.stroke(); q.fillStyle = '#4a4036'; q.beginPath(); q.arc(0, 0, dr * 0.07, 0, 7); q.fill(); q.restore();
+  };
+
+  const draw = (W, S, G, t) => {
+    const V = W.V, q = S.ctx, m = S.rem, s = S.safe, w = drawWorld(W, S, G, t), { c, lit, ar, g1 } = w, big = S.portrait ? '1.05rem' : '1.15rem';
+
+    if (W.page === 'sling' && V.bend < 0.05) { const p = W.sling, r = W.rg; if (p && armed(W, S)) K.tag('sp', `${num(speedOf(W, S))} ${W.stage ? 'km/s' : 'm/s'}`, Math.max(r.feet.x, S.safe.x + m * 3.4), Math.max(m * 1.1, r.feet.y - r.s * 1.06 - m * 0.9), { color: C.sun, size: big }); if (W.note) K.tag('nt', W.note.t, K.clamp(W.note.x(c), s.x + m * 3, s.x + s.w - m * 3), Math.min(W.note.y(c), s.y + s.h - m), { op: W.note.a, ax: W.note.ax || 0.5, color: C.chalk, size: big }); }
+
+    if (V.bend > 0.5) { const a = K.smooth(0.92, 1, V.bend) * (W.page === 'second' ? 1 : 0), hit = Math.abs(W.d - LVL) < 0.06, lw = Math.max(2, m * 0.10), top = g1.y0, col = hit ? C.sun : C.chalk; if (a > 0) {
+      const rx = g1.x0 - Math.max(m * 1.9, g1.ky * 2.5); q.save(); q.globalAlpha = a; q.strokeStyle = 'rgba(244,227,192,.62)'; q.lineWidth = Math.max(1.4, m * 0.06); q.setLineDash([m * 0.32, m * 0.28]); q.beginPath(); q.moveTo(rx, g1.flat); q.lineTo(s.x + s.w, g1.flat); q.stroke(); q.setLineDash([]); q.restore();
+      const p = []; for (let i = 0; i <= 40; i++) { const u = i / 40; p.push({ x: K.lerp(g1.x0, g1.ax, u), y: top + O.fall(O.R, u) * g1.ky }); } stroke(q, p, lw * 1.15, a);
+      const ruler = (x, y1, y2, cl, side) => { if (y2 - y1 < m * 0.3) return; q.save(); q.globalAlpha = a; q.strokeStyle = cl; q.lineWidth = lw; q.lineCap = 'round'; q.beginPath(); q.moveTo(x, y1); q.lineTo(x, y2); q.moveTo(x - m * 0.28, y1); q.lineTo(x + m * 0.28, y1); q.moveTo(x - m * 0.28, y2); q.lineTo(x + m * 0.28, y2); q.stroke(); q.restore(); };
+      const right = g1.ax > s.x + s.w * 0.70, dir = right ? -1 : 1, x2 = g1.ax + dir * (Math.max(ar, m * 0.62) + m * 0.75); ruler(rx, top, g1.flat, hit ? C.sun : C.chalk); ruler(x2, g1.flat, g1.gnd, col); if (g1.gap > 0.3) { q.save(); q.globalAlpha = a * 0.8; q.strokeStyle = col; q.lineWidth = Math.max(1.4, m * 0.06); q.beginPath(); q.moveTo(x2, g1.gnd); q.lineTo(g1.ax, g1.gnd); q.stroke(); q.restore(); } K.tag('h0', '4.9 m', rx - m * 0.45, (top + g1.flat) / 2, { op: a, ax: 1, color: hit ? C.sun : C.chalk, size: big });
+      K.tag('h1', g1.gap < 0.05 ? 'Touches down' : `${num(g1.gap)} m up`, (g1.gap < 0.05 ? g1.ax + dir * m * 0.6 : x2 + dir * m * 0.6), Math.max(g1.flat + ar + m * 0.95, (g1.flat + ar + g1.gnd) / 2), { op: a, ax: right ? 1 : 0, color: col, size: big }); K.tag('d1', `${num(W.d)} km in 1 s`, K.clamp(g1.ax + m * 1.2, s.x + m * 3.6, s.x + s.w - m * 3.4), top - m * 0.2, { op: a, color: C.ink, size: big }); K.tag('sc', 'Curve exaggerated, numbers real', s.x + (S.panel ? m * 1.2 : 0), s.y + s.h - m * 0.7, { op: a, ax: 0, color: C.chalk, size: '.9rem' }); K.tag('fl', 'If the ground were flat', s.x + s.w, g1.flat - m * 0.85, { op: a * (1 - K.smooth(5.6, 6.4, W.d)), ax: 1, color: C.dim });
+      A_apple(W, S, { x: g1.ax, y: g1.flat }, Math.max(ar, m * 0.62), { ...lit, a }, 0.15 + W.d * 0.9); } }
+
+    if (W.fly && V.arrows > 0.01) { const f = W.fly, k = ((1 + c.H) * c.R) / O.R, P = (o) => ({ x: c.x + o.x * k, y: c.y - o.y * k }), p = P(f.s), tr = f.tr.map(P); tr.push(p); stroke(q, short(tr, p, ar), Math.max(2, m * 0.12), 0.9 * V.arrows); hush(q, S, G); const vl = Math.hypot(f.s.vx, f.s.vy), d = Math.hypot(f.s.x, f.s.y), al = Math.max(m * 2.6, Math.min(c.R * 0.42, m * 5.4)), ux = f.s.vx / vl, uy = -f.s.vy / vl, gx = -f.s.x / d, gy = f.s.y / d, gl = al * 0.92 * Math.pow(O.R / d, 1), vis = V.arrows * (p.x > s.x - m && p.x < S.w - m && p.y > m && p.y < S.h - m ? 1 : 0), aw = Math.max(2.4, m * 0.13);
+      arrow(q, p.x, p.y, ux * al * vl / O.vc(), uy * al * vl / O.vc(), aw, C.sun, vis); arrow(q, p.x, p.y, gx * gl, gy * gl, aw, C.blue, vis * W.gOn); A_apple(W, S, p, ar * 1.1, { ...lit, a: near(S, p.x) }, t * 1.5);
+      const vt = { x: p.x + ux * al * 1.0 - gx * m * 1.0 + ux * m * 0.9, y: p.y + uy * al * 1.0 - gy * m * 1.0 + uy * m * 0.6 }, g0 = Math.max(gl, ar + m * 0.5) + m * 0.95, gt = { x: p.x + gx * g0, y: p.y + gy * g0 }, inb = (o) => o.x > s.x + m && o.x < S.w - m * 1.4 && o.y > m * 1.6 && o.y < s.y + s.h - m * 0.6; K.tag('lost', f.lost ? 'Too far away to be pulled back' : '', s.x + s.w / 2, f.s.y < 0 ? c.y - c.R * 1.25 - c.man - m * 1.2 : c.y + c.R + m * 1.6, { color: C.chalk, size: big }); K.tag('v', 'Velocity', vt.x, vt.y, { op: vis * (inb(vt) ? 1 : 0), color: C.sun, size: big }); K.tag('g', 'Gravity', gt.x, gt.y, { op: vis * W.gOn * (inb(gt) ? 1 : 0), color: '#bfe0f7', size: big }); }
+
+    if (V.far > 0.01) { const f = farView(W, S), k = V.far, o = spot(c, 0.9, O.R), x = K.lerp(o.x, f.ax, k), y = K.lerp(o.y, f.ay, k), r = K.lerp(ar, f.ar, k), mo = K.smooth(44, 57, f.r) * K.smooth(0.8, 1, k), L2 = unit([0.80, 0.34, 0.44]);
+      if (k > 0.9) { const a = K.smooth(0.9, 1, k), px = -f.d[1], py = f.d[0], tr = []; for (let i = 0; i <= 26; i++) { const u = i / 26, l = r * 1.06 + u * (S.w - x + m * 4); tr.push({ x: x + (px < 0 ? -px : px) * l, y: y + (px < 0 ? -py : py) * l + (l * l) / (2 * Math.max(S.w * 0.55, f.R * 1.1)) }); } stroke(q, tr, Math.max(2, m * 0.11), 0.75 * a); }
+      A_apple(W, S, { x, y }, r, { L: L2, sun: [1.55, 1.42, 1.25], amb: [0.13, 0.15, 0.20], back: [0.05, 0.08, 0.13], a: 1 - K.smooth(0.55, 0.95, mo) }, mul(mul(rotX(0.42), rotZ(-0.30)), rotY(t * 0.15))); if (mo > 0) A.moon(x, y, r * 1.02, [L2[0], L2[1], L2[2]], mo); if (k > 0.98) K.tag('mn', mo > 0.9 ? 'Moon' : '', x, y - r - m * 1.1, { size: big, color: C.ink }); K.tag('ea', k > 0.98 && f.R < f.ar * 2.6 ? 'Earth' : '', f.ex - Math.max(f.R, m * 0.4) - m * 1.3, f.ey, { size: big, color: C.blue }); }
+    drawLift(W, S, t); drawCabin(W, S, t);
+
+    if (W.prop) prop(W, S, t, w, G);
+
+    if (V.moon > 0.01) { const h = W.palm || { x: s.x + s.w / 2, y: s.y + s.h / 2 }, d = Math.min(s.w * 0.30, s.h * 0.42), x = h.x + d * 0.86, y = h.y - d * 0.62; A.moon(x, y, Math.min(s.h, s.w) * 0.088, unit([-0.55, -0.12, 0.62]), V.moon); }
+  };
+  const prop = (W, S, t, w, G) => { const p = W.prop, s = S.safe, q = S.ctx, m = S.rem, b = w.base, a = p.a, L = unit([0.6, 0.5, 0.35]), lit = { L, sun: [1.5, 1.3, 1.05], amb: [0.22, 0.26, 0.36] };
+    if (p.k === 0) { const u = Math.min(s.w, s.h); A.tool(s.x + s.w * 0.56 - u * 0.235, s.y + s.h * 0.36 + u * 0.075, u * 0.17, 2, { M: mul(rotX(0.10), rotZ(-0.42)), L, sun: lit.sun, amb: lit.amb, a }); A.tool(s.x + s.w * 0.56 + u * 0.10 + Math.sin(t * 0.4) * m * 0.4, s.y + s.h * 0.36 + Math.cos(t * 0.33) * m * 0.3, Math.min(s.w, s.h) * 0.20, 1, { M: mul(rotZ(0.5 + t * 0.10), rotY(0.35 * Math.sin(t * 0.3))), L, sun: [1.42, 1.28, 1.08], amb: [0.30, 0.34, 0.44], a }); K.tag('q0', 'Falling together, moving forward together', s.x + s.w * 0.56, s.y + s.h * 0.36 + Math.min(s.w, s.h) * 0.27, { op: a, color: C.chalk }); }
+    if (p.k === 1) [[0.055, 350, 'Lower'], [0.135, 400, 'Higher']].forEach(([lift, hkm, name], i) => { const R = b.R * (1 + lift), T = 8, a0 = Math.asin(K.clamp((s.x + m * 1.4 - b.x) / (b.R * 1.135), -1, 1)), a1 = Math.asin(K.clamp((S.w + m - b.x) / (b.R * 1.055), -1, 1)), u9 = p.t % T, th = a0 + ((a1 - a0) * u9 / T) * [1, 0.7][i], arc = []; for (let j = 0; j <= 60; j++) { const u = -0.75 + (1.5 * j) / 60; arc.push({ x: b.x + Math.sin(u) * R, y: b.y - Math.cos(u) * R }); } stroke(q, arc, Math.max(1.6, m * 0.07), a * 0.55); const x = b.x + Math.sin(th) * R; A_apple(W, S, { x, y: b.y - Math.cos(th) * R }, m * 0.55, { ...lit, a: a * near(S, x) * K.smooth(0, 0.4, u9) * (1 - K.smooth(T - 0.4, T, u9)) }, t); if (i) hush(q, S, G); const z = 0.02; K.tag('o' + i, name, b.x + Math.sin(z) * R, b.y - Math.cos(z) * R + (i ? -m * 1.1 : m * 1.1), { op: a, color: C.chalk }); });
+    if (p.k === 2) { const x = b.x + b.R * 0.06, y1 = b.y - b.R, y0 = s.y + s.h * 0.10, u = K.clamp(p.t / 2.6), y = K.lerp(y0, y1 - m * 0.4, u * u), r = Math.min(s.w, s.h) * 0.085 * (1 - 0.35 * u * u); if (y - r * 1.1 > y0) stroke(q, [{ x, y: y0 }, { x, y: y - r * 1.1 }], Math.max(2, m * 0.1), a * 0.8); A.moon(x, y, r, unit([0.75, 0.35, 0.4]), a * (1 - K.smooth(0.93, 1, u))); }
+  };
+
+  const update = (W, dt, t) => {
+    const V = W.V, S = K.S; W.t = t; W.spin += dt * W.spinRate; W.gOn = K.lerp(W.gOn, W.on ? 1 : 0, Math.min(1, dt * 8)); W.turn = K.lerp(W.turn, W.back, Math.min(1, dt * 5));
+
+    if (V.cab > 0.5 && W.gc) { const g = W.gc, s = S.safe, a = W.a, p = W.p, X0 = (s.x - g.x) / g.r + 0.28, X1 = (s.x + s.w - g.x) / g.r - 0.28, Y0 = (s.y - g.y) / g.r + 0.30, Y1 = (s.y + s.h - g.y) / g.r - 0.28; [a, p].forEach((o) => { if (o === a && W.hold) return; o.x += o.vx * dt; o.y += o.vy * dt; o.r += o.w * dt; if ((o.x < X0 && o.vx < 0) || (o.x > X1 && o.vx > 0)) o.vx *= -0.8; if ((o.y < Y0 && o.vy < 0) || (o.y > Y1 && o.vy > 0)) o.vy *= -0.8; if (V.cz < 0.05) { o.x = K.clamp(o.x, X0 - 0.05, X1 + 0.05); o.y = K.clamp(o.y, Y0 - 0.05, Y1 + 0.05); } }); }
+    const cine = W.cine; W.shots.forEach((s) => { if (!s.old || s.state === 'round') flight(W, s, dt, W.page === 'sling' ? s.q.time(s.end) / Math.min(4.2, 1.5 + s.end * 1.6) : RATE * (cine && s === cine ? 0.42 : 1)); });
+    if (W.toss) { const o = W.toss; if (!o.over) { o.t = Math.min(o.hit.t, o.t + dt * 0.8); if (o.t >= o.hit.t) { o.over = true; o.done(); } } }
+
+    if (!W.follow) W.ease = 0; else { const s = W.shots[W.shots.length - 1], far = s && !s.old && (s.state === 'fly' || s.state === 'round') ? s.far : 1; if (s && !s.old && s.v < 7.95 && s.end === null && !W.seen && s.th > TAU - 1.25) { W.cine = s; W.seen = true; } if (W.cine) { const e = TAU - W.cine.th; const at = spot(W.cam, W.cine.th, O.R); W.back = e < 0.80 && e > 0.02 && at.x > S.safe.x + S.rem * 1.5 && at.y < S.h ? 1 : 0; if (e < -0.26) W.cine = null; }
+      W.ease = Math.min(1, W.ease + dt * 0.9); const T = W.cine ? CLOSE : { lz: -Math.log(Math.max(1, Math.min(6.6, (far * (1 + H) + 0.08) / (1.08 + H)))), at: 0, u: PLANET.u, v: K.lerp(PLANET.v, S.portrait ? 0.34 : 0.32, K.smooth(1.4, 4, far)) }, k = Math.min(1, dt * (W.cine ? 1.5 : 1.7) * W.ease * W.ease); for (const n in T) V[n] += (T[n] - V[n]) * k; }
+
+    if (W.fly) { const f = W.fly; W.slow = K.lerp(W.slow, f.away ? K.lerp(0.5, 1.4, K.smooth(1.35, 2.4, Math.hypot(f.s.x, f.s.y) / O.R)) : 1, Math.min(1, dt * 4)); let left = dt * (5060 / 10.5) * W.slow; const a0 = Math.atan2(f.s.vy, f.s.vx); while (left > 0) { const h = Math.min(8, left); f.s = O.step(f.s, h, W.on ? 1 : 0); left -= h; } f.n += dt; const d = Math.hypot(f.s.x, f.s.y), l = f.tr[f.tr.length - 1]; if (!l || Math.hypot(l.x - f.s.x, l.y - f.s.y) > 170) { f.tr.push({ x: f.s.x, y: f.s.y }); if (f.tr.length > 290) f.tr.shift(); } if (!W.on) f.off = (f.off || 0) + dt; else if (f.away) { const da = Math.atan2(f.s.vy, f.s.vx) - a0; f.turn = (f.turn || 0) + Math.abs(Math.atan2(Math.sin(da), Math.cos(da))); }
+
+      if (W.wide) { const c = W.cam, e = S.safe, k = (1 + H) / O.R, X = f.s.x * k, Y = -f.s.y * k, g = S.rem * 2.6, room = Math.min(X > 0 ? (e.x + e.w - g - c.x) / X : X < 0 ? (e.x + g - c.x) / X : 1e9, Y > 0 ? (e.y + e.h - g - c.y) / Y : Y < 0 ? (e.y + g - c.y) / Y : 1e9), to = f.away ? (f.end ? V.lz : Math.max(-2.6, Math.min(-1.3, Math.log(room / c.one)))) : -0.42; V.lz += (to - V.lz) * Math.min(1, dt * 3.4); }
+      if (!f.end && (d < O.LOW * O.R || d > 7 * O.R)) { f.end = d < O.R ? 'hit' : 'out'; W.fate = f.end; if (f.end === 'out' && W.on) { f.lost = true; } after(f.end === 'hit' ? 0.5 : W.on ? 1.8 : 0.3, () => { W.on = true; W.fly = newFly(0.5); }); } }
+    if (W.prop) W.prop.t += dt;
+
+    if (V.lift > 0.5) { const br = W.k > 0.97 && W.vel > 0.02, e = br ? 1.5 : W.k, a = O.lift(e).a, o = W.la; W.eff = e; W.vel = K.clamp(W.vel + a * dt, 0, 34); if (br && W.vel < 0.1) W.vel = 0; W.fallY += Math.min(W.vel, 13) * dt * 0.75 * 1; W.dial = K.lerp(W.dial, e, Math.min(1, dt * 9)); W.lev = K.lerp(W.lev, e < 0.03 ? 1 : 0, Math.min(1, dt * (e < 0.03 ? 0.7 : 7)));
+      if (!o.held) { o.vy -= e * O.g() * dt * 0.75; o.y += o.vy * dt; o.x += o.vx * dt; o.r += o.w * dt; if (o.y < 0.165) { o.y = 0.165; if (o.vy < -0.4) { o.vy *= -0.28; o.vx = 0.10; o.w = 0.8; K.tone(150, 0.08, { type: 'triangle', gain: 0.1 }); } else { o.vy = 0; o.vx *= Math.pow(0.02, dt); o.w = o.vx * 8; } o.floor = true; } if (o.x > 1.05) { o.x = 1.05; o.vx *= -0.3; } if (o.y > 2.0) { o.y = 2.0; o.vy = 0; } } }
+  };
+  const LOWEST = Math.log(1 + 400 / O.R);
+  const newFly = (th) => ({ s: { x: Math.sin(th) * O.R, y: Math.cos(th) * O.R, vx: Math.cos(th) * O.vc(), vy: -Math.sin(th) * O.vc() }, tr: [], n: 0 });
+
+  const say = (W, t, x, y, ax) => { const n = { t, x, y, ax, a: 0 }; W.note = n; K.to(n, { a: 1 }, 0.3); };
+  const stage = (W, n) => { W.stage = n; W.ready = false; if (W.note) K.to(W.note, { a: 0 }, 0.3); if (W.toss) K.to(W.toss, { a: 0 }, 0.5); W.shots = n === 1 ? [] : W.shots; look(W, STAGE[n], 2.8); after(1.5, () => { W.ready = true; W.toss = null; W.note = null; }); };
+  const release = (W, S) => {
+    if (!W.sling) return; if (!armed(W, S)) { K.to(W.sling, { x: restX(W, S), y: 0 }, 0.2, () => { W.sling = null; }); return; }
+    const v = speedOf(W, S), n = W.stage, r = W.rg; W.sling = null; W.ready = false; if (W.note) W.note = null;
+    if (n === 0) { const h = FORK[1] * 1.7, hit = O.toss(v, h, (x) => (r.feet.y - (r.foot - r.mh * A.ridge((r.feet.x + (FORK[0] * r.s + x * r.ppm) - r.x) / (r.mh * r.sx)))) / r.ppm); W.toss = { v, t: 0, hit, a: 1, over: false, done: () => { const e = { x: hit.x * r.ppm, y: (h - hit.y) * r.ppm }; say(W, `${num(hit.x)} m away`, (c) => c.x + e.x, (c) => c.top + e.y - S.rem * 1.9); W.list[0].after = `${num(v)} m/s: landed ${num(hit.x)} m away`; W.throws[0]++; K.sfx.tap(); if (W.throws[1] === 0) after(1.5, () => stage(W, 1)); else W.ready = true; } }; K.tone(300, 0.2, { type: 'triangle', gain: 0.1, to: 560 }); }
+    else { const s = launch(W, v); s.done = () => { const far = s.end * O.R; W.list[n].after = `${num(v)} km/s: landed about ${(+km(far)).toLocaleString('en-US')} km away`; W.throws[n]++; K.sfx.tap(); const a = s.end; say(W, `~${(+km(far)).toLocaleString('en-US')} km`, (c) => c.x + Math.sin(a) * c.R * 0.86 - (n === 1 ? 0 : 0), (c) => c.y - Math.cos(a) * c.R * 0.86 + (n === 1 ? K.S.rem * 1.2 : 0)); if (n === 1 && W.throws[2] === 0) after(1.7, () => stage(W, 2)); else W.ready = true; }; }
+  };
+
+  const GUESS = ['It is so far from Earth that gravity is gone', 'There is no air in space, so there is no gravity', 'It is actually falling the whole time', 'An engine keeps holding it up'];
+  const nb = (s) => `<span style="white-space:nowrap">${s}</span>`;
+  const later = (ui, html, cls) => { const e = ui.p(html, cls); e.style.visibility = 'hidden'; return { show: () => { e.style.visibility = ''; ui.reveal(e); } }; };
+
+  const leaveCabin = (W) => { const V = W.V; if (V.cab > 0.5 && V.cz < 1) { K.to(V, { cz: 2.1 }, 1.0, () => { V.cab = 0; V.cz = 0; }, K.ease.in); return 0.85; } if (V.lift > 0.5 && V.li < 1) { V.shaft = V.shaft > 0.5 ? 1 : 0; K.to(V, { li: 2.5 }, 1.0, () => { V.lift = 0; V.li = 0; }, K.ease.in); return 0.95; } V.cab = V.cz = V.lift = V.li = 0; return 0; };
+  const go = (W, o, sec = 2, hold) => { const V = W.V, wait = leaveCabin(W), run = () => { const s = 360 * Math.round((W.spin + 60) / 360) ; K.to(W, { spin: s }, sec * 0.9); const { cab, cz, lift, li, ...rest } = o; if (V.bend > 0.05 && !o.bend) { K.to(V, { bend: 0, ice: 0 }, sec * 0.8); delete rest.bend; delete rest.ice; } const { mt, man, ...oth } = rest; look(W, { ...oth, shaft: 0 }, sec); if (mt) K.to(V, { mt: 1 }, sec * 0.62, () => K.to(V, { man: 1 }, 0.35)); else K.to(V, { man: 0 }, 0.35, () => K.to(V, { mt: 0 }, 0.7)); }; W.spinRate = 0; W.cabinWait = wait; if (wait) { after(wait, run); } else run(); };
+
+  K.lesson({
+    setup: () => ({ t: 0, V: { ...CABIN }, cam: {}, spin: 0, spinRate: 1.1, page: 'cabin', shots: [], throws: [0, 0, 0], a: { x: -0.62, y: 0.34, vx: 0.035, vy: -0.02, r: 0.4, w: 0.16 }, p: { x: 0.72, y: -0.50, vx: -0.022, vy: 0.014, r: 0.9, w: -0.10 }, turn: 0, back: 0, gOn: 1, on: true, d: 3, lr: LOWEST, k: 1, eff: 1, vel: 0, fallY: 0.3, dial: 1, lev: 0, la: { held: true, x: 0, y: 0, vx: 0, vy: 0, r: 0.2, w: 0 }, stage: 0, ready: true, got: {}, list: [] }),
+    gl: (G) => { A = G ? art(G) : flat(); grain = null; }, update, draw,
+    scenes: [
+      { h: `Why doesn’t the apple ${nb('drop to the floor?')}`, min: 1, say: 'Don’t explain anything yet. Ask one student to grab the apple and let go, or give it a gentle push. Ask the class: why doesn’t it drop to the floor? Point them to the window: the Earth is right below, only 400 km away. The apple keeps drifting at whatever speed you gave it and only bounces back when it hits an edge.',
+        enter: (W) => { fresh(W); W.page = 'cabin'; W.spinRate = 1.1; W.moved = false; if (W.V.cab < 0.5) look(W, { cz: 0 }, 1.4, { ...CABIN, cz: 2.0 }); else look(W, CABIN, 1); },
+        ui: (ui) => { ui.p('This is the space station, 400 km up. That is less than the distance from Los Angeles to ' + nb('San Francisco.')); ui.p('Grab the apple, then let go.'); ui.tasks([{ text: 'Let go of the apple and see where it goes', after: 'It did not drop to the floor', hold: 1.2, test: (W) => W.moved && !W.hold }]); } },
+      { h: `Why do you ${nb('think that is?')}`, p: 'Pick one. It is fine to be wrong. You will check it yourself soon.', min: 1, say: 'Everyone has to choose. Count hands and write the numbers in a corner of the board. Many people pick the first two, and both are perfectly natural ideas. Don’t give the answer, and don’t press anyone about right or wrong.',
+        enter: (W) => { fresh(W); W.page = 'cabin'; W.spinRate = 1.1; const o = { ...CABIN, cz: 0.42 }; if (W.V.cab < 0.5) look(W, { cz: 0.42 }, 1.4, { ...CABIN, cz: 2.0 }); else look(W, o, 1.4); }, ui: (ui) => ui.guess('why', GUESS) },
+      { h: 'Back on Earth, throwing apples', min: 3, say: 'Imagine a ridiculously tall snowy mountain, and switch off the air. This is how Newton thought about it. Before each throw, ask: where will it land? After three throws, have students say what they saw. You want two things: the faster, the farther; and once it goes far enough, the ground is no longer flat. The mountain and the person are drawn oversized. The mountain is drawn as 255 km tall, so a throw from real ground would land much closer. Only look at the pattern: faster means farther.',
+        enter: (W) => { fresh(W); W.page = 'sling'; W.toss = null; W.ready = false; go(W, TOP, 2.4); after(2.6, () => { W.ready = true; }); },
+        ui: (ui, W) => { ui.live((w) => ['You are on an imaginary mountain with no air. Pull the apple back and let go. It flies off level.', 'Here is a much stronger slingshot, thousands of times faster. That is several times faster than a bullet.', 'A bit faster still. This time, keep an eye on the ground.'][w.stage]); W.list = [{ text: 'Throw one gently', test: (w) => w.throws[0] > 0 }, { text: 'Throw one at several km per second', test: (w) => w.throws[1] > 0 }, { text: 'Even faster', test: (w) => w.throws[2] > 0 }]; const e = { x: null }; ui.tasks(W.list, () => e.x.show()); e.x = later(ui, 'The faster it goes, the farther away it lands. When it goes far enough, <b>the ground itself curves down too</b>.'); } },
+      { h: 'Only the first second', min: 3, say: 'This is the page that matters most, so take your time. First agree on two things: however fast it goes sideways, it falls 4.9 m in 1 second; and if the ground were flat, it would land exactly after 1 second. Then have students drag to find the spot where it is still 4.9 m above the ground. Once they find it, ask: what happens in the next second? And the one after that? Let students be the ones to say “it never reaches the ground”. The picture is stretched several hundred to a thousand times more vertically than horizontally, so the curve looks extreme, but every number is real.',
+        enter: (W) => { fresh(W); W.page = 'second'; W.d = 3.4; const V = W.V, o = { ...TOP, bend: 1, ice: 1, sea: 0, mt: 1, man: 1, lx: 0.80, ly: 0.24, lw: 0.30 }; if (V.cab > 0.5 || V.lift > 0.5 || V.far > 0.5 || V.lz < -0.5) go(W, o, 2.2); else { W.spinRate = 0; look(W, o, 2.0); } },
+        ui: (ui, W) => { ui.p('Throw it level from 4.9 m up. However fast it goes, it falls 4.9 m in 1 second. If the ground were flat, that is exactly when it would land.'); ui.p('But the ground is curved. Drag the apple left or right to change how far it flies in this one second.'); const e = {}; ui.tasks([{ text: 'Keep it 4.9 m above the ground after 1 second', after: '7.9 km per second', hold: 0.5, test: (w) => Math.abs(w.d - LVL) < 0.06, done: () => e.x.show() }]); e.x = later(ui, 'It fell 4.9 m, and the ground dropped away by 4.9 m too. <b>' + nb('The next second is the same. ') + nb('And the one after that.') + '</b>'); } },
+      { h: `So throw it at ${nb('7.9 km/s')}`, min: 3, say: 'Have students predict where the apple will go, then press “Throw”. When it is almost back, the camera moves in on the summit. Let the whole class wait quietly for it to come round from behind. After that, let students try freely. When it circles close to the ground, all of gravity goes into bending its path: mg = mv²/R, so v = √(gR) ≈ 7.9 km/s. That is the slowest launch from the ground that never comes down, and also the fastest speed of any satellite on a circular orbit. From 8 to 11.1 the loop is stretched. At 11.2 and above it leaves for good. The mountain is drawn as 255 km tall, so a throw from real ground would land much closer. Only look at the pattern: faster means farther. The farther it flies, the faster the animation runs, so go by the times in the text.',
+        enter: (W) => { fresh(W); W.page = 'orbit'; W.got = {}; W.v = 7.9; W.seen = false; W.cine = null; W.back = 0; go(W, { ...PLANET, ...CLOSE }, 1.6); after(W.cabinWait + 3.1, () => { W.follow = true; }); }, leave: (W) => { W.follow = false; W.cine = null; },
+        ui: (ui, W) => { const st = { s: null }, text = (w) => { const s = w.shots[w.shots.length - 1]; if (!s || s.old) return 'Same summit, still no air. Where will it go?'; const T = span(s.q.T); if (s.end !== null) return s.state === 'land' ? `It landed about ${(+km(s.end * O.R)).toLocaleString('en-US')} km away. Try a bit faster.` : 'Still falling…'; if (s.q.e >= 1) return s.state === 'gone' ? 'Gravity never stops pulling on it, but can no longer bring it back.' : 'Farther and farther away…'; if (s.v < 7.95) return s.laps ? `<b>After ${T}, it came back from behind you.</b>` : 'It is falling, and the ground is curving away…'; return s.laps ? `Back again after ${T}. At its farthest it was ${(+km(s.q.other - O.R)).toLocaleString('en-US')} km up.` : s.th > Math.PI ? 'Past the farthest point, it gets closer and closer, faster and faster…' : s.far > 6.5 ? `It left the picture. It will be back, but that takes ${T}.` : 'It gets farther and farther away, slower and slower…'; };
+          ui.live(text); ui.slider({ label: 'Launch speed', min: 6.5, max: 12.5, step: 0.1, value: 7.9, fmt: (v) => `${num(v)} km/s`, on: (v) => { W.v = v; } });
+          ui.buttons([{ text: 'Throw', on: () => { W.follow = true; W.cine = null; W.back = 0; W.ready = false; W.shots = W.shots.filter((s) => s.state !== 'fly' && !(s.state === 'round')); const s = launch(W, Math.round(W.v * 10) / 10), k = O.kind(s.v); s.lap = () => { if (s.laps === 1) { W.got[k] = 1; K.tone(660, 0.5, { type: 'triangle', gain: 0.12, to: 880 }); } }; s.done = () => { W.got[k] = 1; W.ready = true; if (k === 'land') K.sfx.tap(); }; if (k === 'oval') after(3.2, () => { if (W.shots[W.shots.length - 1] === s) W.got.oval = 1; }); } }])[0].classList.add('main');
+          ui.tasks([{ text: 'Send it all the way around, back to you', after: '7.9: once around (orbital speed)', test: (w) => w.got.round, hold: 0.8 }, { text: 'A bit faster. What happens to the circle?', after: 'Faster: a longer loop, but it comes back', test: (w) => w.got.oval }, { text: 'So fast that it never comes back', after: '11.2: gone for good (escape velocity)', test: (w) => w.got.gone }]); } },
+      { h: `What if you switched ${nb('gravity off?')}`, min: 2, say: 'There is only one switch. First ask: with gravity off, will the apple keep circling, fall down or fly away? Most students will say “float away”. Ask them to point which way it will go, then switch it off. It goes in a straight line, in the direction it was moving at that moment. Only two arrows are drawn: velocity and gravity. There is no “centrifugal force” and no forward push, because nothing has to push it to keep it moving. When gravity goes off, the camera pulls back and time slows down so that everyone can see. If you switch gravity back on early, the apple is pulled back. If you wait too long, it is too far away to come back, and the picture starts again with a new one.',
+        enter: (W) => { fresh(W); W.page = 'switch'; W.on = true; W.got = {}; W.slow = 1; W.wide = false; W.fly = newFly(0.35); go(W, { ...PLANET, lz: -0.42, arrows: 1 }, 1.6); after(2.6, () => { W.wide = true; }); },  leave: (W) => { W.on = true; const V = W.V; K.to(V, { arrows: 0 }, 0.3); },
+        ui: (ui, W) => { ui.p('Some people say there is no gravity in space. So let’s really switch it off and see.'); const b = ui.buttons([{ text: 'Switch gravity off', on: () => { W.on = !W.on; if (!W.on) { W.fly.off = W.fly.turn = 0; W.fly.away = W.wide = true; W.fly.tr = W.fly.tr.slice(-120); } } }])[0]; ui.live((w) => { b.textContent = w.on ? 'Switch gravity off' : 'Switch gravity on'; b.disabled = !w.on && w.fly && !(w.fly.off > 0.75); return ''; }).hidden = true; const e = {}; ui.tasks([{ text: 'With gravity off, see where it goes', after: 'Without gravity, it goes straight', hold: 0.3, test: (w) => !w.on && w.fly && w.fly.off > 0.4, done: (w) => { w.got.off = 1; } }, { text: 'Switch gravity back on', after: 'Gravity is back, and the path bends', hold: 0.2, test: (w) => w.on && w.got.off && w.fly && w.fly.away && w.fly.turn > 0.26 }], () => e.x.show()); e.x = later(ui, 'Gravity was there all along. <b>It keeps bending the apple’s path</b>, so the apple never flies away.'); } },
+      { h: 'All the way up to the Moon', min: 2, say: 'Before dragging, ask: farther out, is gravity stronger or weaker? To stay on a circle, does the apple have to go faster or slower? Slower: 7.7 km/s at 400 km, 3.1 for a geostationary satellite and only 1.0 for the Moon. Pause at the geostationary height. Then go all the way to the Moon. This is essentially the comparison Newton made, except that he used one minute for the Moon. An apple falls 4.9 m in one second. The Moon is about 60 times as far from the Earth’s center, so in one second it should fall only 1/3600 of that, about 1.4 mm. Then use the Moon’s 27.3-day lap to work out how far it really falls. The two numbers are almost the same. The Earth is drawn at the size it would really appear from that distance.',
+        enter: (W) => { fresh(W); W.page = 'far'; W.lr = LOWEST; W.got = {}; go(W, { ...PLANET, far: 1, mt: 0, man: 0, lx: 0.80, ly: 0.32, lw: 0.44 }, 2.2); }, leave: (W) => { K.to(W.V, { far: 0 }, 1.2); },
+        ui: (ui, W) => { const stops = [LOWEST, Math.log(O.SYNC / O.R), Math.log(60)], snap = (v) => { const s = stops.find((x) => Math.abs(x - v) < 0.07); return s === undefined ? v : s; }, info = (lr) => { const r = Math.exp(lr) * O.R, f = O.fall(r), g = O.g(r) / O.g(); return { r, f: f >= 1 ? num(f) + ' m' : f >= 0.1 ? num(f * 100, 0) + ' cm' : f >= 0.01 ? num(f * 100) + ' cm' : num(f * 1000) + ' mm', g: g > 0.1 ? `${Math.round(g * 100)}% of ground level` : `1/${Math.round(1 / g) > 1000 ? (Math.round(1 / g / 10) * 10).toLocaleString('en-US') : Math.round(1 / g)} of ground level` }; };
+          ui.slider({ label: 'Height', min: 0, max: 1, step: 0.002, value: 0, fmt: (u) => { const h = Math.exp(snap(K.lerp(stops[0], stops[2], u))) * O.R - O.R; return h < 9500 ? `${(h < 1000 ? 400 + Math.round((h - 401) / 50) * 50 : Math.round(h / 100) * 100).toLocaleString('en-US')} km` : `${(Math.round(h / 1000) * 1000).toLocaleString('en-US')} km`; }, on: (u) => { W.lr = snap(K.lerp(stops[0], stops[2], u)); } });
+          ui.live((w) => { const i = info(w.lr); return `Gravity: <b>${i.g}</b><br>Falls in the first second: <b>${i.f}</b><br>Speed to stay in orbit: <b>${O.vc(i.r).toFixed(1)} km/s</b><br>One lap: <b>${O.period(i.r) > 9e5 ? `about ${Math.round(O.period(i.r) / 86400)} days` : span(O.period(i.r))}</b>`; }); const e = {}; ui.tasks([{ text: 'Find the height where one lap takes one day', after: '36,000 km: geostationary satellites', test: (w) => Math.abs(w.lr - stops[1]) < 0.02 }, { text: 'Push it all the way to the Moon', after: 'The apple has become a moon', hold: 0.8, test: (w) => w.lr > stops[2] - 0.02 }], () => after(1.6, () => { e.u.hidden = true; e.x.hidden = false; ui.reveal(e.x); })); e.u = ui.root.lastElementChild; e.x = ui.p( 'Newton checked this with how far the Moon falls in one minute, and it matched. <b>The gravity that pulls the apple and the gravity that pulls the Moon are one and the same.</b>'); e.x.hidden = true; } },
+      { h: 'Back inside the cabin', min: 3, say: 'Do the comparison first: with the cable tight, let go of the apple, and it drops to the floor. Then slowly let the cable go slack and watch the needle. Now let go of the apple again. A scale measures how hard the person presses on it. When the person and the scale fall together, neither presses on the other, so it reads zero. This is called weightlessness, yet gravity has not weakened at all. When you tighten the cable again the elevator has to brake, so the reading first goes above normal. Remind students that this is an imaginary experiment. Real elevators have several safety systems, and nobody should ever try this.',
+        enter: (W) => { fresh(W); W.page = 'lift'; W.got = {}; W.out = false; W.k = W.eff = W.dial = 1; W.vel = 0; W.lev = 0; W.la = { held: true, x: 0, y: 0, vx: 0, vy: 0, r: 0.2, w: 0 }; const V = W.V; if (V.lift < 0.5) { const wait = leaveCabin(W); after(wait, () => { K.to(V, { shaft: 1, mt: 0, man: 0, far: 0, arrows: 0, moon: 0 }, 0.6, () => { Object.assign(V, { ...CABIN, cab: 0, shaft: 1, lift: 1, li: 2.5 }); K.to(V, { li: 0 }, 1.5); }); }); } else look(W, { ...CABIN, cab: 0, shaft: 1, lift: 1, li: 0 }, 1); },
+        ui: (ui, W) => { const e = {}, p0 = ui.p('Swap the cabin for an imaginary elevator. You stand on a scale. The needle on the wall shows its reading.'); const sl = ui.slider({ label: 'Cable holds', min: 0, max: 1, step: 0.01, value: 1, fmt: (v) => `${Math.round(v * 100)}% of the weight`, on: (v) => { if (!W.out) W.k = v < 0.03 ? 0 : v > 0.97 ? 1 : v; } }), b = ui.buttons([{ text: 'Let go of the apple', on: () => { const a = W.la; if (a.held) { a.held = false; a.floor = false; a.vx = 0.015; a.vy = W.eff < 0.03 ? 0.012 : 0; a.w = 0.25; a.at = W.t; } else a.held = true; } }])[0]; ui.live((w) => { b.textContent = w.la.held ? 'Let go of the apple' : 'Take the apple back'; return ''; }).hidden = true;
+          const free = (w) => !w.la.held && w.la.at !== undefined; ui.tasks([{ text: 'With the cable tight, let go of the apple', after: 'Cable tight: the apple drops to the floor', test: (w) => free(w) && w.la.floor && w.k > 0.5 && w.V.shaft > 0.5 }, { text: 'Let the cable go fully slack, then let go of the apple', after: 'Cable slack: the scale reads 0 and the apple stays by your hand', hold: 1.4, test: (w) => free(w) && !w.la.floor && w.eff < 0.03 && w.lev > 0.4 && w.la.y > 0.4 }], () => after(1.4, () => { e.u.hidden = p0.hidden = true; e.x.hidden = e.b.parentNode.hidden = false; ui.reveal(e.x); })); e.u = ui.root.lastElementChild; e.x = ui.p('You, the scale and the apple fall together, so nothing presses on anything. This is <b>weightlessness</b>. The space station falls the same way, <b>with gravity still at 89% of its strength on the ground.</b>'); e.x.hidden = true;
+          e.b = ui.buttons([{ text: 'Now throw it sideways at 7.7 km/s', on: (w) => { const a = w.la; w.out = true; w.k = 0; sl.set(0); sl.input.parentNode.hidden = true; if (!a.held && a.y < 0.5) { a.held = true; after(1.3, () => { Object.assign(a, { held: false, floor: false, vx: 0.015, vy: 0.012, w: 0.25, at: w.t }); }); } w.spinRate = 1.1; K.to(w.V, { shaft: 0 }, 1.4); e.b.disabled = true; } }])[0]; e.b.parentNode.hidden = true; } },
+      { h: 'Close the picture and think', min: 2, say: 'There is nothing to try out on this page. Students have to use the pictures in their heads. For each question, have them give a neighbor their reasons before choosing. After each answer, the picture shows the result. Question 2 is easy to mix up: it takes more energy to send a satellite higher, yet once it is up there it circles more slowly.',
+        enter: (W) => { fresh(W); W.page = 'quiz'; W.spinRate = 0.35; go(W, { ...SKYV, lz: 1.45, at: 1, pin: 0, u: 0.44, v: 0.70, mt: 0, man: 0, lx: 0.86, ly: 0.30, lw: -0.10, lon: 20, tilt: 12, roll: 20 }, 2.0); W.spinRate = 0.35; }, leave: (W) => { W.prop = null; },
+        ui: (ui, W) => { const show = (k) => () => { W.prop = { k, a: 0, t: 0 }; K.to(W.prop, { a: 1 }, 0.8); }, hide = () => { W.prop = null; }; ui.quizzes([
+          { q: 'An astronaut working outside lets go of a wrench. What does the wrench do?', before: hide, after: show(0), options: [{ t: 'It drops straight down to Earth', why: 'Then the astronaut would drop too. Think again: how fast was the wrench moving before?' }, { t: 'It stays close by, and they orbit together', ok: true, why: 'It is as high and as fast as the astronaut. They fall together, so it stays right there.' }, { t: 'It slows to a stop and falls behind', why: 'There is almost no air up there to slow it down. Think again: how fast was it moving before?' }] },
+          { q: 'The station moves to a slightly lower circular orbit. How does its speed compare with before?', before: hide, after: show(1), options: [{ t: 'Slower', why: 'Lower down, gravity is stronger and would pull it in. Think again: which was faster, the apple near the ground or the one as far as the Moon?' }, { t: 'The same', why: 'Gravity changes with height, so the speed has to change too. Think again: does it go up or down?' }, { t: 'Faster', ok: true, why: 'Lower down, gravity is stronger, so you must go faster to stay in orbit. The lower one always gets ahead.' }] },
+          { q: 'Suppose the Moon suddenly stopped and no longer moved forward. What would happen next?', before: hide, after: show(2), options: [{ t: 'It would stay where it is', why: 'Gravity is still pulling. What is gone is the forward speed. Think again.' }, { t: 'It would fall straight to Earth', ok: true, why: 'The Moon is falling all the time anyway. It just moves forward fast enough to miss the Earth every time.' }, { t: 'It would fly away from Earth', why: 'It would only fly away if gravity were switched off. This time gravity is still there. What is gone is the forward speed. Think again.' }] }]); } },
+      { h: 'Tell it to someone', min: 2, say: 'Ask two or three students to explain in their own words: why doesn’t the Moon fall down? The listeners may only ask “why?” You want to hear two things: it is always falling, and the ground is always curving away. Then go back to the votes in the corner of the board. Do the bottle experiment outdoors with a bowl underneath. Stand on level ground to let go, and don’t climb on anything. As the bottle falls, the water falls with it and no longer presses on the hole, so it stops flowing. Film it in slow motion on a phone to see it best.',
+        enter: (W) => { fresh(W); W.page = 'end'; W.raise = 1; W.spinRate = 0; go(W, { ...TOP, u: 0.34, v: 0.60, dusk: 1, moon: 1, lx: -0.62, ly: 0.06, lw: 0.30 }, 2.4); }, leave: (W) => { W.raise = 0; K.to(W.V, { moon: 0 }, 0.3); },
+        ui: (ui) => { const g = K.mem('why'), a = ui.p(`The Moon is always falling. But it moves forward fast enough, and the ground keeps curving away, so it <b>never lands</b>.`), b = ui.p('The same goes for the space station, and for the apple inside it.'), d = g == null ? null : ui.p(g === 2 ? 'You had it right from the start. Now you can say why.' : `Your first guess was “${GUESS[g]}”. What would you say now?`, 'sub'), btn = ui.buttons([{ text: 'Try a small experiment', on: () => { [a, b, d, btn.parentNode].forEach((x) => { if (x) x.hidden = true; }); ui.p('Make a small hole in the side of a plastic bottle, fill it with water and leave the cap off. Water runs out of the hole.'); ui.p('Go outside and put a bowl on the ground. Stand on level ground, hold the bottle up high, let go and let it drop into the bowl.'); ui.p('Watch the hole. While the bottle is falling, does water still run out?'); } }])[0]; }, free: true },
+    ],
+  });
+
+  K.handle({ label: 'Apple, the arrow keys push it', at: (W) => { const g = W.gc || { x: 0, y: 0, r: 100 }; return { x: g.x + W.a.x * g.r, y: g.y + W.a.y * g.r }; }, r: (W) => (W.gc ? W.gc.r * 0.29 : 40), on: (W) => W.V.cab > 0.5 && W.V.cz < 0.6, start: (W) => { W.hold = true; W.hist = []; }, move: (x, y, W) => { const g = W.gc, s = K.S.safe, X = K.clamp((K.clamp(x, s.x + g.r * 0.2, s.x + s.w - g.r * 0.2) - g.x) / g.r, -9, 9), Y = (K.clamp(y, s.y + g.r * 0.2, s.y + s.h - g.r * 0.2) - g.y) / g.r; W.hist.push([W.t, X, Y]); if (W.hist.length > 6) W.hist.shift(); W.a.x = X; W.a.y = Y; }, end: (W) => { W.hold = false; W.moved = true; const h = W.hist, a = h[0], b = h[h.length - 1], d = b ? Math.max(0.05, W.t - a[0]) : 1; let vx = b ? (b[1] - a[1]) / d : 0.02, vy = b ? (b[2] - a[2]) / d : -0.01; const v = Math.hypot(vx, vy), k = Math.min(v, 0.55) / (v || 1); W.a.vx = vx * k + 0.012; W.a.vy = vy * k - 0.008; W.a.w = 0.15 + vx * 0.5; }, key: (dx, dy, W) => { W.moved = true; W.a.vx += dx * 0.12; W.a.vy += dy * 0.12; } });
+  const sl = K.handle({ label: 'Apple in the slingshot: left and right arrow keys pull it back, Enter lets go', at: (W) => { const r = W.rg, p = W.sling || { x: restX(W, K.S), y: 0 }; return r ? { x: r.L0.x + p.x, y: r.L0.y + p.y } : { x: 0, y: 0 }; }, r: (W) => Math.max(30, K.S.rem * 1.1), on: (W) => W.page === 'sling' && W.ready && W.V.bend < 0.05, start: (W) => { K.stop(W.sling || {}); W.sling = { x: restX(W, K.S), y: 0 }; }, move: (x, y, W, S) => { const r = W.rg, M = pullMax(W, S); if (!W.sling) return; W.sling.x = K.clamp(x - r.L0.x, -M, 0); W.sling.y = K.clamp(y - r.L0.y, -M * 0.45, M * 0.45); }, end: (W) => release(W, K.S), key: (dx, dy, W, S) => { const M = pullMax(W, S); W.sling = W.sling || { x: restX(W, S), y: 0 }; W.sling.x = K.clamp(W.sling.x + (dx || dy) * M * 0.08, -M, 0); } });
+  sl.b.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && K.W.sling) { e.preventDefault(); e.stopPropagation(); release(K.W, K.S); } });
+  K.handle({ label: 'The apple one second later, left and right arrow keys change how far it flies', at: (W) => { const g = W.g1 || { ax: 0, flat: 0 }; return { x: g.ax, y: g.flat }; }, r: () => Math.max(30, K.S.rem * 1.25), on: (W) => W.page === 'second' && W.V.bend > 0.98, move: (x, y, W) => { const d = K.clamp((x - W.g1.x0) / W.g1.kx, 0.6, 10.4); W.d = Math.abs(d - LVL) < 0.12 ? LVL : d; }, key: (dx, dy, W) => { const d = K.clamp(W.d + (dx || dy) * 0.2, 0.6, 10.4); W.d = Math.abs(d - LVL) < 0.11 && Math.abs(W.d - LVL) > 0.01 ? LVL : d; } });
+})();
+</script>
+</body>
+</html>

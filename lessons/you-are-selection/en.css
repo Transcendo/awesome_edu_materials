@@ -1,0 +1,2 @@
+/* 两行英文的高度，讲台不跳 */
+#panel p.two { min-height: 2.9em; }

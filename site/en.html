@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Huangran Classroom: three lessons in English</title>
+<meta name="description" content="Be the bird that eats the moths. Stretch a block of iron into a boat. Throw an apple into orbit. Free, open-source lessons that run in one HTML file.">
+<meta property="og:title" content="Some things you only get once your own hands have done them">
+<meta property="og:description" content="Be the bird that eats the moths. Stretch a block of iron into a boat. Throw an apple into orbit.">
+<meta property="og:image" content="https://transcendo.github.io/awesome_edu_materials/docs/images/hero-en.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1b2352">
+<style>
+:root { --ink: #fbf3e4; --ink2: #d6d0e4; --lamp: #ffdf9e; color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--ink); font: 18px/1.55 Charter, "Bitstream Charter", Cambria, Georgia, "Noto Serif", serif; background: #43262f linear-gradient(#1b2352 0, #3b3b7c 18%, #6a5592 38%, #8f6290 58%, #5b3546 86%, #43262f 100%) no-repeat; }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; } h1, h2, p, ul { margin: 0; font-weight: 400; }
+:focus-visible { outline: 3px solid var(--lamp); outline-offset: 5px; }
+.wrap { width: min(1240px, 100% - 3rem); margin: 0 auto; }
+nav { display: flex; flex-wrap: wrap; gap: 0 1.6rem; padding-top: 1rem; color: var(--ink2); } nav b { font-weight: 400; margin-right: auto; padding: .6rem 0; } nav a { text-decoration: none; padding: .6rem 0; } nav a:hover { color: #fff; }
+h1 { margin-top: clamp(2rem, 7vh, 5rem); font-size: clamp(2.3rem, 5.2vw, 4.2rem); line-height: 1.08; max-width: 15em; text-wrap: balance; }
+.lead { margin: 1.3rem 0 clamp(2.2rem, 6vh, 4rem); font-size: 1.22rem; max-width: 36em; color: #efe7e6; }
+.rooms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.4rem; }
+.room { display: block; text-decoration: none; }
+.win { display: block; border: 9px solid #9a93ad; border-top-color: #726c90; border-left-color: #857ea0; border-bottom-color: #b8abb9; box-shadow: 0 0 0 5px #2b2a52, 0 16px 26px -10px rgba(14, 12, 38, .7); overflow: hidden; background: #1a1838; }
+.win img { display: block; width: 100%; height: auto; transition: transform .9s cubic-bezier(.2, .7, .2, 1); } .room:hover img { transform: scale(1.04); }
+.room h2 { text-wrap: balance; margin-top: 1.3rem; font-size: 1.55rem; line-height: 1.2; } .room:hover h2 { color: var(--lamp); } .room p { margin-top: .45rem; } .room small { display: block; margin-top: .5rem; font-size: .95rem; color: var(--ink2); }
+.facts { list-style: none; padding: 0; margin: 4.5rem 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem 2.4rem; } .facts b { display: block; font-weight: 400; font-size: 1.2rem; color: var(--lamp); margin-bottom: .15rem; }
+footer { margin: 4rem auto 0; padding: 1.4rem 0 2.4rem; border-top: 1px solid rgba(251, 243, 228, .25); color: var(--ink2); font-size: 1rem; } footer p + p { margin-top: .6rem; }
+@media (max-width: 820px) { body { font-size: 17px; } .rooms, .facts { grid-template-columns: 1fr; } .facts { margin-top: 3.2rem; } }
+@media (prefers-reduced-motion: reduce) { .win img { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><b>Huangran Classroom</b><a href="https://github.com/Transcendo/awesome_edu_materials">GitHub</a><a href="../index.html" lang="zh-CN" hreflang="zh-CN">中文</a></nav>
+<h1>Some things you only get once your own hands have done them</h1>
+<p class="lead">Three lessons you can play through on your own or teach from the front of a room. Nothing to install and no account.</p>
+<main class="rooms">
+{{rooms}}
+</main>
+<ul class="facts">
+<li><b>Computed, not recorded</b>The inheritance, the buoyancy and the orbits are calculated live, so they respond to whatever you try.</li>
+<li><b>One file each</b>Every lesson is a single HTML file under {{kb}} KB, with no libraries and no network calls. Save it and it works offline.</li>
+<li><b>Notes for teachers</b>In a lesson, press T or tap the notes icon for what to ask, what to wait for and where students get stuck.</li>
+</ul>
+<footer>
+<p>These were translated by AI from a larger set of lessons in Chinese, which were made by people and AI together. The formulas and calculations are checked by automated tests. No real class has used them yet, and no subject teacher has gone through them line by line. If something is wrong, please <a href="https://github.com/Transcendo/awesome_edu_materials/issues">open an issue</a>.</p>
+<p>Code is MIT. Lesson content is CC BY 4.0.</p>
+</footer>
+</div>
+</body>
+</html>

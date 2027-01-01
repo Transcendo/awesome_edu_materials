@@ -1,0 +1,383 @@
+# 英文对照表，用法见 tools/en.mjs。改了中文要来这里改英文，然后 node tools/en.mjs you-are-selection
+< 你吃的多是深色的，它们从 ${a} 只变成 ${b} 只。道理一样，下面看示例。
+> You ate mostly dark moths, so they went from ${a} down to ${b}. It works the same way. Here is an example.
+< 你吃的时候没怎么挑颜色，这一群变黑是碰巧。下面看一份示例。
+> You weren’t really picking by color, so this group turned darker by luck. Here is an example.
+< 你这一群变化不大，深色从 ${a} 只到 ${b} 只。下面看一份示例。
+> Your group barely changed: dark moths went from ${a} to ${b}. Here is an example.
+< 前面没有吃，这里用一份示例。
+> You skipped the hunt, so here is an example.
+< 乱吃
+> at random
+< 看着吃
+> by sight
+< 深色蛾占多少
+> Share of dark moths
+< 第 1 代
+> Gen 1
+< 第 10 代
+> Gen 10
+< 首次抓到深色
+> first dark one
+< 深色约 98%
+> about 98% dark
+< 深色 12%
+> 12% dark
+< 这里抓到第一只深色的
+> First dark moth caught here
+< 100 只里约 98 只深色
+> About 98 in 100 are dark
+< 100 只里 12 只深色
+> 12 in 100 are dark
+< 曼彻斯特，煤烟熏黑
+> Manchester, sooty
+< 曼彻斯特，树干被煤烟熏黑
+> Manchester, trees black with soot
+< 剑桥，空气变干净
+> Cambridge, clean air
+< 剑桥，空气已经变干净
+> Cambridge, the air is clean again
+< 深色 1%
+> 1% dark
+< 100 只里只剩 1 只
+> Only 1 in 100 is dark
+< 深色多少？
+> How many?
+< 100 只里几只深色？
+> How many in 100 are dark?
+< 你猜 ${n}%
+> You say ${n}%
+< 你猜 ${n} 只
+> You say ${n}
+< 桦尺蛾
+> MOTHS
+< 不想被吃，一代代把自己变黑了
+> They turned dark so as not to be eaten
+< 待在黑树皮上染黑了，又传给孩子
+> Bark stained them and they passed it on
+< 黑树皮让它们发生了变黑的突变
+> Black bark made their genes mutate to dark
+< 本来有黑有白，黑的留下的后代更多
+> Some were always dark and had more young
+< 几只
+> A few
+< 十来只
+> Ten to twenty
+< 二十多只
+> More than twenty
+< 这就是你吃过的 5 代。
+> These are the 5 generations you hunted. 
+< 这 5 代，都是另一只鸟吃的。
+> Another bird hunted all 5 of these generations. 
+< 这 5 代里，你吃了 ${n} 代，其余是另一只鸟吃的。
+> You hunted ${n} of these 5 generations, another bird the rest. 
+< 你是一只饿了的鸟
+> You are a hungry bird
+< 天刚亮，树干上停着 30 只蛾。<br>点一下，吃掉一只。
+> Dawn. 30 moths are resting on this tree trunk.<br>Tap one to eat it.
+< 请一个学生上来吃，其他人只看不提示，尤其别说“点白的”。时间限制是模拟的一部分：鸟也没工夫慢慢找，不是比谁手快。吃完问一句：你是怎么挑的？多数人会说“没挑，看见哪只点哪只”。把这句话写在黑板角上，第 5 页要用。
+> Ask one student to come up and eat while everyone else just watches, with no hints. Above all, nobody should say “go for the white ones”. The time limit is part of the model: a bird can’t search all morning either. It is not a race. Afterwards ask: how did you choose? Most will say “I didn’t. I tapped whichever one I saw.” Write that sentence in a corner of the board. You will need it on page 5.
+< 从第一口算起，你只有 ${SEC} 秒。
+> You have ${SEC} seconds, starting with your first bite.
+< 重来一次
+> Start over
+< 时间到，一只也没抓到。
+> Time’s up. You didn’t catch a single one.
+< ${n >= Moths.FULL ? `吃下 ${n} 只，饱了。` : `你吃到 ${n} 只。`}剩下的，今晚产卵。
+> ${n >= Moths.FULL ? `You ate ${n}. You are full.` : `You ate ${n}.`} The ones you missed lay their eggs tonight.
+< 再吃几代，会怎么样？
+> Keep eating. What happens?
+< 一共吃 5 代。每吃完一代先问：这次好找吗？多数班会越吃越费劲，让学生自己把“怎么变难了”说出来，先别解释。手快的学生每代都能吃饱，看他用的秒数。班里累了就按“让另一只鸟替我吃”。掀开之前一定要让全班报一个数，再揭晓。误翻了页也不要紧，翻回来接着吃。
+> There are 5 generations. After each one, first ask: were they easy to find this time? Most classes find it harder and harder. Let students say in their own words how it got harder, and don’t explain yet. Quick students eat their fill every time, so look at how many seconds they needed. If the class gets tired, press “Let another bird eat”. Before the reveal, make the whole class commit to a number. If you turn the page by accident, just come back and carry on.
+< 没被吃掉的蛾，夜里产卵，随后死去。<br>下一代停在它们附近。
+> Moths that were not eaten lay eggs at night, then die.<br>The next generation settles close by.
+< 、
+> , 
+< 第 1 代你没动手，是另一只鸟吃的。
+> You sat out generation 1, so another bird ate instead. 
+< <span class="c">你吃到 ${n(you)} 只，</span><span class="c">用了 ${you.map((g) => g.sec).join('、')} 秒。</span>
+> <span class="c">You ate: ${n(you)}.</span> <span class="c">Seconds taken: ${you.map((g) => g.sec).join(', ')}.</span> 
+< <span class="c">另一只鸟吃到 ${n(bird)} 只。</span>
+> <span class="c">Another bird ate: ${n(bird)}.</span>
+< 等下一代
+> Next generation
+< 让另一只鸟替我吃
+> Let another bird eat
+< 凭感觉说，现在树上还剩几只？
+> Gut feeling: how many moths are left on the tree now?
+< 你说“${LEFT[W.felt]}”。
+> You said “${LEFT[W.felt].toLowerCase()}”. 
+< ${say}数一数。
+> ${say}Let’s count.
+< ${say}数一数，<b>${alive(now(W.rec)).length} 只</b>。每一代都有 30 只，没吃到的全在这儿。
+> ${say}Count them: <b>${alive(now(W.rec)).length}</b>. Every generation has 30. These are all the ones nobody caught.
+< 放回树皮上
+> Put them back on the bark
+< 再掀开一次
+> Lift them off again
+< 蛾怎么变得难找了？
+> Why did they get harder to find?
+< 先让学生确认看到了什么：第 1 代浅的多，第 5 代深的多。再让每个人选一个，同桌说一分钟理由，举手统计四项人数，写在黑板角上。前三个都是很常见的想法，不要在这里判对错。
+> First make sure everyone sees what happened: generation 1 is mostly pale, generation 5 is mostly dark. Then everyone picks one answer and spends a minute telling a neighbor why. Count hands for all four and write the numbers in a corner of the board. The first three are all very common ideas. Don’t say who is right yet.
+< 左边是第 1 代，右边是第 5 代。<br>
+> Left: generation 1. Right: generation 5.<br>
+< 中间发生了什么？先猜一个，待会儿查。
+> What happened in between? Take a guess.
+< 哪只蛾变过颜色？
+> Did any moth change color?
+< 这是整节课最要紧的一页。让猜“变黑了”“染黑了”的同学上来当侦探，想点哪只点哪只，点到服气为止；再点一下空白处，回到全部 150 只。引导他们看两件事：每一只从羽化到最后一天颜色没变；被划掉的那些，线到它们就断了。最后一定要按“全查一遍”，结论在那之后才出现。会有学生说：桦尺蛾的幼虫会随树枝变色。这是真的，但那是幼虫，而且变了也不改基因；成虫的翅膀长好以后，颜色就定了。
+> This is the page that matters most. Invite students who guessed “turned dark” or “stained” to come up and play detective. Let them tap any moth they like until they are convinced. Tapping an empty spot goes back to all 150. Point out two things: every moth keeps the same color from the day it emerges to its last day, and where a moth is crossed out, its line stops. Finish with “Check all 150 moths”, because the conclusion only appears after that. Someone may say that peppered moth caterpillars change color to match twigs. That is true, but those are caterpillars, and the change does not touch their genes. Once an adult’s wings have formed, its color is fixed.
+< 这是示例里的 5 代。<br>
+> These are the 5 generations from the example.<br>
+< 一共 150 只，划掉的被吃掉了。
+> Crossed out means eaten.
+< 点一只被划掉的，它有孩子吗
+> Tap a crossed-out moth. Any young?
+< 点一只活下来的，看它一家
+> Tap a survivor. Meet its family
+< 把 150 只全查一遍
+> Check all 150
+< 一只一只对过去：羽化那天，和死去那天。
+> Going through them one by one: the day each emerged, and the day it died.
+< 一只也没有。变的是<b>一代代蛾里，深色和浅色各占多少</b>。
+> Not one. What changed is <b>how many were dark and how many were pale</b>, from one generation to the next.
+< 点一只，看看它的一生。
+> Tap a moth to see its whole life.
+< 深色
+> dark
+< 浅色
+> pale
+< 第 ${m.gen} 代的一只。羽化时是${c}，到死还是${c}。
+> Generation ${m.gen}: ${c} when it emerged, ${c} when it died. 
+< 被吃掉了，没有后代。
+> It was eaten and left no young.
+< 活了下来。
+> It was not eaten.
+< 活了下来，留下 ${n} 个孩子。
+> It was not eaten and left ${n} offspring.
+< 活了下来，但没留下孩子。
+> It was not eaten, but left no young.
+< 150 只，全查一遍
+> Check all 150 moths
+< 要是闭着眼睛乱吃呢？
+> What if the bird ate blindfolded?
+< 先猜再按：同一代吃掉的只数一样，只是不看颜色，深色还会越来越多吗？跑一次常常也有升有降，容易误会，所以要多跑几十群再看。细线一条是一群，粗线是 40 群的平均。细心的学生会发现，乱吃的那些群平均也会从 30% 挪到 36% 左右：这是因为起始的 Ss 偏少，随机交配一代就补上了，和鸟没有关系。最后把第 1 页那句“没挑”拿回来问：你没存心挑，为什么结果和闭着眼睛吃不一样？
+> Guess first, then press. Just as many are eaten in each generation, only without looking at color. Will dark moths still take over? A single run often drifts up or down too, which is misleading, so run dozens of groups before you judge. Each thin line is one group and the thick line is the average of 40. Careful students may notice that the average of the random groups jumps from 30% to about 36% after one generation. That is because there are too few Ss moths at the start, and one round of random mating evens it out. After that it wanders by luck. The bird has nothing to do with it. Finally, bring back “I didn’t choose” from page 1: you were not choosing on purpose, so why did it turn out differently from eating blindfolded?
+< 重新来一群。每一代吃掉的只数，和看着吃的鸟一样，只是不看颜色，碰到哪只吃哪只。深色还会越来越多吗？
+> A fresh group. This bird eats just as many as one that hunts by sight, but it ignores color and takes whatever it bumps into. Will dark moths still take over?
+< 看着吃的 40 群，深色变多的有 <b>${up(h.see)} 群</b>。乱吃的有多有少，那是运气。
+> Hunted by sight, dark moths increased in <b>${up(h.see)}</b> of 40 groups. Hunted at random, some go up and some go down. That is luck.
+< 砖红色的线，是看着吃的。
+> The brick-red lines are hunted by sight.
+< 40 群里，深色变多的 ${up(h.blind)} 群，变少的 ${dn(h.blind)} 群${eq ? `，没变的 ${eq} 群` : ''}。粗线是它们的平均。
+> In 40 groups, dark moths went up in ${up(h.blind)} and down in ${dn(h.blind)}${eq ? `, with no change in ${eq}` : ''}. The thick line is the average.
+< 一条线就是一群蛾。
+> Each line is one group of moths.
+< 这一群的深色蛾，10 代里从 9 只变成 ${n} 只。只看一群，说明不了什么。
+> In this group, dark moths went from 9 to ${n} in 10 generations. One group on its own proves nothing.
+< 一列是一代，深色的摞在下面。
+> Each column is one generation. The dark ones are stacked at the bottom.
+< 乱吃 10 代
+> Eat at random, 10 generations
+< 再这样吃 40 群
+> Same again with 40 groups
+< 换成看着吃，也 40 群
+> Now 40 groups hunted by sight
+< 有些差别能遗传，带着它更容易活下来、留下更多后代，它就一代比一代多。这就是<b class="w">自然选择</b>。
+> Some differences are inherited. If one of them helps those who have it survive and leave more young, it becomes more common over the generations. That is <b class="w">natural selection</b>.
+< 把浅色的全吃光呢？
+> What if you eat every pale one?
+< 先让学生报“会”或“不会”，再按。看到两只深色的蛾生出浅色的孩子时停下来，请学生用 S 和 s 写出这对父母。结论是：鸟只看得见颜色，隐性的 s 躲在 Ss 里，一次吃不干净。最后一行是第 3 节“基因频率”的内容，班里没学到就跳过。教材探究用的是每年加减 10% 的算法，第 2、3、4 年 S 是 22.9%、26.0%、29.3%，和这里随机抽的数不会一样。
+> Have students say “yes” or “no” before you press. When two dark moths turn out to have pale young, stop and ask someone to write out the parents using S and s. The point: the bird only sees color, and the recessive s hides inside Ss, so one round of eating cannot clear it out. The last line is about allele frequency. If your class has not met that yet, skip it. A common version of this activity in Chinese classes adds 10% to the dark moths and removes 10% of the pale ones each year, which gives S as 22.9%, 26.0% and 29.3% in years 2, 3 and 4. The random draws here will not match those numbers.
+< 重新来一群。这一回，把浅色的<b>一只不剩</b>全吃掉。下一代还会有浅色的蛾吗？
+> A fresh group. This time, eat <b>every last</b> pale moth. Will there be pale moths in the next generation?
+< 不会，浅色从此没有了
+> No, pale is gone for good
+< 会，还会再冒出来
+> Yes, they will turn up again
+< 全吃掉，看下一代
+> Eat them all, then look
+< 又冒出 <b>${n} 只</b>浅色的。可它们的父母，全是深色。
+> <b>${n}</b> pale ${n === 1 ? 'moth has' : 'moths have'} turned up again. Yet all of their parents were dark.
+< 这回一只浅的也没有。看看基因：s 已经一个不剩，再也生不出浅色的了。
+> Not one pale moth this time. Look at the genes: there is no s left, so no pale moth can ever be born here again.
+< 这一代碰巧一只浅的也没有。看看它们的基因，s 还在吗？
+> By luck, there are no pale moths this time. Look at their genes. Is s still there?
+< 看看基因
+> See the genes
+< 再吃光一代
+> Eat the pale ones again
+< 现在全是 SS，藏着的 s 也没了。
+> Now they are all SS. The hidden s is gone too.
+< 深色蛾有两种：SS 和 Ss。鸟看得见颜色，看不见藏在里面的 <b>s</b>。
+> Dark moths come in two kinds: SS and Ss. The bird can see color. It can’t see the <b>s</b> hidden inside.
+< 延伸：这一代深色蛾占 ${pct(Moths.share(k))}，可在所有的 S 和 s 里，S 只占 ${pct(Moths.freq(k))}。这叫 S 的基因频率。
+> Going further: ${pct(Moths.share(k))} of this generation is dark, but of all its S and s alleles, only ${pct(Moths.freq(k))} are S. That is called the allele frequency of S.
+< 树皮又变浅了
+> The bark turns pale again
+< 强调一句：真实世界里，树皮变浅花了几十年，这里只是快放。树皮一换，先别点，让学生说说看见了什么。刚才留下来的“赢家”，现在成了最显眼的早餐，所以适应是相对的：这一句到这里就已经成立，后面吃不吃都行。起初浅色的没几只，头几代回来得慢，可以让另一只鸟连着吃 10 代；有的群 s 太少，10 代也回不来，页面会说明，并给一个“换一群”。如果 s 已经丢光，那是真的回不去：选择只能从现有的差别里挑，造不出新的差别。
+> Stress this: in the real world it took decades for the bark to turn pale. Here it is sped up. When the bark changes, don’t tap yet. Let students say what they see. The “winners” from before are now the easiest breakfast on the tree, so adaptation is relative. That point is already made here, whether or not you go on hunting. There are only a few pale moths at first, so the comeback is slow for several generations. You can let another bird hunt for 10 generations in a row. In some groups s is so rare that 10 generations are not enough. The page will say so and offer a new group. If s has been lost completely, there really is no way back: selection can only pick from differences that exist. It can’t make new ones.
+< 后来烧煤少了，空气变干净，地衣又长了回来。真实世界里，这花了<b>几十年</b>。
+> Later, people burned less coal, the air cleared and the lichen grew back. In the real world this took <b>decades</b>.
+< 让树皮变浅
+> Let the bark turn pale
+< 刚才最难找的，现在一眼就看见。树皮黑，深色是好伪装；树皮浅，它成了靶子。适应是<b class="w">相对的</b>。
+> The ones that were hardest to find now stand out at a glance. On black bark, dark is good camouflage. On pale bark, it makes you a target. Adaptation is <b class="w">relative</b>.
+< 浅色的蛾：${n > 5 ? `${a[0]} 只，${n - 1} 代以后 <b>${a[n - 1]} 只</b>` : a.join('、') + ' 只'}。
+> Pale moths: ${n > 5 ? `${a[0]}, then <b>${a[n - 1]}</b> after ${n - 1} generations` : a.join(', ')}. 
+< 浅色又多起来了。
+> Pale is on the rise again.
+< 剩下的 s 太少，要两个 s 碰到一起，才出一只浅色的。
+> There is very little s left. It takes two of them together to make one pale moth.
+< 才过了${n === 2 ? '一' : '几'}代，再吃几代看看。
+> That is only ${n === 2 ? 'one generation' : 'a few generations'}. Keep eating and see.
+< 这一群里，s 已经一个不剩。没有这种差别，怎么吃也回不到浅色。选择只能在<b>已有的差别</b>里挑。
+> This group has no s left at all. Without that difference, no amount of eating will bring pale back. Selection can only pick from <b>differences that already exist</b>.
+< 你吃到 ${h.got.length} 只，${d === h.got.length ? '全是深色的' : d ? `${d} 只深色，${h.got.length - d} 只浅色` : '全是浅色的'}。
+> You ate ${h.got.length}: ${d === h.got.length ? 'all dark' : d ? `${d} dark, ${h.got.length - d} pale` : 'all pale'}. 
+< 你一只也没抓到。
+> You didn’t catch any. 
+< 吃一代
+> Hunt one generation
+< 让另一只鸟吃 10 代
+> Let another bird hunt 10
+< 换一群
+> New group
+< 换一群还有 s 的蛾
+> New group that still has s
+< 这件事真的发生过
+> This really happened
+< 这一页的数字都有出处，点开“关于这节课”能看到。请学生先猜再翻：拖动滑块，盖在 2007 年那一格上的纸片会跟着变。可以追问：照这个走势，再过几年会怎样？这个预测靠什么前提？（树皮一直干净，鸟一直在吃，没有深色的蛾从别处飞来。）29 只和 21 只差得不算大，可是天天这么差、年年这么差，几年下来就很明显。课本上树干的并排照片是摆拍的示意图，不等于造假；Majerus 用六年、4864 只蛾另做了一次大得多的实验，结论仍然是显眼的被吃得更多。
+> Every number on this page has a source. Open “About this lesson” to see them. Have students guess before you reveal: as you drag the slider, the paper covering the 2007 square changes with it. You could then ask: if this goes on, what happens a few years later? What does that prediction depend on? (The bark stays clean, birds keep eating, and no dark moths fly in from elsewhere.) 29 and 21 are not far apart, but the same gap day after day and year after year adds up fast. The side-by-side photos in textbooks were staged as illustrations. That does not make them fraud. Majerus ran a new, much larger experiment over six years with 4,864 moths, and the conclusion held: more of the moths that stood out were taken.
+< 这种蛾叫<b class="w">桦尺蛾</b>。记录本上，2001 年剑桥还有 12% 是深色的。六年以后呢？先拖一个数，再翻开。
+> This is the <b class="w">peppered moth</b>. In the notebook, 12% were still dark in Cambridge in 2001. What about six years later? Drag to guess, then turn over the paper.
+< 2007 年，100 只里深色的
+> Dark moths per 100 in 2007
+<  只
+> 
+< 翻开记录
+> Show the record
+< 只剩 <b>1 只</b>。
+> Only <b>1</b> in 100.
+< 只剩 1 只，你猜中了。
+> Only 1 in 100. You got it.
+< 只剩 <b>1 只</b>。你猜的是 ${g} 只。
+> Only <b>1</b> in 100. You guessed ${g}.
+< 也是在剑桥，研究者 Majerus 用六年放飞了 4864 只蛾。到了上午，深色的每 100 只有 29 只不见了，浅色的每 100 只有 21 只，推定是被吃了。其中约四分之一，他亲眼看见是鸟吃的。
+> Also in Cambridge, Michael Majerus released 4,864 moths over six years. Of every 100, 29 dark ones but only 21 pale ones were gone by mid-morning, presumed eaten. He watched birds take about a quarter of them.
+< 合上记录本，想一想
+> Close the notebook and think
+< 这一页没有蛾可点，要靠刚才想明白的东西。第一题先问：用药以前，有没有耐药的细菌？第二题让学生先把句子写在纸上，再看选项。“伸长了再传给孩子”和前面“染黑了再传给孩子”是同一个毛病。长颈鹿的脖子到底为什么长，科学家还在争论，这里只改句子的道理。
+> There are no moths to tap here. Students have to use what they just worked out. For question 1, first ask: were there resistant bacteria before the drug was used? For question 2, have students write their own sentence on paper before looking at the options. “It stretched, and the young inherited that” makes the same mistake as “it got stained, and passed it on”. Scientists still argue about why giraffes really have long necks. Here we are only fixing the logic of the sentence.
+< 抗生素用久了，耐药菌为什么变多？
+> After long use of an antibiotic, resistant bacteria become common. Why?
+< 细菌为了活命，练出了耐药的本事
+> Bacteria trained themselves to survive it
+< 细菌和蛾一样，不会因为有需要就改自己。挨不住药的，当场就死了。
+> Bacteria don’t change because they need to. The ones that can’t take the drug die on the spot.
+< 少数本来就耐药，活下来留了后代
+> A few were already resistant and multiplied
+< 药和鸟一样，只管筛。差别早就在那儿，筛过以后，耐药的占得越来越多。
+> Like the bird, the drug only sorts. Resistant ones were there already, and now they make up a bigger share.
+< 抗生素让细菌朝着耐药的方向突变
+> It steered mutations toward resistance
+< 突变碰巧发生，不朝着哪个方向。黑树皮没有把蛾变黑，药也没有把细菌变得耐药。
+> Mutations happen by chance. They don’t aim anywhere. The drug did not make any of the bacteria resistant.
+< 改病句：“长颈鹿为了吃到高处的叶子，脖子越来越长。”
+> Fix this sentence: “Giraffes’ necks got longer and longer so that they could reach high leaves.”
+< 天天伸脖子，伸长了，再传给孩子
+> They stretched, got longer and passed it on
+< 150 只蛾里，没有一只是活着的时候变的。练出来的长短，也写不进传给孩子的基因。
+> Of 150 moths, not one changed during its life. A length gained by practice is not written into the genes a parent passes on.
+< 高处的叶子，让长颈鹿变异出了长脖子
+> High leaves gave them a long-neck mutation
+< 叶子和树皮一样，改不了基因。树皮再黑，照样生出浅色的蛾。
+> Leaves are like bark: they can’t rewrite genes. However black the bark was, pale moths kept being born.
+< 本来有长有短，长的留下的后代更多
+> Some had longer necks and left more young
+< 先有差别，再有筛选，说的是一代代里谁变多了，不是哪一只变长了。
+> First there are differences, then there is sorting. It is about which kind became more common over generations, not about any one giraffe growing longer.
+< 讲给一个人听
+> Tell it to someone
+< 请学生不用“为了”“努力”“学会”这些词，把整件事讲一遍，再回头看黑板角上的投票。撒纸片的活动用旧报纸就能做：每次给 10 秒，三轮以后，白纸片会明显变少。
+> Ask students to explain the whole thing without the words “in order to”, “try” or “learn”. Then go back to the votes in the corner of the board. The paper game works with old newspaper: give 10 seconds a round, and after three rounds the white pieces will have clearly dwindled.
+< 没有一只蛾变过颜色。变的是比例：<b>显眼的先被吃掉，留下的后代少</b>。
+> No moth ever changed color. What changed was the mix: <b>the ones that stood out were eaten first and left fewer young</b>.
+< 你一开始就是这么猜的。现在你拿得出证据了。
+> That was your guess from the start. Now you have the evidence.
+< 你一开始猜的是“${GUESS[g]}”。现在怎么说？
+> Your first guess was “${GUESS[g]}”. What would you say now?
+< 找个人玩一次：报纸和白纸各剪 20 张小片，撒在报纸上，限时捡走 20 张。剩下的每张添一张同样的，再撒一次。
+> Play it with someone: cut 20 small pieces of newspaper and 20 of white paper. Scatter them on a sheet of newspaper and pick up 20 against the clock. For each piece left, add another just like it. Then scatter them again.
+< 还有 ${SP.list.filter((q) => !q.out && q.lift > 0.5).length} 只
+> ${SP.list.filter((q) => !q.out && q.lift > 0.5).length} left
+< 浅树皮，第 ${rec.gens.length} 代${W.back.eg ? '（示例）' : ''}
+> Pale bark, generation ${rec.gens.length}${W.back.eg ? ' (example)' : ''}
+< 第 ${rec.gens.length} 代
+> Generation ${rec.gens.length}
+< 点树皮，开始找
+> Tap the bark to start
+< 点一只蛾
+> Tap a moth
+< 还能找 ${sec} 秒
+> ${sec} s left
+< 第 ${k + 1} 代，深色 ${darks(W.show.gens[k].pop)} 只
+> Gen ${k + 1}: ${darks(W.show.gens[k].pop)} dark
+< ${k + 1} 代，深色 ${d}
+> Gen ${k + 1}: ${d} dark
+< 第 ${k + 1} 代
+> Gen ${k + 1}
+< 深色 ${d}
+> ${d} dark
+< 死去那天
+> Died
+< 被吃那天
+> Eaten
+< 羽化那天
+> Emerged
+< 查了 ${W.scan.done ? 150 : n} 只，变过颜色的：0 只
+> Checked ${W.scan.done ? 150 : n}. Changed color: 0
+< 上一代
+> Parents
+< 下一代
+> Young
+< 鸟眼：方向键挪动，回车啄一下
+> Bird’s eye: arrow keys move it, Enter pecks
+< 方向键在蛾之间挪动，回车看它的一生
+> Arrow keys move between moths, Enter shows a moth’s life
+< 适合高中生物必修2，讲自然选择与适应的形成（人教版第6章第2节）时用。对应课标次位概念 4.2 里关于可遗传变异、生存和繁殖优势、优势性状个体比例增加的要求。S 的基因频率属于第3节，页面上标了“延伸”，没学到可以跳过。需要先学过显性、隐性和杂合子。
+> For high school biology (ages 15 to 17), when you teach natural selection and how adaptations arise. It was written for the Chinese Biology Compulsory 2 course, standard 4.2: heritable variation, advantages in survival and reproduction, and how the share of individuals with an advantage grows. The allele frequency of S belongs to a later section, so it is marked “Going further” and can be skipped. Students should already know dominant, recessive and heterozygous.
+< 真实的变黑和变浅都花了几十年，这里几分钟就过完 5 代、10 代。
+> In reality, turning dark and turning pale each took decades. Here, 5 or 10 generations pass in a few minutes.
+< 一群只有 30 只，每代都补回 30 只。真实的种群大得多，运气的影响小得多。
+> A group has only 30 moths and is topped up to 30 every generation. Real populations are far larger, and luck matters far less in them.
+< 每一代里，父母产卵后就死去，两代不混在一起。活下来的随机配对，没有外来的蛾，也没有新的突变。
+> In every generation the parents lay eggs and die, so generations never mix. Survivors pair at random. No moths arrive from elsewhere and no new mutations appear.
+< 没有分雌雄，一只蛾可以和好几只配对。
+> There are no males and females here, and one moth can pair with several others.
+< 中间的卵、幼虫和蛹没有画，一代就是真实的一年左右。
+> Eggs, caterpillars and pupae are not shown. One generation stands for about one real year.
+< 真实的桦尺蛾除了深色和浅色，还有中间型。这里只取一对基因：S（深色）对 s（浅色）完全显性。
+> Besides dark and pale, real peppered moths also have in-between forms. Here there is just one pair of alleles: S (dark) is completely dominant over s (pale).
+< 起始的 10% SS、20% Ss、70% ss 取自课本探究常用的设定。这个起点里 Ss 偏少，所以就算乱吃，随机交配一代以后深色也会从 30% 左右挪到 36% 左右，这和鸟没有关系。
+> The starting mix of 10% SS, 20% Ss and 70% ss comes from an activity common in Chinese textbooks. It has too few Ss, so even if birds eat at random, one generation of random mating moves dark moths from about 30% to about 36%. Birds have nothing to do with that.
+< 课本探究让深色每年多一成、浅色每年少一成，不另算交配。这里是真的一只只抽基因，所以数字和课本算出来的不一样。
+> The textbook activity adds a tenth to the dark moths and removes a tenth of the pale ones each year, and does not model mating. Here genes really are drawn one moth at a time, so the numbers differ from the textbook.
+< “另一只鸟”只看明暗差：每看一眼，差得越大越容易发现。明暗的数是从这节课的画面上量出来的，不是野外测的。
+> “Another bird” only looks at contrast: at every glance, the bigger the difference in brightness, the more likely it is to spot the moth. The brightness values were measured from the pictures in this lesson, not in the field.
+< 为了好找，蛾都停在树干正面。野外的桦尺蛾更多停在树枝上，也有不少停在树干上。
+> To make the moths easier to find, they all rest on the front of the trunk. In the wild, most peppered moths rest on branches, though quite a few do rest on trunks.
+< 除了鸟吃，没有画出别的死因。蛾能留下多少后代，也不只看有没有被吃。
+> Being eaten by birds is the only cause of death shown. How many young a moth leaves also depends on more than whether it gets eaten.
+< 剑桥 2001 年 12%、2007 年 1% 的深色比例，放飞 4864 只蛾的六年实验（日出 4 小时后，浅色 4522 只里有 963 只、深色 342 只里有 100 只不见了，推定被吃；其中约 26% 看到是被鸟吃的）和野生蛾停在哪儿：Cook 等，2012，Biology Letters，doi.org/10.1098/rsbl.2011.1136。百分数由原表的只数算出。
+> Shares of dark moths in Cambridge, 12% in 2001 and 1% in 2007; the six-year experiment that released 4,864 moths (four hours after sunrise, 963 of 4,522 pale ones and 100 of 342 dark ones were gone and presumed eaten; about 26% of those were seen being eaten by birds); and where wild moths rest: Cook et al., 2012, Biology Letters, doi.org/10.1098/rsbl.2011.1136. The percentages were calculated from the counts in the original table.
+< 1848 年曼彻斯特首次抓到活的深色蛾（更早有一件 1811 年以前的标本）、1895 年约 98%：维基百科英文版 Peppered moth evolution 词条。
+> First live dark moth caught in Manchester in 1848 (an older specimen dates from before 1811), and about 98% dark in 1895: Wikipedia, Peppered moth evolution.
+< 深色来自一次碰巧的突变，估计发生在 1819 年前后，比第一次被记录早：van’t Hof 等，2016，Nature，doi.org/10.1038/nature17951。
+> The dark form comes from a single chance mutation, estimated to have happened around 1819, before the 1848 record: van’t Hof et al., 2016, Nature, doi.org/10.1038/nature17951.
+< 桦尺蛾的幼虫会随树枝变色（教师备注里提到）：Eacock 等，2019，Communications Biology，doi.org/10.1038/s42003-019-0502-7。
+> Peppered moth caterpillars change color to match twigs (mentioned in the teacher notes): Eacock et al., 2019, Communications Biology, doi.org/10.1038/s42003-019-0502-7.
+< “为了……所以变成……”这类想法为什么常见：Evolution: Education and Outreach 综述，2020，doi.org/10.1186/s12052-019-0116-z。
+> Why thinking “it changed in order to…” is so common: a review in Evolution: Education and Outreach, 2020, doi.org/10.1186/s12052-019-0116-z.
+< 课本探究的起始比例和逐年算法：多份公开的必修2课件；第 2、3、4 年 S 为 22.9%、26.0%、29.3% 由本课的程序重算过。没有对照教材原书。
+> Starting mix and yearly method of the textbook activity: several public slide decks for the Chinese course. We recalculated S in years 2, 3 and 4 (22.9%, 26.0%, 29.3%) with this lesson’s own code. We did not check them against the textbook itself.

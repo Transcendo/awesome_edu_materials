@@ -1,0 +1,11 @@
+/* 英文版的补充：换成书籍字体，字略小、行略紧，因为同一句话英文要长出一半 */
+:root { --kai: FACE; }
+h1 { font-size: 1.72rem; line-height: 1.16; letter-spacing: 0; margin-bottom: .6rem; }
+#panel, #note { overflow-wrap: break-word; }
+#panel p { font-size: .98rem; line-height: 1.45; margin-bottom: .55rem; }
+#panel p.sub { font-size: .84rem; line-height: 1.42; }
+.pick { font-size: .94rem; line-height: 1.28; padding: .42rem .8rem; margin-bottom: .36rem; }
+.tasks li { font-size: .95rem; line-height: 1.36; padding: .24rem 0; }
+@media (orientation: portrait) { h1 { font-size: 1.4rem; margin-bottom: .35rem; } #panel p { font-size: .96rem; line-height: 1.42; margin-bottom: .45rem; } #panel p.sub { font-size: .87rem; } .pick { font-size: .95rem; padding: .42rem .8rem; margin-bottom: .32rem; } .tasks li { font-size: .96rem; padding: .2rem 0; } }
+@media (orientation: landscape) and (max-height: 500px) { h1 { font-size: 1.25rem; margin-bottom: .25rem; } #panel p { font-size: .95rem; line-height: 1.32; margin-bottom: .3rem; } #panel p.sub { font-size: .88rem; line-height: 1.3; } .pick { font-size: .92rem; padding: .2rem .7rem; margin-bottom: .25rem; line-height: 1.2; } .tasks li { font-size: .94rem; line-height: 1.28; padding: .1rem 0; } }
+#bar .name { line-height: 1.25; }
