@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { load } from '../../tools/model.mjs';
+const M = load(import.meta.url, 'Snail'), eq = assert.equal;
+test('“山”的图：走远、停住、回家，每个时刻只有一个距离', () => { eq(M.at(M.HILL, 3)[0], 45); eq(M.at(M.HILL, 5)[0], 45); eq(M.at(M.HILL, 10)[0], 0); eq(M.twins(M.HILL), -1); assert.ok(M.steep(M.HILL) <= M.MAX + 1e-6); });
+test('圈和往回拐的线：有的时刻两三个距离', () => { eq(M.at(M.RING, 5).length, 2); assert.ok(M.twins(M.RING) > 0); eq(M.at(M.BACK, 5).length, 3); assert.ok(M.twins(M.BACK) > 0); eq(M.at(M.BACK, 1).length, 1); });
+test('竖着的线：一个时刻两个距离', () => { assert.ok(M.twins([[0, 0], [4, 10], [4, 50], [10, 50]]) > 0); });
+test('拖着走：不会超过最快的快慢，也不会冲过头', () => { eq(M.chase(0, 60, 0.1), 3); eq(M.chase(20, 21, 0.1), 21); eq(M.chase(20, 0, 0.1), 17); });
+test('离目标差多少', () => { eq(M.off(M.HILL, M.HILL), 0); assert.ok(M.off([[0, 0], [10, 0]], M.HILL) > 25); });
+test('第 7 页：起笔收笔差半分钟、手抖一点也算对；只画半截不算', () => { const s = M.story([[0.5, 4], [3.1, 33], [7.1, 27], [9.5, 3]]); assert.ok(s.a && s.b && s.c && s.one); assert.ok(!M.story([[0, 0], [3, 30], [6, 30]]).c); });
+test('第 7 页的故事，照着画就能通过；画反了过不了', () => { const s = M.story([[0, 0], [3, 30], [7, 30], [10, 0]]); assert.ok(s.a && s.b && s.c && s.one); const z = M.story([[0, 30], [3, 0], [7, 0], [10, 30]]); assert.ok(!z.a && !z.b && !z.c); });
+test('课里的快慢', () => { eq(30 / 10, 3); eq(50 / 5, 10); eq(45 / 3, 15); });

@@ -1,0 +1,19 @@
+{
+  "id": "level-boats",
+  "title": "两条船，一根平线",
+  "question": "方程里的“=”，到底是什么意思？",
+  "stage": "初中",
+  "grade": "七年级",
+  "subject": "数学",
+  "minutes": 26,
+  "order": 27,
+  "themeColor": "#8f2a24",
+  "curriculum": "义务教育数学课程标准（2022年版）第四学段“数与代数”：理解等式的基本性质，能解一元一次方程（我们自己的理解）",
+  "about": {
+    "fit": "适合七年级上“等式的性质”和“解一元一次方程”，五年级学简易方程时也能用前五页。只讲一件事：“=”是说两边一样重；两边做同样的事，还是一样重。",
+    "simplified": ["两条船完全一样，船舷是直的，所以每多一份重量，船就多沉一样多。真的船身有弧度，不会这么均匀。", "船沉得比真的明显，才看得清。", "同一页里的小象都一样重，石头也都一样重。石头算 1 份，小象的重量用“几块石头”来表示。", "曹冲称象的故事里，用来比的是“物”，书上没有说是石头。这里用石头，是照后来流传的讲法。"],
+    "sources": ["“置象大船之上，而刻其水痕所至，称物以载之，则校可知矣”：见《三国志·魏书·邓哀王冲传》。这个故事是不是真有其事，历史学者有不同看法。", "许多初中生把“=”理解成“算出答案”，而理解成“两边相等”的学生更会解方程：见 Knuth、Stephens、McNeil、Alibali（2006），Does Understanding the Equal Sign Matter?，Journal for Research in Mathematics Education。", "两边的重量、船的深浅都由 model.js 算出，并有测试。"]
+  },
+  "cover": { "page": 6, "js": "0", "run": 1 },
+  "en": { "title": "Two boats, one level line", "question": "What does the equals sign in an equation actually mean?" }
+}

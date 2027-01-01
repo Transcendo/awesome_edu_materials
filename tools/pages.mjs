@@ -28,16 +28,24 @@ export const family = (id) => {
 const where = (m) => `${m.stage}${m.subject}，${m.grade}`, size = (id) => (statSync(path.join(root, 'lessons', id, 'index.html')).size / 1048576).toFixed(1);
 const cover = (id, w = '') => `<img src="lessons/${id}/cover.jpg" width="1280" height="760" loading="lazy" alt=""${w}>`;
 const pick = (label, list) => `<div class="pick" role="group" aria-label="${label}">${['全部', ...list].map((s, i) => `<button type="button" aria-pressed="${!i}" data-v="${i ? s : ''}">${s}</button>`).join('')}</div>`;
-const TABS = [['teachers', '老师'], ['kids', '孩子'], ['parents', '爸妈'], ['more', '别处的好东西']];
+const THREADS = has('site/threads.json') ? JSON.parse(read('site/threads.json')) : [];
+const TABS = [['map', '课程地图'], ['teachers', '老师'], ['kids', '孩子'], ['parents', '爸妈'], ['more', '别处<span class="w">的好东西</span>']];
 
 /* ---------- 页头的剪影 ---------- */
 const desk = (s) => `<svg class="scene" viewBox="0 0 520 210" aria-hidden="true">${s}</svg>`;
 const SCENE = {
+  map: desk(`<path d="M0 206C90 190 120 150 190 158S300 206 370 150 420 70 520 60" fill="none" stroke="#c99a4f" stroke-width="26"/><path d="M0 206C90 190 120 150 190 158S300 206 370 150 420 70 520 60" fill="none" stroke="#f7eedb" stroke-width="2.5" stroke-dasharray="12 11"/><g fill="#c8673f">${[[96, 172], [232, 166], [366, 142], [466, 62]].map(([x, y]) => `<path d="M${x - 2} ${y - 62}h4v62h-4z" fill="#1b1a3d"/><path d="M${x + 2} ${y - 62}h38l10 10-10 10H${x + 2}z"/>`).join('')}</g><g style="color:#1b1a3d">${kid(160, 160, 1.15, { ra: [26, -56], la: [-14, -30], lean: 4 })}${kid(300, 190, 1.05, { girl: true, la: [-12, -28], ra: [20, -48], l: [-10, -3], r: [10, 0] })}</g>`),
   teachers: desk(`<path d="M120 18h300v116H120z" fill="#2f4a45"/><path d="M120 18h300v116H120z" fill="none" stroke="#a8795a" stroke-width="7"/><g fill="none" stroke="#e9e2cf" stroke-width="3" stroke-linecap="round"><circle cx="232" cy="76" r="33"/><path d="M232 76h33M232 76l23-23"/><path d="M292 60h92M292 80h70M292 100h80"/></g><g style="color:#1b1a3d">${kid(164, 204, 1.55, { ra: [28, -52], la: [-14, -22], lean: 4 })}${kid(330, 226, 1.0, { la: [-13, -72], ra: [10, -28] })}${kid(384, 226, 1.0, { girl: true })}${kid(440, 226, 1.0, { ra: [12, -74], la: [-10, -28] })}</g>`),
   kids: desk(`<g style="color:#1b1a3d"><path d="M0 206h520" stroke="currentColor" stroke-width="8"/><path d="M96 116h92v90H96zM196 150h60v56h-60z" fill="#5a3a50"/>${kid(140, 116, 1.12, { ra: [26, -58], la: [-15, -34], lean: 5 })}${kid(300, 204, 1.12, { girl: true, la: [-24, -52], ra: [14, -30], lean: -4 })}${kid(420, 204, 1.0, { ra: [17, -60], la: [-15, -58] })}<path d="M437 144l17-78" stroke="currentColor" stroke-width="2"/><path d="M454 66l-20-14 16-28 20 14z" fill="#c8673f"/><path d="M168 48l46-20" stroke="currentColor" stroke-width="9"/></g>`),
   parents: desk(`<path d="M260 0v40" stroke="#1b1a3d" stroke-width="3"/><path d="M222 72q38-60 76 0z" fill="#c8673f"/><path d="M222 72h76l62 74H160z" fill="#ffdf9e" opacity=".22"/><g style="color:#1b1a3d">${kid(262, 180, 1.25, { la: [-20, -34], ra: [20, -50] })}${kid(122, 212, 1.7, { ra: [24, -40], la: [14, -34], lean: 5 })}${kid(402, 212, 1.62, { girl: true, la: [-26, -42], ra: [-12, -34], lean: -5 })}</g><path d="M160 146h200v66H160z" fill="#8c4a45"/><path d="M152 140h216v9H152z" fill="#c07b6d"/><g fill="#f7eedb"><path d="M196 130h36l-7 10h-22zM292 130h36l-7 10h-22z"/></g><circle cx="289" cy="112" r="8" fill="#e0803e"/>`),
   more: desk(`<g fill="#4a3558"><path d="M60 20h400v8H60zM60 104h400v8H60zM60 188h400v8H60z"/></g>${[[76, 44, '#8c3b22'], [98, 58, '#2f4a45'], [122, 50, '#c99a4f'], [148, 62, '#43507f'], [214, 46, '#a96b89'], [238, 60, '#2f4a45'], [330, 54, '#c8673f'], [356, 62, '#43507f'], [380, 48, '#c99a4f']].map(([x, h, c]) => `<path d="M${x} ${104 - h}h18v${h}h-18z" fill="${c}"/>`).join('')}${[[80, 60, '#43507f'], [106, 48, '#c8673f'], [190, 62, '#c99a4f'], [214, 52, '#8c3b22'], [238, 58, '#2f4a45'], [400, 56, '#a96b89'], [424, 62, '#8c3b22']].map(([x, h, c]) => `<path d="M${x} ${188 - h}h18v${h}h-18z" fill="${c}"/>`).join('')}<circle cx="318" cy="156" r="24" fill="#5b86a3"/><path d="M318 180v8M302 188h32" stroke="#1b1a3d" stroke-width="5"/><path d="M296 144q22 14 46 4" fill="none" stroke="#dbe6e4" stroke-width="3"/>`),
 };
+
+/* ---------- 课程地图 ---------- */
+const map = () => { const on = THREADS.flatMap((t) => t.steps.map((s) => s.id)), lost = all.filter((id) => !on.includes(id)), bad = on.filter((id, i) => !metas[id] || on.indexOf(id) !== i); if (lost.length || bad.length) throw new Error(`site/threads.json 要和上线的课一一对上。缺：${lost.join()}；多或重复：${bad.join()}`);
+  return { title: '课程地图', h: '一节接一节，走成一条路', lead: '单独上一节也行。顺着路走，前一节看懂的，多半能帮到后一节。', body: THREADS.map((t) => `
+<section class="paper road" id="${t.id}"><h2>${esc(t.name)}</h2><p class="ask">${esc(t.line)}</p><p>${esc(t.why)}</p><ol>${t.steps.map((s) => { const m = metas[s.id]; return `<li><a class="pic" href="lessons/${s.id}/index.html#home">${cover(s.id)}</a><div><h3><a href="lessons/${s.id}/index.html#home">${esc(m.title)}</a></h3><p class="meta">${esc(where(m))}，${m.minutes} 分钟</p><p>${esc(s.get)}</p></div></li>`; }).join('')}</ol></section>`).join('') + `
+<section class="paper"><h2>怎么用这张图</h2><p>孩子卡在哪一站，就往回走一站看看，问题多半在那里。年级只是参考，走得快慢都不要紧。</p><p class="fine">这几条路是我们自己排的，不是官方教学顺序。</p></section>` }; };
 
 /* ---------- 老师 ---------- */
 const teachers = () => {
@@ -96,6 +104,6 @@ const page = async (name, p) => {
   writeFileSync(path.join(root, `${name}.html`), html); console.log(`${name}.html  ${(Buffer.byteLength(html) / 1024).toFixed(0)} KB`);
 };
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  await page('teachers', teachers()); await page('kids', kids()); await page('parents', parents());
+  await page('map', map()); await page('teachers', teachers()); await page('kids', kids()); await page('parents', parents());
   if (RES) { await page('more', more()); writeFileSync(path.join(root, 'docs/好资源.md'), md()); }
 }

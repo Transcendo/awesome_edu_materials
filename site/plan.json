@@ -24,6 +24,9 @@
       "stage": "初中",
       "floor": "二楼",
       "rooms": [
+        "level-boats",
+        "snail-line",
+        "rewind-the-tram",
         "teach-a-machine",
         "pythagoras",
         "why-ships-float",
@@ -36,6 +39,8 @@
       "stage": "小学",
       "floor": "一楼",
       "rooms": [
+        "haws-on-a-stick",
+        "cut-the-field",
         "moon-phases",
         "circle-area",
         "maple-bridge",
@@ -141,6 +146,26 @@
     "three-arrows": {
       "title": "三支箭赢来的，几十个伶人丢了",
       "subject": "语文"
+    },
+    "haws-on-a-stick": {
+      "title": "拆一串，才够卖",
+      "subject": "数学"
+    },
+    "cut-the-field": {
+      "title": "一刀切下去，就好算了",
+      "subject": "数学"
+    },
+    "rewind-the-tram": {
+      "title": "倒着放的电车",
+      "subject": "数学"
+    },
+    "level-boats": {
+      "title": "两条船，一根平线",
+      "subject": "数学"
+    },
+    "snail-line": {
+      "title": "蜗牛画的线",
+      "subject": "数学"
     }
   }
 }

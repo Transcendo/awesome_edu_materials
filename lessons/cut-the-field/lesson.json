@@ -1,0 +1,19 @@
+{
+  "id": "cut-the-field",
+  "title": "一刀切下去，就好算了",
+  "question": "23 × 14 一下子算不出来。把田切成几块，为什么就会算了？",
+  "stage": "小学",
+  "grade": "四年级",
+  "subject": "数学",
+  "minutes": 23,
+  "order": 25,
+  "themeColor": "#f6efdf",
+  "curriculum": "义务教育数学课程标准（2022年版）第二学段“数与运算”：两位数乘两位数的算理，探索并理解运算律（我们自己的理解）",
+  "about": {
+    "fit": "适合小学三年级下“两位数乘两位数”和四年级“乘法分配律”，先会一位数乘两位数。只讲一件事：一块田怎么切，总数都不变；切好以后，每一块都要算到。",
+    "simplified": ["真的田不会一行一列这么整齐，每格也不会正好一棵。", "“整十最好算”只是多数人的习惯，不是规定。第 7 页没有标准答案。"],
+    "sources": ["用长方形的行和列来理解两位数乘法，把它拆成几个小长方形再相加，是研究者普遍推荐的做法：见 PhET 的 Area Model Multiplication 教师指南，以及 2025 年 RCML 会议论文集里关于五年级学生部分积推理的研究。", "每一块的棵数都由 model.js 算出，并有测试。"]
+  },
+  "cover": { "page": 3, "js": "K.W.vx=20;K.W.hy=10;K.W.got=[true,false,false,true]", "run": 2 },
+  "en": { "title": "One cut makes it easy", "question": "You can't recall 23 × 14. Why does cutting the field into pieces let you work it out?" }
+}

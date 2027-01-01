@@ -52,3 +52,10 @@ footer { color: #cdb9b6; font-size: .95rem; padding: .8rem 0 2.5rem; } footer a 
 }
 @media (prefers-reduced-motion: reduce) { .odd .pic img { transition: none; } }
 @media print { header nav, .pick, .get, footer, .scene { display: none; } body, .paper { background: #fff; box-shadow: none; } header { background: none; color: #000; } }
+@media (max-width: 420px) { nav { justify-content: space-between; gap: 0 .5rem; } nav .home { margin-right: 0; } nav .w { display: none; } }
+/* 课程地图：一站接一站 */
+.road ol { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); grid-gap: 1.6rem 1.4rem; counter-reset: stop; }
+.road li { position: relative; margin: 0; counter-increment: stop; } .road .pic { display: block; } .road .pic img { display: block; width: 100%; height: auto; }
+.road li::before { content: counter(stop); position: absolute; z-index: 1; left: .5rem; top: .5rem; width: 2rem; height: 2rem; line-height: 2rem; text-align: center; border-radius: 50%; background: #2b3270; color: #fff; }
+#alone li::before { display: none; } .road h3 { margin: .6rem 0 .1rem; } .road li p { margin: .1rem 0; }
+@media (max-width: 560px) { .road ol { display: block; } .road li { display: flex; margin-bottom: 1rem; } .road .pic { flex: 0 0 42%; margin-right: .9rem; } .road h3 { margin-top: 0; } }

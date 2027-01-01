@@ -3,7 +3,7 @@ import { writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { launch } from './cdp.mjs';
 import { root } from './build.mjs';
-const names = (process.argv[2] || 'index,teachers,kids,parents,more').split(',').filter((n) => existsSync(path.join(root, n + '.html'))), b = await launch(), bad = []; mkdirSync(path.join(root, '.shots'), { recursive: true });
+const names = (process.argv[2] || 'index,map,teachers,kids,parents,more').split(',').filter((n) => existsSync(path.join(root, n + '.html'))), b = await launch(), bad = []; mkdirSync(path.join(root, '.shots'), { recursive: true });
 await Promise.all([[1440, 900, 1], [390, 844, 2]].map(async ([w, h, dpr]) => { for (const n of names) {
   const p = await b.page({ width: w, height: h, dpr, touch: w < 700 }), say = (m) => bad.push(`${n} ${w}  ${m}`); await p.goto('file://' + path.join(root, n + '.html')); await p.eval('document.querySelectorAll("img").forEach(i=>i.loading="eager");document.fonts.ready.then(()=>new Promise(r=>setTimeout(r,500)))');
   writeFileSync(path.join(root, '.shots', `page-${n}-${w}-top.jpg`), await p.shot());

@@ -1,0 +1,19 @@
+{
+  "id": "haws-on-a-stick",
+  "title": "拆一串，才够卖",
+  "question": "摊上有 32 颗山楂，卖掉 15 颗。2 减 5 不够减，怎么办？",
+  "stage": "小学",
+  "grade": "一、二年级",
+  "subject": "数学",
+  "minutes": 21,
+  "order": 24,
+  "themeColor": "#cfe3df",
+  "curriculum": "义务教育数学课程标准（2022年版）第一学段“数与运算”：认识数位和计数单位，理解加减法的算理（我们自己的理解）",
+  "about": {
+    "fit": "适合“两位数退位减法”第一课，有的教材放在一年级下，有的放在二年级。先会 20 以内的加减法。只讲一件事：十颗和一串可以来回换，换的时候总数不变。",
+    "simplified": ["这里每串都正好 10 颗。真的糖葫芦一串几颗不一定。", "真的山楂有大有小，穿好还要裹糖，这里没有画。", "山楂拆下来再穿、穿好再拆，是为了看清算法，真的摊主不会这样卖。"],
+    "sources": ["“不管上下，用大的减小的”是退位减法里很常见、也很顽固的一种错：见 Vermeulen、Béguin、Scheltens、Eggen（2020）在 Frontiers in Education 上的论文，文中追溯到 Brown 与 VanLehn（1980）、Resnick（1982）。", "每一步的串数、颗数都由 model.js 算出，并有测试。"]
+  },
+  "cover": { "page": 4, "js": "K.W.set(3,2,15)", "run": 2 },
+  "en": { "title": "Break a stick to make the sale", "question": "You have 32 candied haws and sell 15. You cannot take 5 from 2. What now?" }
+}

@@ -1,0 +1,51 @@
+[
+  { "id": "number", "name": "数的路", "line": "从一串山楂，走到一条曲线", "why": "先学会把十个捆成一个，再学会切开、反过来、两边一起动，最后让数自己动起来。卡住了，就往回走一站。",
+    "steps": [
+      { "id": "haws-on-a-stick", "get": "十个换一个，总数不变" },
+      { "id": "equal-shares", "get": "一个也能再分，分得越多，每份越少" },
+      { "id": "cut-the-field", "get": "大的切成小的，一块都不能漏" },
+      { "id": "rewind-the-tram", "get": "数有了方向，反过来再反过来" },
+      { "id": "level-boats", "get": "不知道的数，也能两边一起动" },
+      { "id": "snail-line", "get": "一个数跟着另一个数变，画出来就是线" },
+      { "id": "zoom-until-straight", "get": "弯的线，放大了看是直的" }
+    ] },
+  { "id": "shape", "name": "形的路", "line": "拆开，拼上，面积没变", "why": "面积公式不用背。把图形拆开，换个样子拼上，自己就看出来了。",
+    "steps": [
+      { "id": "circle-area", "get": "圆拆开，拼成长方形" },
+      { "id": "pythagoras", "get": "两块小正方形，正好装满大的" }
+    ] },
+  { "id": "sky", "name": "看天看地", "line": "从月亮，看到自己脚下", "why": "换一个地方站，同一样东西就变了样子。先学会换位置看，再问是什么在推着它动。",
+    "steps": [
+      { "id": "moon-phases", "get": "月亮没变，是看它的角度变了" },
+      { "id": "mountain-on-paper", "get": "从正上方看，一座山变成一圈圈线" },
+      { "id": "throw-to-orbit", "get": "掉下来，和绕着转，是一回事" },
+      { "id": "wind-turns-back", "get": "冷热不一样，风就有了方向" }
+    ] },
+  { "id": "unseen", "name": "看不见的东西在干活", "line": "电、振动、水的托力、停不下来的分子", "why": "眼睛看不见，就想办法让它露出来：灯亮不亮，弦快不快，船沉多深，颜色变不变。",
+    "steps": [
+      { "id": "light-the-bulb", "get": "路要通成一个圈" },
+      { "id": "high-and-low", "get": "动得快，声音就高" },
+      { "id": "why-ships-float", "get": "排开多少水，就托起多重" },
+      { "id": "restless-balance", "get": "看着不动，其实两边都在动" }
+    ] },
+  { "id": "evidence", "name": "不轻信", "line": "机器说的、大家说的，怎么判断", "why": "机器会出错，印象也会骗人。先知道机器怎么学，再学会拿数来问它；最后把自己也放进去试一次。",
+    "steps": [
+      { "id": "teach-a-machine", "get": "给它看什么，它就学成什么" },
+      { "id": "red-light-apples", "get": "少见的坏事，报警多半是假的" },
+      { "id": "you-are-selection", "get": "没有人想改变，也会变" }
+    ] },
+  { "id": "words", "name": "听见古人说话", "line": "从一首诗，到一篇史论", "why": "先听见一个睡不着的夜晚，再看清一桌人的座位，然后跟着一个人走十九年、六百里，最后听人把兴亡讲出道理。",
+    "steps": [
+      { "id": "maple-bridge", "get": "二十八个字里的一夜" },
+      { "id": "banquet-seats", "get": "座位先把话说了" },
+      { "id": "nineteen-years", "get": "一个人怎么守住" },
+      { "id": "six-hundred-li", "get": "一个国怎么丢掉" },
+      { "id": "nine-states", "get": "讲事实，再讲道理" },
+      { "id": "three-arrows", "get": "几百字，说透一场兴亡" }
+    ] },
+  { "id": "alone", "name": "还在找伙伴的课", "line": "这两节，前后的课还没做", "why": "英语和历史各只有一节，还连不成路。您想先看到哪一节，可以告诉我们。",
+    "steps": [
+      { "id": "lost-my-key", "get": "英语：事情过去了，影响还在" },
+      { "id": "movable-type", "get": "历史：字能拆下来再用" }
+    ] }
+]

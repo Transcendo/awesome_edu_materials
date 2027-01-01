@@ -1,0 +1,15 @@
+/* 剪纸：浅底深字，讲台像一张贴上去的米色纸 */
+:root { --bg: #cfe3df; --ink: #2e2a33; --ink2: #5f5a62; --line: rgba(46, 42, 51, .28); --accent: #b3261e; --on-accent: #fff8ea; --sheet: #fbf3e1; --ok: #2f7d6b; }
+#panel .in { background: #fbf3e1; padding: .9rem 1.3rem .6rem; box-shadow: 0 .3rem .7rem rgba(70, 50, 40, .22); clip-path: none; border-radius: .25rem; }
+h1 { font-size: 1.75rem; margin-bottom: .5rem; } .tasks { margin: 0 0 .4rem; }
+.pick, .go { border-radius: .3rem; background: #fffaf0; } .go.on { background: var(--ink); color: #fffaf0; } .go.main { background: var(--accent); }
+.pick.on { background: var(--accent); } .pick.yes { background: var(--ok); color: #fffaf0; } .pick.no { background: transparent; }
+#nav .go, #nav .prev { background: #fffaf0; } #nav .go.main { background: var(--accent); }
+#tags span { font-size: 1.05rem; }
+.col { display: inline-grid; grid-template-columns: 1.1em 1.3em 1.3em; font-size: 1.8rem; line-height: 1.2; text-align: center; margin: 0 0 .5rem; position: relative; } .col > span { min-height: 1.25em; } .col .r { border-top: .07em solid currentColor; } .col .dot { position: relative; } .col .dot::before { content: ''; position: absolute; left: 50%; top: -.02em; width: .22em; height: .22em; margin-left: -.11em; border-radius: 50%; background: var(--accent); } .col small { font-size: 1rem; color: var(--ink2); line-height: 1.5; display: block; } .col .ch { color: var(--accent); }
+@media (orientation: portrait) { #panel .in { background: none; box-shadow: none; padding: .2rem 0; } .col { font-size: 1.5rem; } h1 { font-size: 1.45rem; } }
+@media (orientation: landscape) and (max-height: 480px) { #panel .in { padding: .6rem .8rem; } h1 { font-size: 1.3rem; } .col { font-size: 1.3rem; } }
+
+/* 末页：四个操作并成一行 */
+.slim { display: flex; flex-wrap: nowrap; } .slim { margin-right: 0; } .slim .go { flex: 1 1 0; min-width: 0; padding: 0 .1rem; white-space: nowrap; margin-right: .5rem; } .slim .go:last-child { margin-right: 0; }
+.col small { white-space: nowrap; } @media (orientation: portrait) { .col small { font-size: .82rem; } }

@@ -1,0 +1,9 @@
+/* 一本方格作业本，蓝色圆珠笔写的 */
+:root { --bg: #fbf9f0; --ink: #1f3f9a; --ink2: #5b6a9c; --line: rgba(31, 63, 154, .4); --accent: #cf3a34; --on-accent: #fffdf5; --sheet: #fbf9f0; --ok: #2f8a57; }
+h1 { font-size: 2rem; } #panel b { text-decoration: underline; text-decoration-thickness: .07em; text-underline-offset: .18em; }
+.pick, .go { border-radius: 1.4rem .6rem 1.2rem .5rem / .6rem 1.3rem .5rem 1.2rem; border-width: .11rem; border-color: var(--ink); background: rgba(251, 249, 240, .8); } .pick.no { border-color: var(--line); } .go.main { background: var(--accent); } .pick.on { background: var(--accent); } .pick.yes { color: #fffdf5; background: var(--ok); } .go.on { background: var(--ink); }
+#tags span { font-size: 1rem; color: #1f3f9a; }
+@media (orientation: portrait) { h1 { font-size: 1.5rem; } #panel { border-top: .1rem solid rgba(31, 63, 154, .35); border-radius: 0; } .row .go { padding: 0 1rem; } }
+@media (orientation: landscape) and (max-height: 480px) { h1 { font-size: 1.35rem; } }
+.sl { display: flex; align-items: center; } .sl span { flex: 0 0 52%; padding-right: .8rem; }
+@media (orientation: portrait), (max-height: 480px) { .sl { margin: 0; } .tasks li:not(.ok) ~ li:not(.ok), .tasks li.ok:not(:last-child) { display: none; } }

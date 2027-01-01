@@ -1,0 +1,19 @@
+{
+  "id": "snail-line",
+  "title": "蜗牛画的线",
+  "question": "图上明明有座山，蜗牛怎么一直走在平地上？",
+  "stage": "初中",
+  "grade": "八年级",
+  "subject": "数学",
+  "minutes": 28,
+  "order": 28,
+  "themeColor": "#fbf9f0",
+  "curriculum": "义务教育数学课程标准（2022年版）第四学段“函数”：了解函数的概念，能用图象分析实际问题中的函数关系（我们自己的理解）",
+  "about": {
+    "fit": "适合八年级“函数”的第一课，初中物理讲“路程—时间图象”时也能参考。注意：这里画的是离花盆的距离，往回走线会下降；物理里的路程只增不减。只讲一件事：图象画的不是路，是每一个时刻离花盆有多远。",
+    "simplified": ["屏幕上把 10 分钟放快到十几秒。", "这只蜗牛每分钟最多走 30 厘米，是我们定的数。真蜗牛有快有慢，多半没这么快，也不会这么听话。", "拖得太快，蜗牛会追不上你的手，图上的线也就没有那么陡。", "教科书里的函数，自变量可以取哪些值也要说清楚。这里只看 0 到 10 分钟，线没画到的地方不算。"],
+    "sources": ["把图象当成路的样子，是学函数和运动图象时很常见的误解，研究里叫“graph-as-picture”：见 McDermott、Rosenquist、van Zee（1987），American Journal of Physics。", "一边动、一边看到图画出来，比画完以后隔一会儿再看，学得更好：见 Brasell（1987），Journal of Research in Science Teaching 24(4)，385–395。这节课的笔因此跟着蜗牛一起走。", "每个时刻的距离、线合不合要求，都由 model.js 算出，并有测试。"]
+  },
+  "cover": { "page": 3, "js": "K.W.demo(7.4)", "run": 0.05 },
+  "en": { "title": "The line a snail draws", "question": "The graph has a hill in it. So why did the snail stay on flat ground?" }
+}

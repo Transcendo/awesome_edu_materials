@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { load } from '../../tools/model.mjs';
+const M = load(import.meta.url, 'Boats'), eq = assert.equal;
+test('两边做同样的事，平的还是平的', () => { for (let x = 1; x < 8; x++) for (let a = 1; a < 4; a++) for (let b = 0; b < 7; b++) for (let c = 0; c < a; c++) { const L = { a, b }, R = { a: c, b: (a - c) * x + b }; eq(M.sign(L, R, x), '='); eq(M.solve(L, R), x); for (const r of [M.both(L, R, 1, 0), M.both(L, R, 0, 1), M.half(L, R)]) if (r) eq(M.sign(r[0], r[1], x), '='); } });
+test('只动一边，就不平了', () => { eq(M.sign({ a: 1, b: 2 }, { a: 0, b: 8 }, 5), '<'); eq(M.sign({ a: 1, b: 3 }, { a: 0, b: 7 }, 5), '>'); });
+test('课里的方程：x+3=8，2x+3=11，3x+2=x+10', () => { eq(M.solve({ a: 1, b: 3 }, { a: 0, b: 8 }), 5); eq(M.solve({ a: 2, b: 3 }, { a: 0, b: 11 }), 4); eq(M.solve({ a: 3, b: 2 }, { a: 1, b: 10 }), 4); eq(8 + 4, 7 + 5); });
+test('11 块石头分不成两半；减掉 3 以后才行', () => { eq(M.half({ a: 2, b: 3 }, { a: 0, b: 11 }), null); let s = [{ a: 2, b: 3 }, { a: 0, b: 11 }]; for (let i = 0; i < 3; i++) s = M.both(s[0], s[1], 0, 1); s = M.half(s[0], s[1]); eq(M.side(s[0]), 'x'); eq(M.side(s[1]), '4'); });
+test('小题：3x+4=19，x−5=7', () => { eq(M.solve({ a: 3, b: 4 }, { a: 0, b: 19 }), 5); eq(12 - 5, 7); });
+test('写法', () => { eq(M.side({ a: 2, b: 3 }), '2x + 3'); eq(M.side({ a: 1, b: 0 }), 'x'); eq(M.side({ a: 0, b: 0 }), '0'); });
